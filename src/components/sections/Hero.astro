@@ -163,28 +163,6 @@ const poster = await getImage({ src: images.heroPoster.src, width: 1600, format:
   </div>
 </section>
 
-<script>
-  // El póster queda fijo (sin descargar el video) con movimiento reducido, ahorro de datos o conexión 2G.
-  // Si el navegador bloquea el autoplay o el video falla, también queda el póster.
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  const lowData = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType ?? ''));
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((v) => {
-    if (reduce || lowData) {
-      v.removeAttribute('autoplay');
-      v.pause();
-      if (lowData) {
-        v.querySelectorAll('source').forEach((s) => s.remove());
-        v.preload = 'none';
-        v.load();
-      }
-      return;
-    }
-    v.muted = true;
-    const p = v.play();
-    if (p) p.catch(() => {});
-  });
-</script>
 
 <style>
   /* El anillo se dibuja al cargar, de 0 al 98 % */

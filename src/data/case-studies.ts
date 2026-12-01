@@ -45,6 +45,8 @@ export interface CaseStudy {
   };
   result: { title: string; paragraphs: string[] };
   photos: { title: string; text: string; described: number; items: CasePhoto[] };
+  /** Foto de portada del caso (tarjetas del hub, de la home y del siguiente caso). Sin ella, la primera foto */
+  cover?: SiteImage;
   /** Párrafos con enlaces (HTML) */
   related: { title: string; html: string[] };
   /** @id de los servicios del caso para `about` del Article */
@@ -110,8 +112,15 @@ export const caseStudies: CaseStudy[] = [
       title: 'Photos of the Nampa asphalt maintenance job',
       text: 'The photos show the work in progress: cracks being prepped and filled, the walk-behind melter laying hot rubber next to a parking curb and across the lot, the primer going down along a pavement joint, and fresh sealer being worked in along the stalls and the concrete.',
       described: 5,
-      items: [],
+      items: [
+        { image: images.caseVisPrep, caption: 'A crew member cleaning out and prepping the cracks across the lot.' },
+        { image: images.galCrackVision, caption: 'Hot rubber crack sealer going down with a walk-behind melter applicator next to a parking curb.' },
+        { image: images.galCrackVisionLot, caption: 'Crack sealing with the melter across the industrial lot.' },
+        { image: images.caseVisPrimer, caption: 'Primer spread with a squeegee along the pavement transition joint before sealcoating.' },
+        { image: images.galSealVisionSpray, caption: 'Fresh black sealer going down along the stalls and the concrete joints.' },
+      ],
     },
+    cover: images.galSealVisionSqueegee,
     related: {
       title: 'Asphalt maintenance for Nampa and the Treasure Valley',
       html: [
@@ -172,8 +181,16 @@ export const caseStudies: CaseStudy[] = [
       title: 'Photos of the Boise asphalt patching job',
       text: 'The photos follow the repair in order: the saw-cut excavation with two crew members grading the base, the skid steer bringing in aggregate in front of the fuel canopy, the packed base next to the plate compactor, the roller on the fresh hot mix and the finished patch behind its cones.',
       described: 5,
-      items: [{ image: images.caseMaverik, caption: 'Asphalt patch repair at a Maverik gas station in Boise.' }],
+      items: [
+        { image: images.caseMavGrading, caption: 'Two crew members clearing broken asphalt and grading the aggregate base inside the saw-cut patch.' },
+        { image: images.galPatchMaverikSkid, caption: 'A crew member running the tracked skid steer past the patch area, in front of the Maverik fuel canopy.' },
+        { image: images.galPatchMaverikBase, caption: 'Clean vertical saw-cut edges and a leveled, packed aggregate base, ready for hot-mix asphalt.' },
+        { image: images.caseMavRoller, caption: 'A double drum vibratory roller compacting the new hot-mix patch flush with the lot.' },
+        { image: images.caseMaverik, caption: 'The roller on the new patch near the fuel pumps.' },
+        { image: images.galPatchMaverikDone, caption: 'The finished saw-cut patch along the curb line, behind orange traffic cones.' },
+      ],
     },
+    cover: images.caseMaverik,
     related: {
       title: 'Asphalt patching for Boise parking lots',
       html: [
@@ -311,6 +328,8 @@ export const caseStudies: CaseStudy[] = [
           ),
           caption: 'The finished restripe at a church parking lot in Boise.',
         },
+        { image: images.caseChuPrep, caption: 'A crew member blowing dust and debris off the stall lines by the perimeter fence before painting.' },
+        { image: images.caseChuIsland, caption: 'Fresh white stall lines around the landscaped tree island.' },
       ],
     },
     related: {
@@ -377,8 +396,15 @@ export const caseStudies: CaseStudy[] = [
       title: 'Photos of the Caldwell driveway paving job',
       text: 'Five photos follow the work: the skid steer grading along a painted layout line, the loader bucket tipping hot mix into the paver hopper, a crew member raking the fresh mat with a lute behind the paver, the plate compactor on the edge by the chain-link fence and the yellow roller compacting the new asphalt.',
       described: 5,
-      items: [],
+      items: [
+        { image: images.galPaveCaldwellGrading, caption: 'A track skid steer grading the 2,500 sq ft driveway base along a pink layout line.' },
+        { image: images.galPaveCaldwellLoading, caption: 'A loader bucket tipping steaming hot-mix asphalt into the paver hopper.' },
+        { image: images.caseCalLute, caption: 'A crew member leveling the fresh 2.5 to 3 inch mat with a lute right behind the paver screed.' },
+        { image: images.galPaveCaldwellPlate, caption: 'A walk-behind plate compactor finishing the asphalt edge along the chain-link fence.' },
+        { image: images.galPaveCaldwellRoller, caption: 'A double-drum roller compacting the new driveway mat.' },
+      ],
     },
+    cover: images.galPaveCaldwellRoller,
     related: {
       title: 'Asphalt driveway work in Caldwell',
       html: [
@@ -392,7 +418,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const casePath = (c: Pick<CaseStudy, 'slug'>) => `/case-studies/${c.slug}/`;
 /** Foto principal del caso (la primera publicada), si tiene */
-export const caseCover = (c: CaseStudy): SiteImage | undefined => c.photos.items[0]?.image ?? c.work.image;
+export const caseCover = (c: CaseStudy): SiteImage | undefined => c.cover ?? c.photos.items[0]?.image ?? c.work.image;
 
 // ---------------- Hub ----------------
 

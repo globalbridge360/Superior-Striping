@@ -89,6 +89,13 @@ import galGravelCarport from '../assets/img/gravel-parking-area-carport.webp';
 import galGravelLoop from '../assets/img/gravel-driveway-loop-island.webp';
 import galGravelSidePath from '../assets/img/gravel-side-path-house.webp';
 import galTruckLoading from '../assets/img/rock-hauling-dump-truck-loading.webp';
+import caseMavGrading from '../assets/img/boise-gas-station-asphalt-patching-base-grading.webp';
+import caseMavRoller from '../assets/img/boise-gas-station-asphalt-patching-roller.webp';
+import caseCalLute from '../assets/img/caldwell-driveway-asphalt-paving-lute.jpg';
+import caseChuPrep from '../assets/img/boise-church-lot-striping-prep-blower.webp';
+import caseChuIsland from '../assets/img/boise-church-lot-striping-island.webp';
+import caseVisPrep from '../assets/img/nampa-industrial-lot-crack-prep.webp';
+import caseVisPrimer from '../assets/img/nampa-industrial-lot-joint-primer.webp';
 
 export interface SiteImage {
   src: ImageMetadata;
@@ -563,5 +570,48 @@ export const images = {
     src: galTruckLoading,
     alt: 'Loader tipping aggregate into the Superior Striping dump truck at a gravel pit',
     description: 'Loading the dump truck with aggregate.',
+  },
+  // Fotos de los casos de estudio, tomadas de las páginas de caso del sitio anterior (2026-12-01)
+  caseMavGrading: {
+    src: caseMavGrading,
+    alt: 'Two crew members shoveling and grading gravel base inside a saw-cut patch next to a curb',
+    description: 'Clearing broken asphalt and grading the base at the Maverik patch job in Boise.',
+    location: 'Boise, Idaho',
+  },
+  caseMavRoller: {
+    src: caseMavRoller,
+    alt: 'Operator on a yellow double drum roller compacting a fresh asphalt patch along a curb',
+    description: 'Rolling the new hot-mix patch at the Maverik job in Boise.',
+    location: 'Boise, Idaho',
+  },
+  caseCalLute: {
+    src: caseCalLute,
+    alt: 'Crew member leveling fresh asphalt with a lute right behind the paver screed',
+    description: 'Hand leveling the 2.5 to 3 inch mat on the Caldwell driveway job.',
+    location: 'Caldwell, Idaho',
+  },
+  caseChuPrep: {
+    src: caseChuPrep,
+    alt: 'Crew member with a backpack blower clearing debris off parking stall lines by a fence',
+    description: 'Blowing the stalls clean before painting at the church lot in Boise.',
+    location: 'Boise, Idaho',
+  },
+  caseChuIsland: {
+    src: caseChuIsland,
+    alt: 'Fresh white stall lines around a curbed grass island with a shade tree',
+    description: 'Restriped stalls around the tree island at the church lot in Boise.',
+    location: 'Boise, Idaho',
+  },
+  caseVisPrep: {
+    src: caseVisPrep,
+    alt: 'Crew member cleaning out cracks on a gray industrial parking lot in front of a building',
+    description: 'Prepping cracks before hot rubber at Vision Bioenergy Oilseeds in Nampa.',
+    location: 'Nampa, Idaho',
+  },
+  caseVisPrimer: {
+    src: caseVisPrimer,
+    alt: 'Crew member spreading white primer with a squeegee along a joint between asphalt and concrete',
+    description: 'Priming the pavement transition joint before sealcoating at Vision Bioenergy Oilseeds in Nampa.',
+    location: 'Nampa, Idaho',
   },
 } satisfies Record<string, SiteImage>;

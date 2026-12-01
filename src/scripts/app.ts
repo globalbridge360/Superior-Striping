@@ -496,7 +496,34 @@ function estimateForm(scope: Element) {
   });
 }
 
+/* ---------------- Video del hero ----------------
+   Barba inserta el HTML nuevo sin ejecutar sus scripts, y un <video> insertado así no siempre arranca solo
+   (el atributo muted no se aplica y el navegador bloquea el autoplay). Se arranca aquí en cada página.
+   Con movimiento reducido, ahorro de datos o 2G queda el póster. */
+function heroVideo(container: Element) {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const lowData = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType ?? ''));
+  container.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((v) => {
+    if (reduceMotion || lowData) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      if (lowData) {
+        v.querySelectorAll('source').forEach((s) => s.remove());
+        v.preload = 'none';
+        v.load();
+      }
+      return;
+    }
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    if (v.readyState === 0) v.load();
+    v.play()?.catch(() => {});
+  });
+}
+
 function initPage(container: Element) {
+  heroVideo(container);
   mobileBar(container);
   pageCtx?.revert();
   estimateForm(container);
@@ -534,8 +561,11 @@ function initFooter() {
 }
 
 /* ---------------- Barba ---------------- */
-function syncHead(html: string) {
+/** Pone en el <head> lo de la página de destino y espera a que carguen sus hojas de estilo nuevas,
+ *  para no destapar la página sin estilos. */
+function syncHead(html: string): Promise<void> {
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  const pending: Promise<void>[] = [];
   document.head.querySelectorAll('[data-head]').forEach((n) => n.remove());
   doc.head.querySelectorAll('[data-head]').forEach((n) => document.head.appendChild(n.cloneNode(true)));
   // Los <script type="application/ld+json"> clonados se vuelven a evaluar como datos, no como código
@@ -545,9 +575,18 @@ function syncHead(html: string) {
   const styleKey = (n: Element) => n.getAttribute('href') ?? n.getAttribute('data-vite-dev-id') ?? n.textContent ?? '';
   const present = new Set([...document.head.querySelectorAll('link[rel="stylesheet"], style')].map(styleKey));
   doc.head.querySelectorAll('link[rel="stylesheet"], style').forEach((n) => {
-    if (!present.has(styleKey(n))) document.head.appendChild(n.cloneNode(true));
+    if (present.has(styleKey(n))) return;
+    const clone = n.cloneNode(true) as HTMLElement;
+    if (clone instanceof HTMLLinkElement) {
+      pending.push(new Promise((done) => { clone.onload = clone.onerror = () => done(); }));
+    }
+    document.head.appendChild(clone);
   });
+  // Nunca se bloquea más de 1,5 s por una hoja que tarda
+  return Promise.race([Promise.all(pending).then(() => {}), new Promise<void>((r) => setTimeout(r, 1500))]);
 }
+
+const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 
 function markCurrentNav() {
   const path = window.location.pathname;
@@ -560,6 +599,7 @@ function markCurrentNav() {
 function initBarba() {
   const band = document.querySelector<HTMLElement>('.page-wipe__band');
   const line = document.querySelector<HTMLElement>('.page-wipe__line');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   barba.init({
     preventRunning: true,
@@ -568,15 +608,30 @@ function initBarba() {
       {
         name: 'stripe-pass',
         async leave() {
-          if (reduceMotion || !band || !line) return;
+          lenis?.stop();
+          if (!band || !line) return;
           const tl = gsap.timeline();
           tl.set([band, line], { transformOrigin: 'left center' })
             .to(line, { scaleX: 1, duration: 0.45, ease: 'power3.in' })
             .to(band, { scaleX: 1, duration: 0.55, ease: 'expo.inOut' }, 0.15);
           await tl;
         },
-        async enter() {
-          if (reduceMotion || !band || !line) return;
+        // La página nueva se prepara entera mientras la cortina la tapa (estilos, posición, animaciones,
+        // video) y solo entonces se destapa: así el trabajo pesado no coincide con la animación.
+        async enter({ next }) {
+          // Deshacer las animaciones de la página anterior también se hace tapado: en el clic no se nota
+          pageCtx?.revert();
+          pageCtx = null;
+          await syncHead(next.html);
+          lenis?.scrollTo(0, { immediate: true, force: true });
+          window.scrollTo(0, 0);
+          initPage(next.container);
+          markCurrentNav();
+          if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]);
+          await nextFrame();
+          await nextFrame();
+          lenis?.start();
+          if (!band || !line) return;
           const tl = gsap.timeline();
           tl.set([band, line], { transformOrigin: 'right center' })
             .to(band, { scaleX: 0, duration: 0.7, ease: 'expo.inOut' })
@@ -587,19 +642,6 @@ function initBarba() {
     ],
   });
 
-  barba.hooks.beforeLeave(() => {
-    pageCtx?.revert();
-    pageCtx = null;
-  });
-  barba.hooks.beforeEnter(({ next }) => {
-    syncHead(next.html);
-    lenis?.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
-  });
-  barba.hooks.after(({ next }) => {
-    initPage(next.container);
-    markCurrentNav();
-  });
 }
 
 /* ---------------- Barra de contacto en móvil ----------------
