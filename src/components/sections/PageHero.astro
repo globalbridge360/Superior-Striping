@@ -4,6 +4,7 @@
 import { Icon } from 'astro-icon/components';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
+import EstimateForm from '../EstimateForm.astro';
 import type { SiteImage } from '../../data/images';
 import { cta, site } from '../../data/site';
 
@@ -23,8 +24,11 @@ interface Props {
   rating?: boolean;
   /** Segundo párrafo en tarjeta de cristal (como la del hero de la home): a la derecha en escritorio, bajo los datos en móvil */
   aside?: string;
+  /** Formulario configurador compacto en el hero (páginas de servicio, área × servicio y hub de áreas).
+   *  Sustituye al botón: el formulario es el CTA. `service`/`city` llegan marcados. Con él, `aside` pasa a párrafo bajo el lead. */
+  estimate?: { service?: string; city?: string };
 }
-const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside } = Astro.props;
+const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside, estimate } = Astro.props;
 
 const MIN_WIDTH = 1920;
 if (image && image.src.width < MIN_WIDTH) {
@@ -47,34 +51,57 @@ if (image && image.src.width < MIN_WIDTH) {
       </>
     )
   }
-  <div class="site-container relative flex flex-col justify-end pb-12 pt-32 md:pb-16 md:pt-40">
-    {
-      crumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" data-hero-fade>
-          <ol class="flex flex-wrap items-center gap-2 text-sm text-paper/70">
-            {crumbs.map((c, i) => (
-              <li class="flex items-center gap-2">
-                {i > 0 && <Icon name="ph:caret-right-bold" size={12} aria-hidden="true" />}
-                {c.href ? <a class="inline-flex min-h-10 items-center hover:text-paper" href={c.href}>{c.label}</a> : <span aria-current="page" class="text-paper/90">{c.label}</span>}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
-    <h1 id="page-title" class="h-page mt-3 max-w-[15ch]" data-hero-title data-split>{title}</h1>
-    <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
-    <p class="lead mt-8 max-w-[36rem] text-paper/90" data-hero-fade><slot name="lead">{lead}</slot></p>
-    <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
-      <Button href={cta.href} label={cta.label} />
-      <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
-        <Icon name="ph:phone-fill" size={20} class="text-orange" aria-hidden="true" />
-        {site.phone}
-      </a>
+  <div
+    class:list={[
+      'site-container relative pb-12 pt-32 md:pb-16 md:pt-40',
+      estimate ? 'grid w-full content-end gap-y-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-x-14' : 'flex flex-col justify-end',
+    ]}
+  >
+    <div class:list={[estimate && 'min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end']}>
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" data-hero-fade>
+            <ol class="flex flex-wrap items-center gap-2 text-sm text-paper/70">
+              {crumbs.map((c, i) => (
+                <li class="flex items-center gap-2">
+                  {i > 0 && <Icon name="ph:caret-right-bold" size={12} aria-hidden="true" />}
+                  {c.href ? <a class="inline-flex min-h-10 items-center hover:text-paper" href={c.href}>{c.label}</a> : <span aria-current="page" class="text-paper/90">{c.label}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <h1 id="page-title" class="h-page mt-3 max-w-[15ch]" data-hero-title data-split>{title}</h1>
+      <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
+      <p class="lead mt-8 max-w-[36rem] text-paper/90" data-hero-fade><slot name="lead">{lead}</slot></p>
+      {estimate && aside && <p class="mt-4 max-w-[36rem] text-paper/80" data-hero-fade>{aside}</p>}
+      <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
+        {!estimate && <Button href={cta.href} label={cta.label} />}
+        <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
+          <Icon name="ph:phone-fill" size={20} class="text-orange" aria-hidden="true" />
+          {estimate ? `Or call ${site.phone}` : site.phone}
+        </a>
+      </div>
     </div>
     {
+      estimate && (
+        <div
+          id="estimate"
+          class="scroll-mt-28 rounded-[1.5rem] bg-paper p-5 text-ink md:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-end"
+          data-hero-card
+        >
+          <h2 class="font-display text-[1.6rem] font-medium leading-tight">{cta.label}</h2>
+          <p class="mt-2 text-sm text-ink-soft">One quick question at a time, about 60 seconds.</p>
+          <div class="mt-5">
+            <EstimateForm compact preset={estimate} />
+          </div>
+        </div>
+      )
+    }
+    {
       (facts.length > 0 || rating) && (
-        <ul class:list={['mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/90', aside && 'lg:mr-[26rem]']} data-hero-fade>
+        <ul class:list={['flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/90', estimate ? 'lg:col-start-1 lg:row-start-2' : 'mt-10', aside && !estimate && 'lg:mr-[26rem]']} data-hero-fade>
           {rating && (
             <li class="w-full sm:w-auto">
               <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex min-h-10 items-center gap-2 font-semibold underline decoration-paper/40 underline-offset-4 hover:decoration-orange">
@@ -94,7 +121,7 @@ if (image && image.src.width < MIN_WIDTH) {
       )
     }
     {
-      aside && (
+      aside && !estimate && (
         <p
           class="mt-8 max-w-[36rem] rounded-[var(--radius-card)] border border-paper/20 bg-paper/12 p-5 leading-snug text-paper/90 backdrop-blur-md lg:absolute lg:bottom-16 lg:right-8 lg:mt-0 lg:w-[23rem]"
           data-hero-card

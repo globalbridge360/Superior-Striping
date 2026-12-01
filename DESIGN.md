@@ -110,7 +110,7 @@ Curvas CSS: `--ease-out-quart`, `--ease-out-expo`. En GSAP: `expo.out` para entr
 - **Enlace de texto** — clase `.link-arrow`: subrayado fino que pasa a naranja. Para el enlace de cierre de sección ("See every case study").
 - **Muesca** — clase `.notch`: recorte cóncavo en la esquina inferior derecha de una foto para alojar un botón. Hay que pasarle `--notch-bg` con el color de la superficie de la sección.
 - **Círculo de flecha** — patrón repetido en tarjetas enlazadas: `rounded-full bg-orange text-asphalt` de 40 px con `ph:arrow-right-bold` o `ph:arrow-up-right-bold`, que gira 45° al pasar el cursor. La tarjeta entera es clicable con `after:absolute after:inset-0` en el enlace del título.
-- **EstimateForm** — `src/components/EstimateForm.astro`. Formulario de una pregunta por paso (Netlify Forms, `name="estimate"`). Sin props. Solo dentro de la sección Contact.
+- **EstimateForm** — `src/components/EstimateForm.astro`. Formulario de una pregunta por paso (Netlify Forms, `name="estimate"`). Props: `compact` (ilustraciones y textos más pequeños, para el hero) y `preset` (`service`, `city` marcados al cargar). Va en la sección Contact o, compacto, en PageHero con `estimate`. Un solo formulario por página.
 - **Seo** — `src/components/Seo.astro`. Lo usa el layout; no se llama desde las páginas.
 - **Logo** — `src/components/Logo.astro`. Props: `class`, `priority`.
 - **Marco fijo** — `src/components/Header.astro` (fijo y transparente sobre el primer bloque; navegación desde `nav` en `src/data/site.ts`), `src/components/Footer.astro` (incluye la tarjeta CTA final con foto, máquina y conos, y las columnas de enlaces) y `src/components/MobileBar.astro` (barra inferior con CTA y llamada en móvil). Los pone el layout en todas las páginas.
@@ -130,7 +130,7 @@ Todas viven en `src/components/sections/`. "Contenido fijo" significa que antes 
 - **Aspecto:** foto a sangre detrás del texto con velo asfalto (más denso a la izquierda y abajo), ~780 px a 1440; migas, H1 con `.h-page`, raya naranja, lead, CTA único + teléfono, fila de datos con check.
 - **Movimiento:** los ganchos del hero (`data-hero`, `data-hero-media`, `data-hero-title`, `data-hero-stripe`, `data-hero-fade`); la barra móvil se esconde mientras se ve.
 - **Estado:** `reutilizable`. **Notas:** uno por página y siempre el primer bloque. La foto debe medir 1920 px de ancho o más (si no, la compilación falla) y verse nítida a tamaño real.
-- **Variantes:** `rating` (nota de Google enlazada, primer dato bajo el CTA) y `aside` (segundo párrafo en tarjeta de cristal: a la derecha en escritorio, bajo los datos en móvil).
+- **Variantes:** `rating` (nota de Google enlazada, primer dato bajo el CTA), `aside` (segundo párrafo en tarjeta de cristal: a la derecha en escritorio, bajo los datos en móvil) y `estimate` (`{ service?, city? }`): el configurador compacto en tarjeta `bg-paper` de 28rem a la derecha en escritorio y bajo el lead en móvil; sustituye al botón, el teléfono queda como "Or call…" y `aside` pasa a párrafo bajo el lead. Lo llevan las páginas de servicio (§14).
 
 ### Story — `src/components/sections/Story.astro`
 - **Para qué contenido:** prosa con título (2 a 5 párrafos): quién es la empresa, el dueño, la historia, la garantía, un caso. Props: `id`, `badge`, `title`, `paragraphs`, `surface` (`paper` | `concrete`), `stat` (`value`, `label`), `image`, `layout` (`side` | `wide`), `reverse`, `position`, `cutout`, `card` (`title`, `text`); slot para párrafos con enlaces o listas.
@@ -444,6 +444,7 @@ Mandan sobre el resto del documento.
 - **2026-11-25 — Una foto buena pero de baja calidad se puede mejorar con Codex (imagegen)**, de forma natural y sin cambiar nada de lo que muestra, **solo si no tiene personas o la persona está de espaldas o no mira a la cámara**. Si mira a la cámara, no se usa imagegen: se busca otra foto. Prompt base y originales en `../sitio-assets/fotos-mejoradas/`; el resultado se compara con el original antes de usarlo.
 - **2026-11-25 — Los logos de clientes se ven al cargar** en escritorio y móvil (por eso el hero de la home mide `100dvh` menos `--strip-h`).
 - **2026-11-25 — La barra inferior móvil no duplica el CTA del hero:** se esconde mientras el hero está en pantalla.
+- **2026-12-01 — Las páginas de servicio, de área × servicio y `/areas-we-serve/` llevan en el hero el formulario configurador en versión compacta**: tarjeta clara a la derecha en escritorio (no a todo el ancho), primera pregunta a la vista con las ilustraciones de EstimateForm, servicio o ciudad de la página preseleccionados. Es una variante de EstimateForm, no otro formulario. Hecho en las seis páginas de servicio (`PageHero estimate`); faltan `/areas-we-serve/` y las de área × servicio. Requiere destino de envío.
 - **Zips de entrega:** solo cuando el cliente lo pide.
 
 ## 15. Pendientes y decisiones abiertas
