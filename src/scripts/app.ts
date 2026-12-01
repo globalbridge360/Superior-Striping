@@ -618,10 +618,13 @@ function initBarba() {
         },
         // La página nueva se prepara entera mientras la cortina la tapa (estilos, posición, animaciones,
         // video) y solo entonces se destapa: así el trabajo pesado no coincide con la animación.
-        async enter({ next }) {
+        async enter({ current, next }) {
           // Deshacer las animaciones de la página anterior también se hace tapado: en el clic no se nota
           pageCtx?.revert();
           pageCtx = null;
+          // Barba quita el contenedor anterior después de esta fase. Mientras siga en el flujo empuja hacia abajo
+          // la página nueva, ScrollTrigger mide mal sus posiciones y el contenido no aparece al hacer scroll.
+          (current.container as HTMLElement).style.display = 'none';
           await syncHead(next.html);
           lenis?.scrollTo(0, { immediate: true, force: true });
           window.scrollTo(0, 0);
@@ -642,6 +645,8 @@ function initBarba() {
     ],
   });
 
+  // Ya sin el contenedor anterior, se vuelven a medir las posiciones por si algo cambió de alto
+  barba.hooks.after(() => ScrollTrigger.refresh());
 }
 
 /* ---------------- Barra de contacto en móvil ----------------
