@@ -6,13 +6,13 @@ import Badge from '../Badge.astro';
 import Media from '../Media.astro';
 import { images } from '../../data/images';
 
-const slides = [
+// Los cinco casos publicados, en el orden de contenido/01-nucleo/home.md. Cada tarjeta lleva una foto de ese trabajo.
+const slides: { title: string; tag: string; place: string; href: string; image: (typeof images)[keyof typeof images]; pos?: string }[] = [
+  { title: 'Vision Bioenergy Oilseeds', tag: 'Asphalt maintenance', place: 'Nampa', href: '/case-studies/vision-bioenergy-asphalt-maintenance-nampa/', image: images.galSealVisionSqueegee },
   { title: 'Eagle Forest Products', tag: 'Sealcoating and striping', place: 'Eagle', href: '/case-studies/eagle-forest-products-sealcoating-striping/', image: images.caseEagle },
   { title: 'Gas station patch repair', tag: 'Asphalt repair', place: 'Boise', href: '/case-studies/maverik-gas-station-asphalt-patching-boise/', image: images.caseMaverik },
   { title: 'Church lot restripe', tag: 'Parking lot striping', place: 'Boise', href: '/case-studies/church-parking-lot-striping-boise/', image: images.caseChurch },
-  { title: 'Commercial lot, sealed and restriped', tag: 'Sealcoating', place: 'Boise', href: '/parking-lot-sealcoating/', image: images.lotRestriped },
-  { title: 'Retail center restripe', tag: 'Parking lot striping', place: 'Boise', href: '/line-striping/', image: images.segRetail },
-  { title: 'Hot-mix patch, raked and set', tag: 'Asphalt repair', place: 'Boise', href: '/asphalt-patching/', image: images.svcPatching },
+  { title: 'Driveway paving', tag: 'Asphalt paving', place: 'Caldwell', href: '/case-studies/asphalt-driveway-paving-caldwell/', image: images.galPaveCaldwellPlate, pos: 'object-top' },
 ];
 ---
 
@@ -20,7 +20,8 @@ const slides = [
   <div class="site-container">
     <div class="flex flex-col items-start gap-6">
       <Badge tone="dark">Our work</Badge>
-      <h2 id="work-title" class="h-section max-w-[13ch]" data-split>Recent jobs around the valley</h2>
+      <h2 id="work-title" class="h-section max-w-[18ch]" data-split>Recent asphalt projects in Nampa, Boise, Eagle and Caldwell</h2>
+      <p class="lead max-w-[36rem] text-paper/80" data-reveal>These are jobs we have finished, with the scope as it was done.</p>
     </div>
   </div>
 
@@ -33,7 +34,7 @@ const slides = [
               <Media
                 image={s.image}
                 class="aspect-[573/400] rounded-[var(--radius-card)]"
-                imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                imgClass={`transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] ${s.pos ?? ''}`}
                 sizes="(min-width: 768px) 605px, 80vw"
                 widths={[480, 800, 1200]}
               />
@@ -61,8 +62,9 @@ const slides = [
     </div>
   </div>
 
-  <div class="site-container mt-28 flex justify-center md:mt-14">
+  <div class="site-container mt-28 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 md:mt-14">
     <a class="link-arrow text-paper" href="/case-studies/">See every case study</a>
+    <a class="link-arrow text-paper" href="/gallery/">Browse the project gallery</a>
   </div>
 </section>
 
