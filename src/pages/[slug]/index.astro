@@ -1,0 +1,111 @@
+---
+// Posts del blog. Viven en la raíz del sitio (/why-asphalt-cracks-fast-idaho/), no bajo /blog/.
+// Las rutas estáticas (carpetas de src/pages) tienen prioridad sobre esta. El contenido sale de la colección
+// `posts`, que se genera con `node scripts/import-posts.mjs` desde ../contenido/05-blog/.
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostHero from '../../components/PostHero.astro';
+import PostBody from '../../components/PostBody.astro';
+import PostAuthor from '../../components/PostAuthor.astro';
+import PostRelated from '../../components/PostRelated.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { businessNode, faqNode, BUSINESS_ID } from '../../data/schema';
+import { images } from '../../data/images';
+import { getPosts, postAuthor, postImage, relatedPosts, type Post } from '../../data/posts';
+import logo from '../../assets/img/logo-superior-striping.png';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, posts) } }));
+}
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+const { post, related } = Astro.props;
+const d = post.data;
+const { headings } = await render(post);
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/${post.id}/`;
+const author = postAuthor(post);
+const heroImage = postImage(d.hero, 1920);
+const cardImage = postImage(d.image) ?? heroImage;
+
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const businessImg = await getImage({ src: images.heroPoster.src, width: 1600, format: 'jpg' });
+const postImg = cardImage ? await getImage({ src: cardImage.src, width: Math.min(1600, cardImage.src.width), format: 'jpg' }) : undefined;
+const pageName = d.title.replace(/\s*\|\s*Superior Striping$/, '');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), new URL(businessImg.src, site).toString()),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageName,
+      description: d.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: d.updated,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site}/blog/` },
+        { '@type': 'ListItem', position: 3, name: d.h1, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      '@id': `${pageUrl}#article`,
+      headline: d.h1,
+      description: d.description,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      author: { '@type': 'Person', '@id': `${site}/about-us/#scott-mitchell`, name: author, jobTitle: 'Owner' },
+      publisher: { '@id': BUSINESS_ID },
+      datePublished: d.published,
+      dateModified: d.updated,
+      articleSection: d.topicLabel,
+      inLanguage: 'en-US',
+      ...(postImg && cardImage ? { image: { '@type': 'ImageObject', url: new URL(postImg.src, site).toString(), caption: cardImage.description } } : {}),
+    },
+    ...(d.faq ? [faqNode(d.faq.items, pageUrl)] : []),
+  ],
+};
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  namespace="post"
+  noindex={/noindex/.test(d.robots)}
+  jsonLd={jsonLd}
+  ogTitle={d.ogTitle}
+  ogDescription={d.ogDescription}
+>
+  <PostHero
+    title={d.h1}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: d.h1 }]}
+    topic={{ label: d.topicLabel, href: `/blog/#${d.topic}` }}
+    byline={d.byline}
+    updated={d.updated}
+    image={heroImage}
+  />
+
+  <PostBody html={post.rendered?.html ?? ''} headings={headings} service={d.service} />
+
+  {d.faq && <Faq items={d.faq.items} title={d.faq.title} intro="" />}
+
+  <PostAuthor author={author} cta={d.cta} />
+
+  <PostRelated posts={related} />
+</BaseLayout>

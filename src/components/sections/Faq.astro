@@ -9,12 +9,15 @@ interface Props {
   title?: string;
   intro?: string;
   link?: { label: string; href: string } | null;
+  /** `sub` para un título largo (más de ~8 palabras): un paso menor (.h-sub) para que no pase de 4 líneas en la columna */
+  titleSize?: 'section' | 'sub';
 }
 const {
   items = homeFaq,
   title = 'Questions property managers ask us',
   intro = 'Straight answers on timing, cure times and what your lot actually needs.',
   link = { label: 'See all sealcoating and striping questions', href: '/faq/' },
+  titleSize = 'section',
 } = Astro.props;
 ---
 
@@ -23,10 +26,14 @@ const {
   <div class="site-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
     <div class="lg:sticky lg:top-32 lg:self-start">
       <Badge>FAQ</Badge>
-      <h2 id="faq-title" class="h-section mt-5 max-w-[12ch]" data-split>{title}</h2>
-      <p class="mt-6 max-w-sm text-lg text-ink-soft" data-reveal>
-        {intro}
-      </p>
+      <h2 id="faq-title" class:list={['mt-5', titleSize === 'sub' ? 'h-sub max-w-[22ch]' : 'h-section max-w-[12ch]']} data-split>{title}</h2>
+      {
+        intro && (
+          <p class="mt-6 max-w-sm text-lg text-ink-soft" data-reveal>
+            {intro}
+          </p>
+        )
+      }
       {link && <a href={link.href} class="link-arrow mt-8" data-reveal>{link.label}</a>}
     </div>
 

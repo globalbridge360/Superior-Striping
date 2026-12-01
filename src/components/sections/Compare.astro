@@ -17,19 +17,33 @@ interface Props {
   note?: string;
   factorsTitle?: string;
   factors?: string[];
+  /** `dark` pone la sección sobre asfalto; la tabla sigue en tarjeta clara. Una sección asfalto por página */
+  tone?: 'light' | 'dark';
+  /** Párrafos tras la tabla, antes de los factores */
+  after?: string[];
+  /** Párrafos de cierre, tras los factores */
+  outro?: string[];
+  /** Ciclo en tarjetas numeradas a todo el ancho, bajo la tabla: `unit` es la etiqueta del número ("Year") */
+  cycle?: { intro?: string; unit: string; items: string[] };
+  /** Las celdas (no la primera de cada fila) llevan HTML: enlaces con la clase `text-link` */
+  html?: boolean;
+  /** Con 3 columnas o más la segunda va en negrita (una cifra). `false` cuando es una frase */
+  emphasis?: boolean;
 }
-const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, factors = [] } = Astro.props;
+const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, factors = [], tone = 'light', after = [], outro = [], cycle, html = false, emphasis = true } = Astro.props;
+const dark = tone === 'dark';
+const soft = dark ? 'text-paper/80' : 'text-ink-soft';
 ---
 
-<section class="section-y bg-paper" aria-labelledby={`${id}-title`}>
+<section class:list={['section-y', dark ? 'bg-asphalt' : 'bg-paper']} aria-labelledby={`${id}-title`}>
   <div class="site-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
     <div>
-      {badge && <Badge>{badge}</Badge>}
+      {badge && <Badge tone={tone}>{badge}</Badge>}
       <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
-      {intro && <p class="mt-6 max-w-md text-lg text-ink-soft" data-reveal>{intro}</p>}
+      {intro && <p class:list={['mt-6 max-w-md text-lg', soft]} data-reveal>{intro}</p>}
     </div>
     <div>
-      <div class="overflow-hidden rounded-[var(--radius-card)] border border-line" data-reveal>
+      <div class:list={['overflow-hidden rounded-[var(--radius-card)] border border-line', dark && 'bg-paper']} data-reveal>
         <table class="compare w-full text-left">
           <thead>
             <tr>{columns.map((c) => <th scope="col" class="bg-concrete px-6 py-4 text-sm font-semibold text-ink-muted">{c}</th>)}</tr>
@@ -42,7 +56,7 @@ const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, f
                     j === 0 ? (
                       <th scope="row" class="px-6 py-5 align-top font-display text-[1.375rem] font-medium leading-tight">{cell}</th>
                     ) : (
-                      <td data-label={columns[j]} class:list={['px-6 py-5 align-top', j === 1 ? 'font-semibold' : 'text-ink-soft']}>{cell}</td>
+                      <td data-label={columns[j]} class:list={['px-6 py-5 align-top', j === 1 && columns.length > 2 && emphasis ? 'font-semibold' : 'text-ink-soft']}>{html ? <Fragment set:html={cell} /> : cell}</td>
                     ),
                   )}
                 </tr>
@@ -51,15 +65,16 @@ const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, f
           </tbody>
         </table>
       </div>
-      {note && <p class="mt-4 text-sm text-ink-muted" data-reveal>{note}</p>}
+      {note && <p class:list={['mt-4 text-sm', dark ? 'text-paper/60' : 'text-ink-muted']} data-reveal>{note}</p>}
+      {after.map((p) => <p class:list={['mt-6 max-w-[60ch] text-lg', soft]} data-reveal>{p}</p>)}
       {
         factors.length > 0 && (
           <div class="mt-12">
             <h3 class="h-card" data-reveal>{factorsTitle}</h3>
             <ul class="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
               {factors.map((f) => (
-                <li class="flex items-start gap-3 text-ink-soft" data-reveal>
-                  <Icon name="ph:arrow-up-right-bold" size={18} class="mt-1 shrink-0 text-orange-deep" aria-hidden="true" />
+                <li class:list={['flex items-start gap-3', soft]} data-reveal>
+                  <Icon name="ph:arrow-up-right-bold" size={18} class:list={['mt-1 shrink-0', dark ? 'text-orange' : 'text-orange-deep']} aria-hidden="true" />
                   {f}
                 </li>
               ))}
@@ -67,8 +82,27 @@ const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, f
           </div>
         )
       }
+      {outro.length > 0 && <div class="mt-10 space-y-4">{outro.map((p) => <p class:list={['max-w-[60ch]', soft]} data-reveal>{p}</p>)}</div>}
     </div>
   </div>
+  {
+    cycle && (
+      <div class="site-container mt-14 lg:mt-20">
+        {cycle.intro && <p class:list={['max-w-[44rem] text-lg', soft]} data-reveal>{cycle.intro}</p>}
+        <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {cycle.items.map((text, i) => (
+            <li class:list={['flex items-start gap-5 rounded-[var(--radius-card)] p-6 sm:block sm:p-7', dark ? 'bg-paper' : 'bg-concrete', i % 2 === 1 && 'lg:mt-10']} data-reveal>
+              <p class="flex w-16 shrink-0 flex-col gap-1 sm:w-auto">
+                <span class="text-sm font-semibold text-ink-muted">{cycle.unit}</span>
+                <span class="font-display text-[4rem] font-medium leading-none tracking-[-0.03em] text-orange-deep">{i + 1}</span>
+              </p>
+              <p class="text-ink-soft sm:mt-5">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
 </section>
 
 <style>

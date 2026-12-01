@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Features from '../../components/sections/Features.astro';
+import Recognition from '../../components/sections/Recognition.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import ServiceAreas from '../../components/sections/ServiceAreas.astro';
+import Season from '../../components/sections/Season.astro';
+import { BUSINESS_ID } from '../../data/schema';
+import { images } from '../../data/images';
+import { whoWeAre, owner, history, howWeWork, warranty, credentials, angiReviews, profiles } from '../../data/about-us';
+import { getImage } from 'astro:assets';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/about-us/`;
+const personId = `${pageUrl}#scott-mitchell`;
+const ownerImg = await getImage({ src: images.owner.src, width: 1080, format: 'png' });
+// Enlace dentro de un párrafo: en línea, mismo subrayado fino que .link-arrow
+const link = 'font-semibold underline decoration-1 underline-offset-[0.3em] hover:decoration-orange';
+const title = 'About Superior Striping | Veteran-Owned Asphalt Contractor';
+const description =
+  'About Superior Striping, a veteran-owned, family-owned asphalt contractor in Nampa, Idaho. Two coats, a 2-year written warranty. Request a free estimate.';
+const ogTitle = 'About Superior Striping | Veteran-Owned Asphalt Contractor in Nampa';
+const ogDescription =
+  'Who we are, who owns the company and how we work: two coats of sealer, cracks filled first and a 2-year written warranty on every job.';
+
+// Schema de contenido/01-nucleo/about-us.md. El negocio se define entero en la home: aquí el nodo #business
+// solo suma legalName, foundingDate, founder y los perfiles sociales.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      mainEntity: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: '2026-11-29',
+    },
+    {
+      '@type': ['LocalBusiness', 'GeneralContractor'],
+      '@id': BUSINESS_ID,
+      name: 'Superior Striping',
+      legalName: 'Superior Striping, LLC',
+      url: `${site}/`,
+      foundingDate: '2017',
+      founder: { '@id': personId },
+      sameAs: ['https://www.facebook.com/superiorstriping208', 'https://www.instagram.com/superiorstriping_/'],
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Scott Mitchell',
+      jobTitle: 'Owner',
+      description: 'Owner of Superior Striping and U.S. Navy veteran.',
+      url: pageUrl,
+      image: new URL(ownerImg.src, site).toString(),
+      worksFor: { '@id': BUSINESS_ID },
+      knowsAbout: ['Asphalt sealcoating', 'Parking lot striping', 'Asphalt crack filling', 'Asphalt patching'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} namespace="about-us" jsonLd={jsonLd} ogTitle={ogTitle} ogDescription={ogDescription}>
+  <PageHero
+    title="About Superior Striping"
+    lead="Superior Striping is a veteran-owned, family-owned asphalt contractor based in Nampa, Idaho. We sealcoat, stripe and repair parking lots and driveways across the Treasure Valley, and we have been doing it since 2017."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
+    facts={['Veteran-owned and family-owned', 'Licensed and insured', '2-year written warranty']}
+    image={images.svcStriping}
+    position="object-[30%_center]"
+  />
+
+  <Story id="who-we-are" badge="Who we are" title="Who is Superior Striping?" paragraphs={whoWeAre} image={images.crewTeam} layout="wide" position="object-[center_55%]" />
+
+  <Story
+    id="owner"
+    badge="The owner"
+    title="Who owns Superior Striping?"
+    paragraphs={owner}
+    surface="concrete"
+    image={images.owner}
+    cutout
+    card={{ title: 'Scott Mitchell', text: 'U.S. Navy veteran and owner of Superior Striping' }}
+  />
+
+  <Story
+    id="history"
+    badge="Our story"
+    title="How did Superior Striping start?"
+    paragraphs={history}
+    stat={{ value: '2017', label: 'Started as a small family project. At first we only did striping.' }}
+  />
+
+  <Features id="how-we-work" badge="How we work" title="How we work on every job" intro="We do the same things on a home driveway and on a large commercial lot." features={howWeWork} tone="dark">
+    <p>
+      You can see how this plays out on real lots in our <a class={link} href="/case-studies/">case studies</a>, or read the steps on the <a class={link} href="/sealcoating/">asphalt sealcoating</a> and <a class={link} href="/line-striping/">parking lot striping</a> pages.
+    </p>
+  </Features>
+
+  <Story
+    id="warranty"
+    badge="Warranty"
+    title="What does the 2-year written warranty cover?"
+    paragraphs={warranty}
+    surface="concrete"
+    stat={{ value: '24', label: 'months of written workmanship warranty, on every job' }}
+  />
+
+  <Recognition id="credentials" badge="Credentials" title="Licensed, insured and reviewed on Google" text={null} items={credentials} showCta={false}>
+    <p>Business Rate named Superior Striping the #1 asphalt and sealcoating contractor in Nampa. We are a BBB Accredited Business with an A+ rating.</p>
+    <p>
+      Businesses we have worked for include Burger King, Dutch Bros Coffee, Dairy Queen, Family Dollar, AutoZone, Camping World, Farmers Insurance and Franklin Building Supply. Read what customers wrote on our <a class={link} href="/reviews/">customer reviews</a> page.
+    </p>
+  </Recognition>
+
+  <Testimonials
+    id="angi-reviews"
+    badge="Angi reviews"
+    title="What customers wrote on Angi"
+    titleVisible
+    headingLevel="h3"
+    reviews={angiReviews}
+    source={{ label: 'Angi review' }}
+    showRating={false}
+    showPlatforms={false}
+  >
+    Superior Striping also has profiles on <a class={link} href={profiles.yelp} target="_blank" rel="noopener">Yelp<span class="sr-only"> (opens in a new tab)</span></a>, <a class={link} href={profiles.angi} target="_blank" rel="noopener">Angi<span class="sr-only"> (opens in a new tab)</span></a> and <a class={link} href={profiles.homeAdvisor} target="_blank" rel="noopener">HomeAdvisor<span class="sr-only"> (opens in a new tab)</span></a>. These five reviews are from Angi, word for word.
+  </Testimonials>
+
+  <ServiceAreas
+    title="Where does Superior Striping work?"
+    text="We work out of Nampa and cover seven cities in the Treasure Valley: Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. That is Canyon County and Ada County. We work on commercial parking lots and home driveways in all seven. We also travel for larger jobs outside the valley, including McCall."
+  >
+    See the full list of <a class={link} href="/areas-we-serve/">areas we serve</a>, or go back to the <a class={link} href="/">Superior Striping</a> home page for services in Nampa.
+  </ServiceAreas>
+
+  <Season id="ask-scott" title="Ask Scott to look at your lot" headingLevel="h3" showLogo={false} phone>
+    The estimate is free. We walk the property, tell you what it needs and what it doesn't, and put the quote in writing. Call or text the number below, or email <a class={link} href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a>.
+  </Season>
+</BaseLayout>

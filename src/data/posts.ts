@@ -31,11 +31,13 @@ export const featuredPosts: PostCard[] = [
     image: images.blogCrack,
   },
   {
-    title: 'What happens if it rains after sealcoating your driveway?',
-    href: '/rain-after-driveway-sealcoating-idaho/',
-    date: '2026-06-13',
-    author: 'Superior Striping',
-    excerpt: 'A storm rolls off the Boise foothills right after your driveway is sealed. Here is what happens to the sealer.',
+    // Sustituye a /rain-after-driveway-sealcoating-idaho/, que no se publicó (pendiente en el copy).
+    // Título (H1), fecha, extracto e imagen son los del post en src/content/posts/.
+    title: 'Is It Too Cold to Sealcoat Your Driveway in October in Boise?',
+    href: '/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/',
+    date: '2026-02-14',
+    author: 'Scott Mitchell',
+    excerpt: 'Our season ends October 15, because sealer needs highs near 70°F and nights of 40°F or more.',
     image: images.sealcoatEdge,
   },
   {
@@ -47,3 +49,67 @@ export const featuredPosts: PostCard[] = [
     image: images.blogStriper,
   },
 ];
+
+// ---------------------------------------------------------------------------------------------
+// Blog: los posts publicados salen de la colección `posts` (src/content/posts/, generada con
+// `node scripts/import-posts.mjs`). Lo de arriba es solo la sección Blog de la home.
+// ---------------------------------------------------------------------------------------------
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Post = CollectionEntry<'posts'>;
+export type PostTopicId = Post['data']['topic'];
+
+/** Temas del índice (contenido/05-blog/blog.md). El id es el ancla: /blog/#repair recibe las categorías antiguas. */
+export const postTopics: { id: PostTopicId; title: string; intro: string }[] = [
+  {
+    id: 'sealcoating',
+    title: 'Sealcoating',
+    intro: 'Timing, weather and mistakes to avoid. For the service itself, see <a class="text-link" href="/sealcoating/">asphalt sealcoating</a>.',
+  },
+  {
+    id: 'repair',
+    title: 'Cracks, patching and repair',
+    intro:
+      'Which repair fits which damage, what it costs and how long it lasts. The service pages are <a class="text-link" href="/crack-filling/">asphalt crack filling</a> and <a class="text-link" href="/asphalt-patching/">asphalt patching</a>.',
+  },
+  {
+    id: 'striping',
+    title: 'Parking lot striping',
+    intro: 'For owners and managers of commercial lots. The service page is <a class="text-link" href="/line-striping/">parking lot striping</a>.',
+  },
+  {
+    id: 'gravel',
+    title: 'Gravel driveways',
+    intro:
+      'For rural and acreage properties. The service pages are <a class="text-link" href="/rock-hauling/">rock hauling</a> and <a class="text-link" href="/gravel-driveway-repair/">gravel driveway repair</a>.',
+  },
+];
+
+export const postHref = (post: Post) => `/${post.id}/`;
+
+/** "October 27, 2026" */
+export const fmtPostDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Nombre del autor a partir de la línea "By Scott Mitchell, Owner · Updated November 2026" */
+export const postAuthor = (post: Post) => post.data.byline.split('·')[0].replace(/^By\s+/i, '').split(',')[0].trim();
+
+/** Posts publicados, en el orden del índice (blog.md) */
+export async function getPosts(): Promise<Post[]> {
+  return (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Foto del catálogo por clave, si existe y mide al menos `minWidth` */
+export function postImage(key: string | undefined, minWidth = 0): SiteImage | undefined {
+  const img = key ? (images as Record<string, SiteImage>)[key] : undefined;
+  return img && img.src.width >= minWidth ? img : undefined;
+}
+
+/** Tres posts para seguir leyendo: los que el propio post enlaza, luego los de su tema, luego el resto */
+export function relatedPosts(post: Post, all: Post[], count = 3): Post[] {
+  const others = all.filter((p) => p.id !== post.id);
+  const body = post.body ?? '';
+  const linked = others.filter((p) => body.includes(`](/${p.id}/)`)).sort((a, b) => body.indexOf(`](/${a.id}/)`) - body.indexOf(`](/${b.id}/)`));
+  const sameTopic = others.filter((p) => p.data.topic === post.data.topic);
+  return [...new Set([...linked, ...sameTopic, ...others])].slice(0, count);
+}

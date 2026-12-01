@@ -1,0 +1,128 @@
+---
+// Directorio de ciudades en mosaico: una tarjeta por ciudad, toda ella enlace a su página.
+// La tarjeta con foto muestra un trabajo hecho en esa ciudad; sin foto real lleva una ilustración 3D
+// del tipo de propiedad que nombra su texto (nunca una foto de otro lugar).
+// Tamaños (desde 1024 px, rejilla de 4 columnas): `feature` 2x2 (foto a un lado, texto e ilustración al otro),
+// `tall` 1x2 (foto arriba), `wide` 2x1 (foto a la izquierda) y, sin tamaño, 1x1 con ilustración.
+// Con 1 feature + 1 tall + 1 wide + 4 simples, en ese orden, la rejilla cierra en 3 filas sin huecos.
+import { Icon } from 'astro-icon/components';
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  intro?: string;
+  items: {
+    name: string;
+    href: string;
+    /** Línea pequeña sobre el nombre (condado, zona) */
+    meta?: string;
+    /** Chip junto a la línea pequeña ("Home base") */
+    tag?: string;
+    /** Texto de la tarjeta; admite enlaces con clase `text-link relative z-10` */
+    html: string;
+    image?: SiteImage;
+    position?: string;
+    art?: SiteImage;
+    size?: 'feature' | 'tall' | 'wide';
+  }[];
+  tone?: 'light' | 'dark';
+}
+const { id, badge, title, intro, items, tone = 'dark' } = Astro.props;
+const dark = tone === 'dark';
+
+const shell = {
+  feature: 'flex-col sm:col-span-2 sm:min-h-80 sm:flex-row lg:row-span-2',
+  tall: 'flex-row sm:col-span-2 sm:min-h-60 lg:col-span-1 lg:row-span-2 lg:flex-col',
+  wide: 'flex-row sm:col-span-2 sm:min-h-60',
+  plain: 'flex-row items-center gap-1 p-5 sm:flex-col sm:items-start sm:gap-0 sm:p-7',
+};
+const photo = {
+  feature: 'aspect-[16/10] shrink-0 sm:aspect-auto sm:w-[42%] lg:w-1/2',
+  tall: 'w-[34%] shrink-0 sm:w-[42%] lg:min-h-40 lg:w-auto lg:flex-1',
+  wide: 'w-[34%] shrink-0 sm:w-[42%]',
+};
+const sizes = {
+  feature: '(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 100vw',
+  tall: '(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 34vw',
+  wide: '(min-width: 1024px) 21vw, (min-width: 640px) 40vw, 34vw',
+};
+---
+
+<section class:list={['section-y', dark ? 'bg-asphalt' : 'bg-paper']} aria-labelledby={`${id}-title`}>
+  <div class="site-container">
+    <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+      <div>
+        {badge && <Badge tone={tone}>{badge}</Badge>}
+        <h2 id={`${id}-title`} class:list={['h-section max-w-[16ch]', badge && 'mt-5']} data-split>{title}</h2>
+      </div>
+      {intro && <p class:list={['lead max-w-[34rem]', dark ? 'text-paper/80' : 'text-ink-soft']} data-reveal>{intro}</p>}
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      {
+        items.map((c) => {
+          const kind = c.image ? (c.size ?? 'wide') : 'plain';
+          return (
+            <li
+              class:list={['group relative isolate flex overflow-hidden rounded-[var(--radius-card)]', dark ? 'bg-paper' : 'bg-concrete', shell[kind]]}
+              data-reveal
+            >
+              {c.image && kind !== 'plain' && (
+                // La foto va en absoluto dentro de su marco: así la altura de la tarjeta la decide el texto, no la proporción de la foto
+                <div class:list={['relative', photo[kind]]}>
+                  <Media image={c.image} class="absolute inset-0" imgClass={c.position} sizes={sizes[kind]} widths={[400, 700, 1000]} />
+                </div>
+              )}
+              {!c.image && c.art && (
+                <Media
+                  image={c.art}
+                  class="-ml-3 h-24 w-24 shrink-0 sm:-ml-5 sm:-mt-5 sm:h-36 sm:w-36"
+                  imgClass="!object-contain"
+                  sizes="144px"
+                  widths={[288]}
+                  fallbackFormat="png"
+                  caption="none"
+                />
+              )}
+              <div class:list={['flex min-w-0 flex-1 flex-col', kind === 'plain' ? 'self-stretch sm:mt-2' : 'p-5 sm:p-7']}>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    {(c.meta || c.tag) && (
+                      <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
+                        {c.tag && <span class:list={['rounded-[var(--radius-pill)] px-2.5 py-0.5 font-semibold text-ink', dark ? 'bg-concrete' : 'bg-paper']}>{c.tag}</span>}
+                        {c.meta}
+                      </p>
+                    )}
+                    <h3 class="h-card mt-2">
+                      <a href={c.href} class="after:absolute after:inset-0">{c.name}</a>
+                    </h3>
+                  </div>
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-asphalt transition-transform duration-500 group-hover:-rotate-45">
+                    <Icon name="ph:arrow-right-bold" size={16} aria-hidden="true" />
+                  </span>
+                </div>
+                <p class="mt-3 text-ink-soft" set:html={c.html} />
+                {kind === 'feature' && c.art && (
+                  <Media
+                    image={c.art}
+                    class="-mb-5 -mr-5 mt-auto hidden h-44 w-44 self-end sm:block lg:h-60 lg:w-60"
+                    imgClass="!object-contain"
+                    sizes="240px"
+                    widths={[480]}
+                    fallbackFormat="png"
+                    caption="none"
+                  />
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+    {Astro.slots.has('default') && <div class:list={['mt-10 max-w-[44rem] text-lg lg:mt-14', dark ? 'text-paper/80' : 'text-ink-soft']} data-reveal><slot /></div>}
+  </div>
+</section>

@@ -1,0 +1,151 @@
+---
+// Plantilla de caso de estudio. Esqueleto fijo: hero con la ficha del trabajo → qué necesitaba → qué se hizo →
+// resultado → (fotos) → servicios relacionados → siguiente caso. Los huecos los eligen los datos de cada caso
+// (src/data/case-studies.ts): cifra o solo ficha en el hero, tabla / pasos / lista con foto en "qué se hizo",
+// y sección de fotos solo si el caso tiene fotos propias.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseHero from '../../../components/sections/CaseHero.astro';
+import Story from '../../../components/sections/Story.astro';
+import Compare from '../../../components/sections/Compare.astro';
+import Steps from '../../../components/sections/Steps.astro';
+import SplitList from '../../../components/sections/SplitList.astro';
+import CasePhotos from '../../../components/sections/CasePhotos.astro';
+import CaseRelated from '../../../components/sections/CaseRelated.astro';
+import CaseNext from '../../../components/sections/CaseNext.astro';
+import { businessNode, BUSINESS_ID } from '../../../data/schema';
+import { caseStudies, casePath, caseCover, type CaseStudy } from '../../../data/case-studies';
+import { getImage } from 'astro:assets';
+import logo from '../../../assets/img/logo-superior-striping.png';
+
+export function getStaticPaths() {
+  return caseStudies.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: caseStudies[(i + 1) % caseStudies.length] } }));
+}
+interface Props {
+  c: CaseStudy;
+  next: CaseStudy;
+}
+const { c, next } = Astro.props;
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}${casePath(c)}`;
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const cover = caseCover(c);
+const coverImg = cover ? await getImage({ src: cover.src, width: Math.min(1200, cover.src.width), format: 'jpg' }) : undefined;
+const coverUrl = coverImg ? new URL(coverImg.src, site).toString() : undefined;
+const cityNode = { '@type': 'City', name: c.city, sameAs: c.cityWiki };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), coverUrl ?? new URL(logoImg.src, site).toString()),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: c.metaTitle,
+      description: c.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: c.lastmod,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Case Studies', item: `${site}/case-studies/` },
+        { '@type': 'ListItem', position: 3, name: c.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: c.title,
+      description: c.description,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      author: { '@type': 'Person', '@id': `${site}/about-us/#scott-mitchell`, name: 'Scott Mitchell', jobTitle: 'Owner' },
+      publisher: { '@id': BUSINESS_ID },
+      dateModified: c.lastmod,
+      inLanguage: 'en-US',
+      contentLocation: cityNode,
+      ...(c.aboutServices.length > 0 && { about: c.aboutServices.map((s) => ({ '@id': `${site}${s}` })) }),
+      ...(coverUrl && { image: { '@id': `${pageUrl}#primaryimage` } }),
+    },
+    // Sin foto propia no hay ImageObject: no se declara una imagen de otro trabajo
+    ...(cover && coverImg && coverUrl
+      ? [
+          {
+            '@type': 'ImageObject',
+            '@id': `${pageUrl}#primaryimage`,
+            contentUrl: coverUrl,
+            width: coverImg.attributes.width,
+            height: coverImg.attributes.height,
+            caption: cover.description,
+            contentLocation: cityNode,
+          },
+        ]
+      : []),
+  ],
+};
+
+// Huecos, decididos por los datos
+const { work, photos, measure } = c;
+const stat = measure ? { value: measure.value, label: `${measure.unit} ${measure.label}` } : undefined;
+const photosComplete = photos.items.length >= photos.described;
+const nextCover = caseCover(next);
+---
+
+<BaseLayout title={c.metaTitle} description={c.description} ogTitle={c.title} ogDescription={c.ogDescription} namespace={`case-${c.slug}`} jsonLd={jsonLd}>
+  <CaseHero
+    title={c.title}
+    lead={c.summary}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: c.title }]}
+    measure={measure}
+    sheet={c.sheet}
+  />
+
+  <Story id="situation" badge="The job" title={c.problem.title} paragraphs={c.problem.paragraphs} />
+
+  {
+    work.scope && (
+      <Compare id="work" badge="The work" title={work.title} intro={work.intro} columns={work.scope.columns} rows={work.scope.rows} after={work.outro} tone="dark" />
+    )
+  }
+  {
+    work.steps && (
+      <Steps id="work" badge="The work" title={work.title} intro={work.intro} steps={work.steps}>
+        {work.outro && <div class="space-y-4">{work.outro.map((p) => <p>{p}</p>)}</div>}
+      </Steps>
+    )
+  }
+  {
+    work.parts && work.image && (
+      <SplitList id="work" badge="The work" title={work.title} intro={work.intro ?? ''} items={work.parts.map((text) => ({ text }))} image={work.image} surface="concrete">
+        {work.outro?.map((p) => <p class="mt-8 max-w-[36rem] text-lg text-ink-soft" data-reveal>{p}</p>)}
+      </SplitList>
+    )
+  }
+
+  <Story id="result" badge="Result" title={c.result.title} paragraphs={c.result.paragraphs} stat={stat} />
+
+  {
+    photos.items.length > 0 && (
+      <CasePhotos id="photos" badge="On site" title={photos.title} text={photosComplete ? photos.text : undefined} photos={photos.items} surface="concrete" />
+    )
+  }
+
+  <CaseRelated id="related" badge="Related services" title={c.related.title} html={c.related.html} surface={photos.items.length > 0 ? 'paper' : 'concrete'} />
+
+  <CaseNext
+    title={next.title}
+    href={casePath(next)}
+    place={next.place}
+    work={next.workShort}
+    image={nextCover}
+    measure={next.measure}
+    surface={photos.items.length > 0 ? 'concrete' : 'paper'}
+    indexLink={{ label: 'See every case study', href: '/case-studies/' }}
+  />
+</BaseLayout>

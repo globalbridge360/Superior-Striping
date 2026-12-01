@@ -9,7 +9,8 @@ import { cta, site } from '../../data/site';
 
 interface Props {
   title: string;
-  lead: string;
+  /** Texto de apoyo. Si lleva enlaces, pásalo por el slot `lead` (sustituye a esta prop) */
+  lead?: string;
   /** Migas: la última es la página actual y no lleva enlace */
   crumbs?: { label: string; href?: string }[];
   /** Datos cortos bajo el CTA (2 a 4) */
@@ -18,8 +19,12 @@ interface Props {
   image?: SiteImage;
   /** Encuadre de la foto (clase object-position) */
   position?: string;
+  /** Nota de Google enlazada al perfil, como primer dato bajo el CTA */
+  rating?: boolean;
+  /** Segundo párrafo en tarjeta de cristal (como la del hero de la home): a la derecha en escritorio, bajo los datos en móvil */
+  aside?: string;
 }
-const { title, lead, crumbs = [], facts = [], image, position = 'object-center' } = Astro.props;
+const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside } = Astro.props;
 
 const MIN_WIDTH = 1920;
 if (image && image.src.width < MIN_WIDTH) {
@@ -42,7 +47,7 @@ if (image && image.src.width < MIN_WIDTH) {
       </>
     )
   }
-  <div class="site-container flex flex-col justify-end pb-12 pt-32 md:pb-16 md:pt-40">
+  <div class="site-container relative flex flex-col justify-end pb-12 pt-32 md:pb-16 md:pt-40">
     {
       crumbs.length > 0 && (
         <nav aria-label="Breadcrumb" data-hero-fade>
@@ -59,7 +64,7 @@ if (image && image.src.width < MIN_WIDTH) {
     }
     <h1 id="page-title" class="h-page mt-3 max-w-[15ch]" data-hero-title data-split>{title}</h1>
     <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
-    <p class="lead mt-8 max-w-[36rem] text-paper/90" data-hero-fade>{lead}</p>
+    <p class="lead mt-8 max-w-[36rem] text-paper/90" data-hero-fade><slot name="lead">{lead}</slot></p>
     <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
       <Button href={cta.href} label={cta.label} />
       <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
@@ -68,8 +73,17 @@ if (image && image.src.width < MIN_WIDTH) {
       </a>
     </div>
     {
-      facts.length > 0 && (
-        <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/90" data-hero-fade>
+      (facts.length > 0 || rating) && (
+        <ul class:list={['mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/90', aside && 'lg:mr-[26rem]']} data-hero-fade>
+          {rating && (
+            <li class="w-full sm:w-auto">
+              <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex min-h-10 items-center gap-2 font-semibold underline decoration-paper/40 underline-offset-4 hover:decoration-orange">
+                <Icon name="ph:star-fill" size={18} class="text-orange" aria-hidden="true" />
+                {site.rating.value} stars from {site.rating.count} reviews on Google
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          )}
           {facts.map((f) => (
             <li class="flex items-center gap-2">
               <Icon name="ph:check-circle-fill" size={18} class="text-orange" aria-hidden="true" />
@@ -77,6 +91,16 @@ if (image && image.src.width < MIN_WIDTH) {
             </li>
           ))}
         </ul>
+      )
+    }
+    {
+      aside && (
+        <p
+          class="mt-8 max-w-[36rem] rounded-[var(--radius-card)] border border-paper/20 bg-paper/12 p-5 leading-snug text-paper/90 backdrop-blur-md lg:absolute lg:bottom-16 lg:right-8 lg:mt-0 lg:w-[23rem]"
+          data-hero-card
+        >
+          {aside}
+        </p>
       )
     }
   </div>

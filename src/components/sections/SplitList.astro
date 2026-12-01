@@ -32,6 +32,8 @@ const icon = mark === 'check' ? 'ph:check-bold' : 'ph:x-bold';
       {badge && <Badge>{badge}</Badge>}
       <h2 id={`${id}-title`} class:list={['h-section max-w-[14ch]', badge && 'mt-5']} data-split>{title}</h2>
       <p class="lead mt-6 max-w-[36rem] text-ink-soft" data-reveal>{intro}</p>
+      {/* Slot `before`: párrafos entre la entrada y la lista */}
+      {Astro.slots.has('before') && <div class="mt-5 max-w-[36rem] space-y-5 text-lg text-ink-soft"><slot name="before" /></div>}
       <ul class="mt-9 divide-y divide-line border-y border-line">
         {
           items.map((it) => (
@@ -47,6 +49,8 @@ const icon = mark === 'check' ? 'ph:check-bold' : 'ph:x-bold';
           ))
         }
       </ul>
+      {/* Slot por defecto: una segunda lista o un párrafo de cierre bajo la lista */}
+      <slot />
       {link && <p class="mt-9" data-reveal><a class="link-arrow text-lg" href={link.href}>{link.label}</a></p>}
     </div>
     <div class:list={['overflow-hidden rounded-[var(--radius-card)]', reverse && 'lg:order-1']} data-reveal>

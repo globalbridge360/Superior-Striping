@@ -6,6 +6,9 @@ export const site = {
   url: 'https://superior-striping.com',
   phone: '(208) 249-2183',
   phoneHref: 'tel:+12082492183',
+  // Correo público confirmado el 2026-11-29
+  email: 'estimates@superior-striping.com',
+  emailHref: 'mailto:estimates@superior-striping.com',
   street: '2710 S Banner Ct',
   city: 'Nampa',
   region: 'ID',
@@ -13,7 +16,7 @@ export const site = {
   owner: 'Scott Mitchell',
   googleReviewUrl: 'https://g.page/r/Cb_cbhrvRn32EBM/review',
   googleProfileUrl: 'https://maps.google.com/?cid=17761430498173705407',
-  rating: { value: 4.9, count: 33 },
+  rating: { value: 4.9, count: 34 },
   hours: [
     { days: 'Monday to Friday', opens: '8:00 am', closes: '8:00 pm', schema: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], o: '08:00', c: '20:00' },
     { days: 'Saturday', opens: '8:00 am', closes: '12:00 pm', schema: ['Saturday'], o: '08:00', c: '12:00' },
@@ -69,13 +72,14 @@ export const legal = [
   { label: 'Privacy policy', href: '/privacy-policy/' },
   { label: 'Terms of service', href: '/terms-of-service/' },
   { label: 'SMS terms', href: '/sms-terms-and-conditions/' },
+  { label: 'Data deletion', href: '/data-deletion/' },
   { label: 'Sitemap', href: '/sitemap/' },
 ] as const;
 
 // Perfiles en plataformas de reseñas. Google se midió; Yelp, Angi y HomeAdvisor salen de kb/ y del
 // sitio actual, y sus páginas piden verificación anti-bot, así que no se pudo confirmar que estén activas.
 export const platforms = [
-  { name: 'Google', icon: 'logos:google-icon', href: 'https://maps.google.com/?cid=17761430498173705407', note: '4.9 from 33 reviews', color: '#ffffff' },
+  { name: 'Google', icon: 'logos:google-icon', href: 'https://maps.google.com/?cid=17761430498173705407', note: '4.9 from 34 reviews', color: '#ffffff' },
   { name: 'Yelp', icon: 'simple-icons:yelp', href: 'https://www.yelp.com/biz/superior-striping-nampa', note: 'Reviews on Yelp', color: '#d32323' },
   { name: 'Angi', icon: null, href: 'https://www.angi.com/companylist/us/id/nampa/superior-striping-llc-reviews-10941535.htm', note: 'Reviews on Angi', color: '#ff6153' },
   { name: 'HomeAdvisor', icon: 'simple-icons:homeadvisor', href: 'https://www.homeadvisor.com/rated.SuperiorStriping.91076899.html', note: 'Reviews on HomeAdvisor', color: '#f68315' },

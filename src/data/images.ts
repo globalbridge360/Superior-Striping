@@ -30,6 +30,65 @@ import caseEagle from '../assets/img/case-eagle-forest-products.webp';
 import caseChurch from '../assets/img/case-church-boise.webp';
 import caseMaverik from '../assets/img/case-maverik-boise.webp';
 import footerLine from '../assets/img/footer-fresh-line.webp';
+import sealcoatHose from '../assets/img/hero-poster-sealcoating-crew.jpg';
+// Galería (/gallery/): fotos de trabajos tomadas de la galería del sitio anterior
+import galSealCrewLot from '../assets/img/nampa-commercial-lot-sealcoating-crew-2.webp';
+import galSealWarehouse from '../assets/img/nampa-warehouse-lot-sealcoating.webp';
+import galSealProgress from '../assets/img/nampa-commercial-lot-sealcoating-antes.webp';
+import galSealAutozone from '../assets/img/caldwell-retail-lot-sealcoating.webp';
+import galSealCampingWorld from '../assets/img/caldwell-retail-lot-sealcoating-layout.webp';
+import galSealHeritage from '../assets/img/boise-club-lot-sealcoating-striping-despues.webp';
+import galSealDriveway from '../assets/img/boise-driveway-sealcoating-despues.webp';
+import galSealVisionSqueegee from '../assets/img/nampa-industrial-lot-sealcoating-squeegee.webp';
+import galSealVisionSpray from '../assets/img/nampa-industrial-lot-sealcoating-spray.webp';
+import galStripeLargeLot from '../assets/img/boise-commercial-lot-line-striping.webp';
+import galStripeArrow from '../assets/img/boise-lot-line-striping-arrow-stencil.webp';
+import galStripeSpeedBump from '../assets/img/boise-lot-speed-bump-painting.webp';
+import galStripeHeritage from '../assets/img/boise-club-lot-line-striping-despues.webp';
+import galAdaStencil2 from '../assets/img/treasure-valley-lot-ada-symbol-stencil-2.webp';
+import galAdaStall from '../assets/img/treasure-valley-lot-ada-stall-striping.webp';
+import galAdaSymbolStriper from '../assets/img/treasure-valley-lot-ada-symbol-despues.webp';
+import galEvStalls from '../assets/img/treasure-valley-lot-ev-charging-stall-striping.webp';
+import galWarehouseFloor from '../assets/img/treasure-valley-warehouse-floor-line-striping.webp';
+import galGarageArrows from '../assets/img/treasure-valley-parking-garage-line-striping.webp';
+import galCrackLoading from '../assets/img/treasure-valley-lot-crack-filling.webp';
+import galCrackVision from '../assets/img/nampa-industrial-lot-crack-filling.webp';
+import galCrackVisionLot from '../assets/img/nampa-industrial-lot-crack-filling-2.webp';
+import galCrackDriveway from '../assets/img/driveway-crack-filling-walk-behind.jpeg';
+import galPatchRake from '../assets/img/lot-asphalt-patching-rake-hot-mix.jpeg';
+import galPatchAlley from '../assets/img/boise-lot-asphalt-patching.webp';
+import galPatchSawCut from '../assets/img/boise-lot-asphalt-patching-saw-cut-antes.webp';
+import galPatchMaverikSkid from '../assets/img/boise-gas-station-asphalt-patching-excavation.webp';
+import galPatchMaverikBase from '../assets/img/boise-gas-station-asphalt-patching-base.webp';
+import galPatchMaverikDone from '../assets/img/boise-gas-station-asphalt-patching-despues.webp';
+import galPatchTwinFalls from '../assets/img/twin-falls-commercial-lot-asphalt-patching.webp';
+import galPaveCaldwellRoller from '../assets/img/caldwell-driveway-asphalt-paving.jpg';
+import galPaveCaldwellGrading from '../assets/img/caldwell-driveway-asphalt-paving-grading.webp';
+import galPaveCaldwellLoading from '../assets/img/caldwell-driveway-asphalt-paving-loading.webp';
+import galPaveCaldwellPlate from '../assets/img/caldwell-driveway-asphalt-paving-compaction.webp';
+import galPaveTwinFallsWarehouse from '../assets/img/twin-falls-warehouse-lot-asphalt-paving.webp';
+import galPaveTwinFallsReplaced from '../assets/img/twin-falls-lot-asphalt-paving-despues.webp';
+import galPavePaver from '../assets/img/treasure-valley-commercial-lot-asphalt-paving-paver.webp';
+import galPaveSkidHopper from '../assets/img/commercial-lot-asphalt-paving-paver-hopper.webp';
+import galPaveOpenHopper from '../assets/img/commercial-lot-asphalt-paving-paver-open-hopper.webp';
+import galPaveCrew from '../assets/img/treasure-valley-lot-asphalt-paving-crew.webp';
+import galPaveMat from '../assets/img/lot-asphalt-paving-mat-gravel-base.webp';
+import galBollardsTank from '../assets/img/treasure-valley-industrial-building-bollards.webp';
+import galBollardsWall from '../assets/img/commercial-building-bollards-row-wall.webp';
+import galBollardsFence from '../assets/img/lot-bollards-row-fence-line.webp';
+import galBollardsRed from '../assets/img/storefront-bollards-parking-blocks-striping.webp';
+import galParkingBlocks from '../assets/img/treasure-valley-lot-parking-blocks.webp';
+import galParkingBlocksRow from '../assets/img/treasure-valley-lot-parking-blocks-2.webp';
+import galParkingSign from '../assets/img/treasure-valley-lot-parking-sign.webp';
+import galAdaBollardsBlocks from '../assets/img/treasure-valley-lot-ada-stall-bollards-blocks.webp';
+import galGravelDriveway from '../assets/img/meridian-driveway-gravel-despues.webp';
+import galGravelYard from '../assets/img/nampa-driveway-rock-hauling.webp';
+import galDumpTruck from '../assets/img/treasure-valley-rock-hauling-dump-truck.webp';
+import galGravelHouse from '../assets/img/driveway-crushed-rock-house.webp';
+import galGravelCarport from '../assets/img/gravel-parking-area-carport.webp';
+import galGravelLoop from '../assets/img/gravel-driveway-loop-island.webp';
+import galGravelSidePath from '../assets/img/gravel-side-path-house.webp';
+import galTruckLoading from '../assets/img/rock-hauling-dump-truck-loading.webp';
 
 export interface SiteImage {
   src: ImageMetadata;
@@ -194,5 +253,315 @@ export const images = {
     alt: 'Fresh yellow line painted across newly sealed asphalt',
     description: 'A fresh yellow line on newly sealed asphalt.',
     location: 'Treasure Valley, Idaho',
+  },
+  sealcoatHose: {
+    src: sealcoatHose,
+    alt: 'Superior Striping crew pulling spray hoses across a commercial parking lot as the sealcoat goes down',
+    description: 'The crew spraying sealer across a commercial lot in the Treasure Valley, with the cracks already filled.',
+    location: 'Treasure Valley, Idaho',
+  },
+  // Galería (/gallery/). `location` solo donde la ciudad consta en el contenido o en un caso publicado
+  galSealCrewLot: {
+    src: galSealCrewLot,
+    alt: 'Crew member spreading sealcoat with a squeegee on a large lot beside a warehouse, with more crew behind',
+    description: 'The crew sealcoating a large asphalt lot.',
+  },
+  galSealWarehouse: {
+    src: galSealWarehouse,
+    alt: 'Crew member brushing sealcoat along the concrete edge of a lot beside a warehouse',
+    description: 'A sealcoated lot beside a warehouse.',
+  },
+  galSealProgress: {
+    src: galSealProgress,
+    alt: 'Squeegee pulling black sealcoat across a commercial lot, with the unsealed section still gray',
+    description: 'A commercial lot partway through sealcoating. The gray section has not been sealed yet.',
+  },
+  galSealAutozone: {
+    src: galSealAutozone,
+    alt: 'Crew sealcoating a large commercial parking lot under a cloudy sky',
+    description: 'AutoZone parking lot in Caldwell.',
+    location: 'Caldwell, Idaho',
+  },
+  galSealCampingWorld: {
+    src: galSealCampingWorld,
+    alt: 'Freshly sealed lot under a large American flag, with chalk layout lines ready for striping',
+    description: 'Camping World lot in Caldwell.',
+    location: 'Caldwell, Idaho',
+  },
+  galSealHeritage: {
+    src: galSealHeritage,
+    alt: 'Sealcoated and striped parking lot with a blue accessible stall in front of a single-story building',
+    description: 'Heritage Social Club parking lot in Boise.',
+    location: 'Boise, Idaho',
+  },
+  galSealDriveway: {
+    src: galSealDriveway,
+    alt: 'Long curved asphalt driveway with fresh sealcoat, winding past a lawn and willow trees',
+    description: 'A freshly sealed asphalt driveway.',
+  },
+  galSealVisionSqueegee: {
+    src: galSealVisionSqueegee,
+    alt: 'Squeegee spreading wet sealcoat over gray asphalt beside a building',
+    description: 'Sealcoat going down at Vision Bioenergy Oilseeds in Nampa, part of a 66,413 sq ft job.',
+    location: 'Nampa, Idaho',
+  },
+  galSealVisionSpray: {
+    src: galSealVisionSpray,
+    alt: 'Crew member spraying sealcoat with a hose and wand across a striped lot',
+    description: 'Spraying sealer at Vision Bioenergy Oilseeds in Nampa.',
+    location: 'Nampa, Idaho',
+  },
+  galStripeLargeLot: {
+    src: galStripeLargeLot,
+    alt: 'Large commercial parking lot with fresh white stall lines and a crew member striping in the distance',
+    description: 'Fresh stall lines on a large commercial lot.',
+  },
+  galStripeArrow: {
+    src: galStripeArrow,
+    alt: 'Crew member spraying a yellow directional arrow through a stencil on black asphalt',
+    description: 'Painting a directional arrow through a stencil.',
+  },
+  galStripeSpeedBump: {
+    src: galStripeSpeedBump,
+    alt: 'Crew member spraying a speed bump with yellow paint',
+    description: 'Spraying a speed bump yellow.',
+  },
+  galStripeHeritage: {
+    src: galStripeHeritage,
+    alt: 'Restriped parking lot with white stall lines in front of a single-story building',
+    description: 'Heritage Social Club parking lot in Boise.',
+    location: 'Boise, Idaho',
+  },
+  galAdaStencil2: {
+    src: galAdaStencil2,
+    alt: 'Crew member spraying a blue accessible parking symbol through a white stencil',
+    description: 'Painting an accessible parking symbol through a stencil.',
+  },
+  galAdaStall: {
+    src: galAdaStall,
+    alt: 'Crew member spraying the blue border of an accessible parking stall inside a wooden frame',
+    description: 'An ADA accessible stall painted on a sealcoated lot.',
+  },
+  galAdaSymbolStriper: {
+    src: galAdaSymbolStriper,
+    alt: 'Fresh blue accessible parking symbol on sealed asphalt with a line striping machine behind it',
+    description: 'A freshly painted accessible parking symbol, with the striper behind it.',
+  },
+  galEvStalls: {
+    src: galEvStalls,
+    alt: 'Blue accessible parking symbol, hatched access aisle and green EV stall markings at a charging station',
+    description: 'EV charging stall markings.',
+  },
+  galWarehouseFloor: {
+    src: galWarehouseFloor,
+    alt: 'Yellow painted floor lines across a concrete warehouse floor',
+    description: 'Warehouse floor line striping.',
+  },
+  galGarageArrows: {
+    src: galGarageArrows,
+    alt: 'Yellow directional arrows painted on the concrete floor of a covered parking entrance',
+    description: 'Directional markings in an indoor parking garage.',
+  },
+  galCrackLoading: {
+    src: galCrackLoading,
+    alt: 'Crew member loading a block of crack sealant into the melter kettle',
+    description: 'Loading a block of rubber crack sealant into the melter.',
+  },
+  galCrackVision: {
+    src: galCrackVision,
+    alt: 'Crew member applying hot rubber crack sealer with a walk-behind applicator on an industrial parking lot',
+    description: 'Hot rubber crack filling at Vision Bioenergy Oilseeds in Nampa, part of a 66,413 sq ft sealcoating job.',
+    location: 'Nampa, Idaho',
+  },
+  galCrackVisionLot: {
+    src: galCrackVisionLot,
+    alt: 'Crew member filling cracks with a walk-behind applicator across an industrial lot',
+    description: 'Crack filling across the lot at Vision Bioenergy Oilseeds in Nampa.',
+    location: 'Nampa, Idaho',
+  },
+  galCrackDriveway: {
+    src: galCrackDriveway,
+    alt: 'Crew member pushing a walk-behind machine along the cracks of a long residential driveway',
+    description: 'Crack filling on a residential driveway.',
+  },
+  galPatchRake: {
+    src: galPatchRake,
+    alt: 'Crew member raking fresh hot-mix asphalt level in front of the paver in an apartment parking lot',
+    description: 'Raking hot-mix level during a parking lot patch repair.',
+  },
+  galPatchAlley: {
+    src: galPatchAlley,
+    alt: 'Long strip of fresh black asphalt down an alley between buildings, marked with orange delineators',
+    description: 'A long asphalt patch down a commercial alley.',
+  },
+  galPatchSawCut: {
+    src: galPatchSawCut,
+    alt: 'Worker saw-cutting the edge of a damaged asphalt section with a walk-behind saw',
+    description: 'Saw-cutting the edge of a damaged section before it is removed.',
+  },
+  galPatchMaverikSkid: {
+    src: galPatchMaverikSkid,
+    alt: 'Skid steer clearing out a section of damaged pavement in front of gas station fuel pumps',
+    description: 'Removing the damaged section at the Maverik gas station in Boise.',
+    location: 'Boise, Idaho',
+  },
+  galPatchMaverikBase: {
+    src: galPatchMaverikBase,
+    alt: 'Saw-cut rectangle with a compacted gravel base, ready for asphalt',
+    description: 'The saw-cut area with its base rebuilt and compacted, at the Maverik job in Boise.',
+    location: 'Boise, Idaho',
+  },
+  galPatchMaverikDone: {
+    src: galPatchMaverikDone,
+    alt: 'Finished rectangular asphalt patch marked off with orange cones in a gas station lot',
+    description: 'Saw-cut patch at a Maverik gas station in Boise, compacted flush with the lot around it.',
+    location: 'Boise, Idaho',
+  },
+  galPatchTwinFalls: {
+    src: galPatchTwinFalls,
+    alt: 'Panoramic view of a large area of new asphalt on a commercial lot, with a roller at the far side',
+    description: 'A large commercial asphalt repair in Twin Falls, Idaho.',
+    location: 'Twin Falls, Idaho',
+  },
+  galPaveCaldwellRoller: {
+    src: galPaveCaldwellRoller,
+    alt: 'Operator on a double-drum roller compacting a freshly paved asphalt driveway',
+    description: 'Asphalt driveway paving in Caldwell: about 2,500 sq ft with a 2.5 to 3 inch hot-mix mat.',
+    location: 'Caldwell, Idaho',
+  },
+  galPaveCaldwellGrading: {
+    src: galPaveCaldwellGrading,
+    alt: 'Compact track loader grading the gravel base for a new driveway',
+    description: 'Grading the base before paving on the Caldwell driveway job.',
+    location: 'Caldwell, Idaho',
+  },
+  galPaveCaldwellLoading: {
+    src: galPaveCaldwellLoading,
+    alt: 'Loader bucket tipping steaming hot-mix asphalt into the paver hopper',
+    description: 'Loading hot-mix into the paver on the Caldwell driveway job.',
+    location: 'Caldwell, Idaho',
+  },
+  galPaveCaldwellPlate: {
+    src: galPaveCaldwellPlate,
+    alt: 'Plate compactor working the edge of fresh asphalt next to a chain-link fence',
+    description: 'Compacting the edge by hand along the fence on the Caldwell driveway job.',
+    location: 'Caldwell, Idaho',
+  },
+  galPaveTwinFallsWarehouse: {
+    src: galPaveTwinFallsWarehouse,
+    alt: 'Fresh asphalt paving in front of a white commercial warehouse',
+    description: 'Asphalt paving at a commercial warehouse in Twin Falls, Idaho.',
+    location: 'Twin Falls, Idaho',
+  },
+  galPaveTwinFallsReplaced: {
+    src: galPaveTwinFallsReplaced,
+    alt: 'New asphalt surface where the old pavement was removed and replaced',
+    description: 'Old pavement removed and replaced with new asphalt in Twin Falls, Idaho.',
+    location: 'Twin Falls, Idaho',
+  },
+  galPavePaver: {
+    src: galPavePaver,
+    alt: 'Crew member on a paver laying hot-mix asphalt on a commercial parking lot',
+    description: 'Our paver laying new asphalt on a commercial lot.',
+  },
+  galPaveSkidHopper: {
+    src: galPaveSkidHopper,
+    alt: 'Skid steer bucket dumping hot-mix asphalt into the paver hopper',
+    description: 'Feeding hot-mix into the paver hopper.',
+  },
+  galPaveOpenHopper: {
+    src: galPaveOpenHopper,
+    alt: 'Two crew members running a paver with its hopper wings open on a parking lot',
+    description: 'Two of the crew running the paver on a parking lot.',
+  },
+  galPaveCrew: {
+    src: galPaveCrew,
+    alt: 'Two crew members working a paver and a hand tool on fresh asphalt over a gravel base',
+    description: 'The paving crew at work.',
+  },
+  galPaveMat: {
+    src: galPaveMat,
+    alt: 'Paver laying a mat of fresh asphalt over a prepared gravel base',
+    description: 'Fresh asphalt going down over a prepared gravel base.',
+  },
+  galBollardsTank: {
+    src: galBollardsTank,
+    alt: 'Yellow safety bollards around a fuel tank beside a metal industrial building',
+    description: 'Safety bollards protecting an industrial building.',
+  },
+  galBollardsWall: {
+    src: galBollardsWall,
+    alt: 'Row of yellow steel bollards along the wall of a metal commercial building',
+    description: 'A row of steel bollards along a building wall.',
+  },
+  galBollardsFence: {
+    src: galBollardsFence,
+    alt: 'Row of yellow bollards installed along a chain-link fence beside a road',
+    description: 'Bollards set along a fence line.',
+  },
+  galBollardsRed: {
+    src: galBollardsRed,
+    alt: 'Red bollards and concrete parking blocks along a storefront with fresh yellow stall lines',
+    description: 'Bollards, parking blocks and new stall lines along a storefront.',
+  },
+  galParkingBlocks: {
+    src: galParkingBlocks,
+    alt: 'Concrete parking blocks set at the head of freshly striped stalls',
+    description: 'Parking blocks set at the head of freshly striped stalls.',
+  },
+  galParkingBlocksRow: {
+    src: galParkingBlocksRow,
+    alt: 'Long row of new concrete parking blocks and white stall lines on fresh asphalt',
+    description: 'A long row of parking blocks on a newly striped lot.',
+  },
+  galParkingSign: {
+    src: galParkingSign,
+    alt: 'Crew member bolting a reserved accessible parking sign to a post on a truck tailgate',
+    description: 'Installing a reserved accessible parking sign on a post.',
+  },
+  galAdaBollardsBlocks: {
+    src: galAdaBollardsBlocks,
+    alt: 'Storefront parking with yellow stall lines, blue accessible stalls, parking blocks and bollards',
+    description: 'An accessible stall with bollards and parking blocks.',
+  },
+  galGravelDriveway: {
+    src: galGravelDriveway,
+    alt: 'Wide gravel driveway with fresh rock spread and leveled',
+    description: 'A gravel driveway with fresh rock spread and leveled.',
+  },
+  galGravelYard: {
+    src: galGravelYard,
+    alt: 'Fresh gravel spread across a fenced backyard',
+    description: 'Gravel delivered and spread at a residential property.',
+  },
+  galDumpTruck: {
+    src: galDumpTruck,
+    alt: 'White Superior Striping dump truck parked on a gravel lot',
+    description: 'The dump truck we haul rock with.',
+  },
+  galGravelHouse: {
+    src: galGravelHouse,
+    alt: 'Crushed rock spread around a gray house and outbuildings with white fences',
+    description: 'Crushed rock spread across a driveway and yard.',
+  },
+  galGravelCarport: {
+    src: galGravelCarport,
+    alt: 'Crushed rock parking area around a metal carport beside a white fence',
+    description: 'A gravel parking area around a carport.',
+  },
+  galGravelLoop: {
+    src: galGravelLoop,
+    alt: 'Gravel driveway looping around a planted island toward a red shed',
+    description: 'A gravel driveway spread and leveled around a planted island.',
+  },
+  galGravelSidePath: {
+    src: galGravelSidePath,
+    alt: 'Gravel side path running along a house toward the street',
+    description: 'A gravel path along the side of a house.',
+  },
+  galTruckLoading: {
+    src: galTruckLoading,
+    alt: 'Loader tipping aggregate into the Superior Striping dump truck at a gravel pit',
+    description: 'Loading the dump truck with aggregate.',
   },
 } satisfies Record<string, SiteImage>;

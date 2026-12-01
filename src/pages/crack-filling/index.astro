@@ -1,0 +1,172 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import Media from '../../components/Media.astro';
+import Pattern from '../../components/Pattern.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Threshold from '../../components/sections/Threshold.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Chapters from '../../components/sections/Chapters.astro';
+import Compare from '../../components/sections/Compare.astro';
+import ServiceAreas from '../../components/sections/ServiceAreas.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
+import { site as biz, cities, cta } from '../../data/site';
+import { images } from '../../data/images';
+import { illustrations } from '../../data/illustrations';
+import { meta, hero, whatIs, threshold, process, material, includes, compare, planning, jobs, howItWorks, areas, faq, closing } from '../../data/crack-filling';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/crack-filling/`;
+
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Asphalt Crack Filling', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Asphalt crack filling',
+      serviceType: 'Asphalt crack filling',
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="crack-filling" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Asphalt Crack Filling' }]}
+    facts={hero.facts}
+    rating
+    image={images.svcCrack}
+    position="object-[62%_center]"
+  />
+
+  <Story id="what-is" title={whatIs.title} paragraphs={whatIs.paragraphs} />
+
+  <Threshold
+    id="right-repair"
+    badge="The limit"
+    title={threshold.title}
+    intro={threshold.intro}
+    figure={threshold.figure}
+    zones={threshold.zones}
+    mark={threshold.mark}
+    scaleLabel={threshold.scaleLabel}
+    columns={threshold.columns}
+    rows={threshold.rows}
+    highlight={threshold.highlight}
+    after={threshold.after}
+  />
+
+  <Steps id="process" badge="Process" title={process.title} intro={process.intro} image={images.blogCrack} steps={process.steps}>
+    <p>{process.closing}</p>
+  </Steps>
+
+  <Chapters items={material} />
+
+  <Story id="includes" badge="Included" title={includes.title} paragraphs={includes.paragraphs} stat={includes.stat} surface="concrete">
+    <p class="pt-3 text-lg font-semibold" data-reveal>{includes.notIncludedLabel}</p>
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        includes.notIncluded.map((d) => (
+          <li class="flex items-start gap-4 py-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-ink-muted">
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg text-ink-soft">{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-lg text-ink-soft" data-reveal>{includes.claim}</p>
+  </Story>
+
+  <Compare id="compare" badge="Options" title={compare.title} columns={compare.columns} rows={compare.rows} highlight={0} note={compare.note} />
+
+  <Chapters items={planning} surface="concrete" />
+
+  <Story id="jobs" badge="Our work" title={jobs.title} paragraphs={[]} stat={jobs.stat}>
+    <p class="lead" data-reveal set:html={jobs.first} />
+    <figure class="rounded-[var(--radius-card)] bg-concrete p-6 md:p-8" data-reveal>
+      <blockquote class="font-display text-[1.375rem] font-medium leading-tight md:text-[1.6rem]">
+        <p>“{jobs.quote}”</p>
+      </blockquote>
+      <figcaption class="mt-4 flex items-center gap-2 text-sm text-ink-muted">
+        <Icon name="ph:star-fill" size={16} class="text-orange" aria-hidden="true" />
+        {jobs.quoteBy}
+      </figcaption>
+    </figure>
+    <p class="text-lg text-ink-soft" data-reveal set:html={jobs.last} />
+  </Story>
+
+  <Steps id="how-it-works" badge="How it works" title={howItWorks.title} steps={howItWorks.steps} />
+
+  <ServiceAreas title={areas.title} text={areas.text}>{areas.extra}</ServiceAreas>
+
+  <Faq items={faq} title="Asphalt crack filling questions" intro="" link={null} />
+
+  <section id="estimate" class="section-y bg-paper" aria-labelledby="estimate-title">
+    <div class="site-container">
+      <div class="relative isolate grid items-center gap-8 overflow-hidden rounded-[1.5rem] border border-line bg-concrete p-7 md:p-12 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+        <Pattern kind="asphalt" fade="bottom-right" />
+        <div>
+          <Badge>Free estimate</Badge>
+          <h2 id="estimate-title" class="h-section mt-5 max-w-[12ch]" data-split>{closing.title}</h2>
+          <p class="mt-6 max-w-[38rem] text-lg text-ink-soft" data-reveal>
+            Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a>. A couple of photos help if you have them. Scott Mitchell, the owner, calls back within one business day to set a time to look at the cracks. We tell you which ones can be filled and which need more than that, and you get a written quote before any work is scheduled.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-5" data-reveal>
+            <Button href={cta.href} label={cta.label} />
+            <a href={biz.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold">
+              <Icon name="ph:phone-fill" size={20} class="text-orange-deep" aria-hidden="true" />
+              {biz.phone}
+            </a>
+          </div>
+        </div>
+        <Media
+          image={illustrations.crack}
+          class="mx-auto aspect-square w-48 sm:w-60 lg:w-full lg:max-w-[20rem]"
+          imgClass="!object-contain"
+          sizes="(min-width: 1024px) 320px, 240px"
+          widths={[320, 480, 640]}
+          fallbackFormat="png"
+          caption="none"
+        />
+      </div>
+    </div>
+  </section>
+
+  <p class="site-container bg-paper pb-12 text-sm text-ink-muted">Updated November 2026</p>
+</BaseLayout>

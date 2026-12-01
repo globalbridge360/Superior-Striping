@@ -1,0 +1,143 @@
+---
+// Galería de fotos de obra en grupos (por servicio), con índice de anclas y pie visible bajo cada foto.
+// Cada grupo es una <section> con su H2, una o dos frases con el enlace al pilar y un mosaico de tamaños mezclados:
+//  - std  1 columna, cuadrada         - wide 2 columnas, 2:1
+//  - tall 1 columna, 2 filas          - big  2 columnas, 2 filas
+// El tamaño sale de la proporción y la resolución del original (una foto de 1000 px no se amplía a 2 columnas
+// salvo que sea apaisada 16:9); `size` en el dato lo fuerza. Rejilla de 2 columnas en móvil y 4 desde 768 px:
+// si las celdas de un grupo suman un múltiplo de 4, el mosaico cierra sin huecos en ambos anchos. Las superficies alternan papel y concreto.
+// Todas las fotos van en el HTML. Cada una enlaza a su versión grande (funciona sin JS; abre en pestaña nueva).
+import { getImage } from 'astro:assets';
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import type { SiteImage } from '../../data/images';
+
+type Size = 'std' | 'tall' | 'wide' | 'big';
+interface Item {
+  image: SiteImage;
+  size?: Size;
+  position?: string;
+}
+interface Group {
+  id: string;
+  /** Nombre corto para el índice */
+  label: string;
+  title: string;
+  /** Texto bajo el título (HTML; enlaces con `text-link`) */
+  intro?: string;
+  items: Item[];
+}
+interface Props {
+  groups: Group[];
+  /** Nombre accesible del índice */
+  navLabel?: string;
+  /** Palabra que acompaña al recuento de cada grupo */
+  unit?: string;
+}
+const { groups, navLabel = 'Photo groups', unit = 'photos' } = Astro.props;
+
+const autoSize = ({ src }: SiteImage): Size => {
+  const r = src.width / src.height;
+  if (r < 0.7) return 'tall';
+  if (r >= 1.5) return src.width >= 900 ? 'wide' : 'std';
+  return src.width >= 1900 ? 'big' : 'std';
+};
+const box: Record<Size, string> = {
+  std: '',
+  tall: 'row-span-2',
+  wide: 'col-span-2',
+  big: 'col-span-2 row-span-2',
+};
+// Proporción base del marco; el marco crece para llenar la fila cuando el vecino es más alto
+const frame: Record<Size, string> = {
+  std: 'aspect-square',
+  tall: 'aspect-[1/2]',
+  wide: 'aspect-[2/1]',
+  big: 'aspect-[10/9]',
+};
+const one = '(min-width: 1424px) 330px, (min-width: 768px) 23vw, 46vw';
+const two = '(min-width: 1424px) 680px, (min-width: 768px) 47vw, 94vw';
+
+const num = (n: number) => String(n + 1).padStart(2, '0');
+const view = await Promise.all(
+  groups.map(async (g) => ({
+    ...g,
+    items: await Promise.all(
+      g.items.map(async (it) => {
+        const size = it.size ?? autoSize(it.image);
+        const full = await getImage({ src: it.image.src, width: Math.min(it.image.src.width, 1600), format: 'webp', quality: 72 });
+        return { ...it, size, full: full.src };
+      })
+    ),
+  }))
+);
+---
+
+<nav class="border-b border-line bg-paper" aria-label={navLabel}>
+  <ul class="site-container flex flex-wrap gap-2.5 py-5 md:py-6">
+    {
+      view.map((g) => (
+        <li>
+          <a
+            href={`#${g.id}`}
+            class="group inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] border border-line bg-concrete py-1.5 pl-4 pr-2 font-medium transition-colors duration-300 hover:border-orange"
+          >
+            {g.label}
+            <span class="grid h-7 min-w-7 place-items-center rounded-[var(--radius-pill)] bg-paper px-2 text-sm text-ink-muted">
+              {g.items.length}
+              <span class="sr-only"> {unit}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+{
+  view.map((g, gi) => (
+    <section id={g.id} class:list={['section-y relative isolate scroll-mt-20', gi % 2 === 0 ? 'bg-concrete' : 'bg-paper']} aria-labelledby={`${g.id}-title`}>
+      {gi % 3 === 0 && <Pattern kind="topo" fade={gi % 2 === 0 ? 'top-right' : 'top-left'} />}
+      <div class="site-container">
+        <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <p class="flex items-center gap-3 text-sm text-ink-muted">
+              <span class="font-display text-base font-medium text-orange-deep" aria-hidden="true">{num(gi)}</span>
+              <span class="h-px w-8 bg-line" aria-hidden="true" />
+              {g.items.length} {unit}
+            </p>
+            <h2 id={`${g.id}-title`} class="h-section mt-4 max-w-[16ch]" data-split>{g.title}</h2>
+          </div>
+          {g.intro && <p class="max-w-[36rem] text-lg text-ink-soft" data-reveal set:html={g.intro} />}
+        </div>
+
+        <ul class="mt-10 grid grid-flow-row-dense grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-x-5 lg:mt-14">
+          {g.items.map((it) => (
+            <li class={box[it.size] || undefined} data-reveal>
+              <figure class="flex h-full flex-col">
+                <a
+                  href={it.full}
+                  target="_blank"
+                  rel="noopener"
+                  data-barba-prevent
+                  class:list={['group relative block w-full flex-1 cursor-zoom-in overflow-hidden rounded-[var(--radius-card)] bg-asphalt', frame[it.size]]}
+                >
+                  <Media
+                    image={it.image}
+                    class="absolute inset-0 h-full w-full"
+                    imgClass={`transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] ${it.position ?? ''}`}
+                    sizes={it.size === 'wide' || it.size === 'big' ? two : one}
+                    widths={it.size === 'wide' || it.size === 'big' ? [480, 720, 1000, 1400] : [240, 360, 480, 720]}
+                    caption="none"
+                  />
+                  <span class="sr-only"> (opens the full photo in a new tab)</span>
+                </a>
+                <figcaption class="mt-2.5 text-sm leading-snug text-ink-soft">{it.image.description}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))
+}

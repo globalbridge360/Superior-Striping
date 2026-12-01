@@ -1,0 +1,97 @@
+---
+// Índice del blog. Texto literal de contenido/05-blog/blog.md (actualizado el 2026-11-26).
+// Los posts salen de la colección `posts`: solo aparecen los publicados (ver scripts/import-posts.mjs).
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Season from '../../components/sections/Season.astro';
+import PostFeature from '../../components/PostFeature.astro';
+import PostTopics from '../../components/PostTopics.astro';
+import { businessNode, BUSINESS_ID } from '../../data/schema';
+import { site as siteData } from '../../data/site';
+import { images } from '../../data/images';
+import { getPosts, postImage, postTopics } from '../../data/posts';
+import logo from '../../assets/img/logo-superior-striping.png';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/blog/`;
+const title = 'Asphalt Maintenance Blog | Superior Striping';
+const description = 'Answers to common asphalt questions in the Treasure Valley: sealcoating, cracks, patching, striping and gravel driveways. Read on or call us.';
+
+const posts = await getPosts();
+const topics = postTopics.map((t) => ({ ...t, posts: posts.filter((p) => p.data.topic === t.id) })).filter((t) => t.posts.length > 0);
+
+// Destacado: el post más reciente cuya foto aguanta la tarjeta grande (680 px de ancho, el doble en pantallas densas)
+const featured = [...posts].sort((a, b) => b.data.published.localeCompare(a.data.published)).find((p) => postImage(p.data.image, 1360));
+const lastmod = posts.map((p) => p.data.updated).sort().at(-1) ?? '2026-11-26';
+
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const heroImg = await getImage({ src: images.blogCrack.src, width: 1600, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), new URL(heroImg.src, site).toString()),
+    {
+      '@type': 'Blog',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      publisher: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      mainEntity: { '@id': `${pageUrl}#list` },
+      inLanguage: 'en-US',
+      dateModified: lastmod,
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      name: 'Superior Striping blog posts',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.h1, url: `${site}/${p.id}/` })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  namespace="blog"
+  jsonLd={jsonLd}
+  ogTitle="Asphalt Maintenance Blog | Superior Striping"
+  ogDescription="One question per post, answered by a Nampa asphalt contractor: sealcoating, cracks, patching, striping and gravel."
+>
+  <PageHero title="Asphalt Maintenance Tips for Treasure Valley Property Owners" crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} image={images.blogCrack} position="object-[center_45%]">
+    <Fragment slot="lead">
+      Each post on this asphalt maintenance blog answers one question we get from property owners in the Treasure Valley, with the numbers we use on our own jobs. They are written by Superior Striping, the asphalt contractor in
+      <a href="/" class="text-link text-paper">Nampa</a> owned by Scott Mitchell. Pick the topic that matches what you are looking at on your lot or driveway.
+    </Fragment>
+  </PageHero>
+
+  <PostFeature
+    title="What does this asphalt maintenance blog cover?"
+    text="The blog covers four things: sealcoating, cracks and patching, parking lot striping and gravel driveways. Every post takes one question, answers it in the first paragraph and then gives the detail: when to do the work in Idaho weather, what it involves and when a different repair is the better choice."
+    topics={topics.map((t) => ({ id: t.id, title: t.title, count: t.posts.length }))}
+    post={featured}
+    image={featured && postImage(featured.data.image)}
+  />
+
+  <PostTopics topics={topics} />
+
+  <Season id="ask" title="Have an asphalt question we have not answered?" image={images.blogStriper} showLogo={false}>
+    Call <a href={siteData.phoneHref} class="text-link whitespace-nowrap text-ink">{siteData.phone}</a> and ask. If the answer depends on your pavement, we will come out and look at it, and the estimate is free. The short version of most
+    answers is on our <a href="/faq/" class="text-link text-ink">sealcoating and striping FAQ</a>, and you can <a href="/contact-us/" class="text-link text-ink">request an estimate online</a> any time.
+  </Season>
+</BaseLayout>

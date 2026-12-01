@@ -24,7 +24,7 @@ Astro 7 (estático) + Tailwind CSS 4 + GSAP 3 (ScrollTrigger, SplitText) + Lenis
 | `src/styles/global.css` | Tokens (`@theme`), modo oscuro, clases base (`.site-container`, `.section-y`, `.badge`, `.btn-pill`, `.h-*`, `.lead`, `.notch`, `.link-arrow`) y estados iniciales de animación |
 | `src/layouts/BaseLayout.astro` | Único layout: head, tema antes de pintar, Header, `<main data-barba="container">`, Footer, barra móvil, cortina de transición |
 | `src/components/` | Piezas base (Button, Badge, Media, Pattern, Logo, Seo, EstimateForm) y el marco fijo (Header, Footer, MobileBar) |
-| `src/components/sections/` | Las 16 secciones de la home |
+| `src/components/sections/` | Las secciones: las 16 de la home y las añadidas después (§5) |
 | `src/data/site.ts` | NAP, horario, ciudades, servicios, navegación, plataformas y la etiqueta única del CTA |
 | `src/data/images.ts` | Catálogo de fotos con `alt`, `description` y `location` |
 | `src/data/illustrations.ts` | Catálogo de ilustraciones 3D |
@@ -35,7 +35,7 @@ Astro 7 (estático) + Tailwind CSS 4 + GSAP 3 (ScrollTrigger, SplitText) + Lenis
 | `public/patterns/` | SVG de las texturas de fondo |
 | `tools/contrast-audit.js` | Auditoría de contraste en ambos temas |
 
-Comandos: `npm run dev` (http://localhost:4321), `npm run build`, `npm run zip`. Reglas del proyecto: `README.md` (modo oscuro, movimiento), `AGENTS.md` (servidor de desarrollo) y `../rediseno/reglas-seo-geo.md` (SEO/GEO).
+Comandos: `npm run dev` (http://localhost:4321), `npm run build`, `npm run preview` (como en Cloudflare), `npm run deploy`. Se publica en Cloudflare Workers (`wrangler.jsonc`, cabeceras en `public/_headers`; las redirecciones 301 están pendientes e irán en un archivo _redirects dentro de public); el formulario aún no tiene destino de envío en ese hosting. Reglas del proyecto: `README.md` (modo oscuro, movimiento), `AGENTS.md` (servidor de desarrollo) y `../rediseno/reglas-seo-geo.md` (SEO/GEO).
 
 ## 3. Tokens
 
@@ -75,6 +75,7 @@ Naranja: sí en botones, el círculo de la flecha, iconos de acento y la raya ba
 | `.h-display` | 48 → 96 px (`clamp(3rem, 6.6vw, 6rem)`) | H1 de página |
 | `.h-page` | 42 → 80 px (`clamp(2.6rem, 5.4vw, 5rem)`) | H1 de página interior (lo usa PageHero) |
 | `.h-section` | 38 → 64 px (`clamp(2.4rem, 4.4vw, 4rem)`) | H2 de sección. Siempre con `max-w-[11ch]`…`[18ch]` para forzar 2 o 3 líneas |
+| `.h-sub` | 28 → 40 px (`clamp(1.75rem, 2.6vw, 2.5rem)`), interlineado 1.08 | H2 de más de ~8 palabras en una columna estrecha (Faq con `titleSize="sub"`) |
 | `.h-card` | 22 → 28 px, interlineado 1.12 | Título de tarjeta (H3) |
 | `.lead` | 20 px / 1.5 | Párrafo de entrada bajo un H2, con `text-ink-soft` y `max-w-[34rem]`–`[36rem]` |
 | `text-lg text-ink-soft` | 18 px | Párrafo de apoyo en columnas estrechas (`max-w-sm`) |
@@ -116,7 +117,7 @@ Curvas CSS: `--ease-out-quart`, `--ease-out-expo`. En GSAP: `expo.out` para entr
 
 ## 5. Catálogo de secciones
 
-Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props**: el texto está escrito dentro o viene de un archivo de datos de la home. "Contenido fijo" significa que antes de reutilizarla hay que pasarla a props con los valores actuales por defecto.
+Todas viven en `src/components/sections/`. "Contenido fijo" significa que antes de reutilizarla hay que pasarla a props con los valores actuales por defecto.
 
 ### Hero — `src/components/sections/Hero.astro`
 - **Para qué contenido:** frase corta de apoyo, nota de Google, H1 con segunda línea pequeña, CTA + teléfono, tarjeta de garantía.
@@ -129,6 +130,14 @@ Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props
 - **Aspecto:** foto a sangre detrás del texto con velo asfalto (más denso a la izquierda y abajo), ~780 px a 1440; migas, H1 con `.h-page`, raya naranja, lead, CTA único + teléfono, fila de datos con check.
 - **Movimiento:** los ganchos del hero (`data-hero`, `data-hero-media`, `data-hero-title`, `data-hero-stripe`, `data-hero-fade`); la barra móvil se esconde mientras se ve.
 - **Estado:** `reutilizable`. **Notas:** uno por página y siempre el primer bloque. La foto debe medir 1920 px de ancho o más (si no, la compilación falla) y verse nítida a tamaño real.
+- **Variantes:** `rating` (nota de Google enlazada, primer dato bajo el CTA) y `aside` (segundo párrafo en tarjeta de cristal: a la derecha en escritorio, bajo los datos en móvil).
+
+### Story — `src/components/sections/Story.astro`
+- **Para qué contenido:** prosa con título (2 a 5 párrafos): quién es la empresa, el dueño, la historia, la garantía, un caso. Props: `id`, `badge`, `title`, `paragraphs`, `surface` (`paper` | `concrete`), `stat` (`value`, `label`), `image`, `layout` (`side` | `wide`), `reverse`, `position`, `cutout`, `card` (`title`, `text`); slot para párrafos con enlaces o listas.
+- **Aspecto:** sin foto, cabecera sticky a la izquierda (con cifra opcional en tarjeta) y párrafos a la derecha; `side`, texto y foto 4:5 en dos mitades, con tarjeta clara montada; `cutout`, recorte transparente sobre panel con Pattern; `wide`, foto 16:9 debajo. El primer párrafo va como `.lead`.
+- **Movimiento:** `data-split`, `data-reveal`, parallax en la foto (no en `cutout`).
+- **Estado:** `reutilizable`. **Notas:** no usar dos variantes iguales seguidas; alternar con otra sección o cambiar de variante y superficie.
+- **Variantes:** sin foto con cifra, `side`, `side` + `reverse`, `cutout` + `card`, `wide`.
 
 ### SplitList — `src/components/sections/SplitList.astro`
 - **Para qué contenido:** un párrafo de entrada y una lista de 3 a 8 ítems de una línea, con foto. "Qué incluye", requisitos, "cuándo no conviene". Props: `id`, `badge`, `title`, `intro`, `items` (`text`, `href`, `linkLabel`), `image`, `reverse`, `mark` (`check` | `x`), `surface` (`paper` | `concrete`), `link`.
@@ -141,18 +150,21 @@ Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props
 - **Aspecto:** fondo de página con Pattern; cabecera sticky a la izquierda; filas `bg-paper` con número grande en `text-orange-deep`.
 - **Movimiento:** `data-split`, `data-reveal`.
 - **Estado:** `reutilizable`. **Notas:** Process queda para 3 pasos con ilustración (home).
+- **Variantes:** `title` opcional por paso (pasos sin título).
 
 ### Features — `src/components/sections/Features.astro`
 - **Para qué contenido:** 3 o 4 rasgos con ilustración 3D, título corto y una frase. Props: `id`, `badge`, `title`, `intro`, `features` (`art`, `title`, `text`), `tone` (`light` | `dark`).
 - **Aspecto:** cabecera en dos columnas (H2 e intro); tarjetas en fila con las pares bajadas e ilustración arriba; en móvil, ilustración a la izquierda y texto a la derecha. En `dark` la sección va sobre `bg-asphalt` y las tarjetas siguen siendo claras (`bg-paper`), porque la losa de las ilustraciones es oscura.
 - **Movimiento:** `data-split`, `data-reveal`.
 - **Estado:** `reutilizable`. **Notas:** `tone="dark"` es la sección asfalto de la página: una como mucho.
+- **Variantes:** `dark`; cada ítem acepta `html` en lugar de `text` (enlaces con `.text-link`; la tarjeta se apila en móvil); slot opcional para un párrafo de cierre con enlaces bajo las tarjetas.
 
 ### Compare — `src/components/sections/Compare.astro`
 - **Para qué contenido:** tabla de 2 a 5 filas y 3 columnas (opción, cifra, cuándo conviene) y una lista opcional de factores. Props: `id`, `badge`, `title`, `intro`, `columns`, `rows`, `highlight`, `note`, `factorsTitle`, `factors`.
 - **Aspecto:** `bg-paper`; cabecera a la izquierda; tabla en tarjeta con borde `border-line`; en móvil cada fila pasa a tarjeta con la etiqueta de la columna.
 - **Movimiento:** `data-split`, `data-reveal`.
 - **Estado:** `reutilizable`.
+- **Variantes:** `tone="dark"` (sección asfalto con la tabla en tarjeta clara; una por página), `after`, `outro`, `cycle` (`intro`, `unit`, `items`: tarjetas numeradas a todo el ancho). Admite tablas de 2 columnas y hasta 6 filas.
 
 ### LogoStrip — `src/components/sections/LogoStrip.astro`
 - **Para qué contenido:** 8 a 12 logos de clientes desde `src/data/clients.ts`.
@@ -189,24 +201,28 @@ Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props
 - **Aspecto:** foto enorme en tarjeta redondeada dentro del contenedor (640–820 px de alto), tarjeta clara arriba a la izquierda con `h-card`, texto y botón `dark`; logotipo gigante en blanco al pie.
 - **Movimiento:** `data-reveal`, parallax.
 - **Estado:** `reutilizable`. Props: `id`, `title`, `text`, `image`, `showLogo` (los valores por defecto son los de la home). **Notas:** es el CTA intermedio sobre foto; en interiores, `showLogo={false}` (queda más baja, sin el logotipo gigante).
+- **Variantes:** `showLogo`, `headingLevel` (`h2` | `h3`), `phone`; `text` o slot si lleva enlaces. En móvil el marco crece si la tarjeta es alta.
 
 ### Segments — `src/components/sections/Segments.astro`
 - **Para qué contenido:** 4 ítems con foto vertical 3:4, título y una frase; enlace de cierre.
 - **Aspecto:** `bg-paper` con Pattern; H2 solo, sin etiqueta; 4 columnas con la tarjeta de texto `bg-concrete` montada sobre el pie de la foto; las pares bajan.
 - **Movimiento:** `data-split`, `data-reveal`.
-- **Estado:** `contenido fijo`. **Notas:** es el patrón de "rejilla de tarjetas con foto". Los ítems no enlazan.
+- **Estado:** `reutilizable` (valores de la home por defecto). **Notas:** es el patrón de "rejilla de tarjetas con foto". Los ítems no enlazan.
+- **Variantes:** sin props es la sección de la home. Props `id`, `title`, `intro`, `items`, `compact` (más baja en móvil) y slot para un párrafo de cierre con enlaces.
 
 ### Testimonials — `src/components/sections/Testimonials.astro`
 - **Para qué contenido:** 4 a 6 reseñas literales (nombre, iniciales, cita de hasta ~170 caracteres); nota de Google; fila de plataformas.
 - **Aspecto:** `bg-concrete` con Pattern al centro; todo centrado; cita grande en fuente display; pestañas con iniciales; tarjeta ancha "Find us across the web" con botón `dark`.
 - **Movimiento:** `data-reviews` (cambio de pestaña con temporizador), `data-reveal`.
-- **Estado:** `contenido fijo` (las reseñas están en el archivo; nota y plataformas salen de `src/data/site.ts`).
+- **Estado:** `reutilizable` (valores de la home por defecto) (las reseñas están en el archivo; nota y plataformas salen de `src/data/site.ts`).
+- **Variantes:** `id`, `badge`, `title`, `titleVisible`, `headingLevel`, `reviews`, `source` (`label`, `icon`), `showRating`, `showPlatforms`, slot. Una instancia por página (`data-reviews`).
 
 ### Recognition — `src/components/sections/Recognition.astro`
 - **Para qué contenido:** un reconocimiento principal con imagen, H2, párrafo, CTA y 2 sellos.
 - **Aspecto:** `bg-paper` con Pattern; dos columnas: texto a la izquierda, medalla a la derecha con un brillo que pasa.
 - **Movimiento:** `data-split`, `data-reveal`, `@keyframes medal-shine`.
-- **Estado:** `contenido fijo`. **Notas:** el sello BBB se carga de su servidor y va sobre `bg-[#fff]` fijo. La estructura texto + imagen en dos columnas sirve de modelo.
+- **Estado:** `reutilizable` (valores de la home por defecto). **Notas:** el sello BBB se carga de su servidor y va sobre `bg-[#fff]` fijo. La estructura texto + imagen en dos columnas sirve de modelo.
+- **Variantes:** `id`, `badge`, `title`, `text` (o `null`), `items` (lista con check, `href` opcional), `showCta`, slot. La medalla, el sello Veteran Owned y BBB siguen fijos.
 
 ### Instagram — `src/components/sections/Instagram.astro`
 - **Para qué contenido:** 8 publicaciones desde `src/data/instagram.ts`.
@@ -219,6 +235,7 @@ Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props
 - **Aspecto:** `bg-paper`; texto y rejilla de ciudades a la izquierda; mapa dibujado en tarjeta `bg-concrete` a la derecha, con rutas punteadas desde Nampa.
 - **Movimiento:** `data-areas` y sus `data-area-*`.
 - **Estado:** `firma`; título y párrafo fijos. **Notas:** geografía en `src/data/areas.ts` y `src/data/areas-geo.ts`. Útil en páginas de ciudad si se parametriza el título.
+- **Variantes:** `title`, `text` y slot para un párrafo extra (valores de la home por defecto).
 
 ### Faq — `src/components/sections/Faq.astro`
 - **Para qué contenido:** 4 a 8 preguntas con respuesta de 40–60 palabras; H2, una frase y enlace a todas las preguntas.
@@ -244,6 +261,27 @@ Todas viven en `src/components/sections/`. Salvo Contact, **ninguna acepta props
 - **Movimiento:** `data-split`, `data-reveal`.
 - **Estado:** `reutilizable` tal cual (título fijo). **Notas:** las tarjetas de post son el patrón para el índice del blog.
 
+### Secciones añadidas en el lote del 2026-11-30
+
+Todas `reutilizable`, con `data-split` y `data-reveal`; las props completas están en la cabecera de cada archivo. Una sola sección asfalto a todo el ancho por página.
+
+| Sección | Archivo | Para qué contenido | Aspecto y notas |
+|---|---|---|---|
+| Threshold | `src/components/sections/Threshold.astro` | Un límite que decide entre opciones: cifra, regla de 3 tramos y tabla de 2 columnas | Asfalto; cifra en display a la izquierda, tarjeta clara con regla y tabla. Momento propio de `/crack-filling/` |
+| Chapters | `src/components/sections/Chapters.astro` | 2 o 3 bloques de prosa seguidos, cada uno con H2, ilustración 3D y cifra | Una banda (`paper` o `concrete`), H2 sticky a la izquierda y `.rich-text` a la derecha. Más de 3 capítulos: partir en dos |
+| Mosaic | `src/components/sections/Mosaic.astro` | Texto con 2 o 3 fotos de obra con pie visible | Texto a un lado y mosaico sticky al otro; `tone="dark"`, `reverse`. Momento propio de `/line-striping/` |
+| Duo | `src/components/sections/Duo.astro` | Dos preguntas cortas que se leen juntas, cada una con H2 y cifra opcional | Dos columnas con línea divisoria alineadas por subgrid. Funde dos secciones de prosa |
+| CityGrid | `src/components/sections/CityGrid.astro` | Directorio de 5 a 8 ciudades con foto o ilustración 3D | Asfalto con tarjetas `bg-paper` en mosaico (`feature`, `tall`, `wide`, simple); toda la tarjeta enlaza |
+| FaqGroups | `src/components/sections/FaqGroups.astro` | 15 a 40 preguntas en 4 a 8 temas | Índice de temas sticky y grupos con el acordeón de Faq; respuestas en `.rich-text`; cada pregunta tiene ancla |
+| GalleryGrid | `src/components/sections/GalleryGrid.astro` | Fotos de obra en grupos con pie visible | Chips de ancla con recuento; mosaico de 2 columnas (móvil) y 4 (desde 768) con tamaños `std`, `tall`, `wide`, `big`; cada foto enlaza a su versión grande sin JS |
+| CaseHero | `src/components/sections/CaseHero.astro` | Arranque de un caso o de su índice: ficha del trabajo y cifra documentada | Asfalto sin foto (solo pinta `image` si mide 1920 px o más); ficha en tarjeta de cristal. Excepción a la regla del hero con foto, pendiente de validar |
+| CaseIndex, CasePhotos, CaseRelated, CaseNext | `src/components/sections/` | Índice de trabajos con peso, fotos de un trabajo, cierre con enlaces y siguiente caso | La primera tarjeta del índice va a todo el ancho; cada tarjeta abre con la foto de ese trabajo o con su medida |
+| LegalDoc | `src/components/LegalDoc.astro` | Página legal completa desde un `.md` de `src/data/legal/` | Hero asfalto sin foto, índice de cláusulas sticky (plegable en móvil) y `.rich-text` de 44rem. Incluye layout y JSON-LD |
+| PostHero, PostBody, PostAuthor, PostRelated | `src/components/` | Plantilla de post | Hero con foto a sangre (1920 px o más) o tipográfico; respuesta directa (`.post-answer`), ficha de datos (`.post-facts`), `.rich-text`, lateral con índice y servicio |
+| PostFeature, PostTopics | `src/components/` | Índice del blog | Post destacado con la tarjeta de Blog y temas con ancla en filas, sin miniaturas |
+
+Variantes añadidas a secciones existentes (el valor por defecto no cambia): Compare `html` y `emphasis={false}`; Steps `tone="dark"`, `image`, `more`, `lead`, `html` por paso y slot de cierre; Story `paragraphs` vacío y slot `below`; Features `figure` + `unit` (cifra grande en lugar de ilustración) y dos columnas con 2 ítems; SplitList slot `before` y slot de cierre; ServiceAreas `featured` y slot `aside`; PageHero slot `lead`; Faq `intro=""` omite el párrafo. Además: `headingLevel` en LogoStrip (`h2` \| `p`), Instagram, Blog y Location; Location `flush` y slot; Contact `title`; Faq `titleSize` (`section` \| `sub`); Work muestra los 5 casos publicados. Texto largo: clase `.rich-text` de `src/styles/global.css`.
+
 ## 6. Ritmo de página
 
 Secuencia de la home (claro): hero oscuro con video → franja de logos (papel) → About (concreto) → Services (papel) → Process (concreto con textura) → Work (**asfalto**) → Season (foto grande sobre concreto) → Segments (papel) → Testimonials (concreto) → Recognition, Instagram y ServiceAreas (papel, tres seguidas) → Faq (concreto con textura) → Contact, Location y Blog (concreto) → tarjeta CTA oscura y footer asfalto.
@@ -257,6 +295,18 @@ Secuencia de la home (claro): hero oscuro con video → franja de logos (papel) 
 **Hero interior.** Es PageHero (§5): foto a sangre con velo asfalto, migas, H1 `.h-page`, raya, lead y CTA + teléfono. Toda página interior con contenido abre con él. Las utilidades (`src/pages/404.astro`, `src/pages/thank-you/index.astro`) usan un hero oscuro simple escrito en la página, y `src/pages/contact-us/index.astro` abre con un espaciador y Contact como H1.
 
 El header es fijo y transparente arriba, así que el primer bloque de toda página debe ser oscuro o dejar ~96–160 px libres arriba.
+
+### Qué varía entre páginas
+
+| Fijo (identidad) | Variable (composición) |
+|---|---|
+| Tokens, Bricolage + Inter Tight y su escala | Orden de las secciones |
+| Botón píldora, badge con cono, radios, bordes | Secuencia de papel, concreto y asfalto (una sola sección asfalto a todo el ancho) |
+| Movimiento (`expo.out`, ganchos de §7) | Foto y frase del PageHero: un trabajo de esa ciudad o de ese servicio |
+| Header, footer con tarjeta CTA, barra móvil | Qué sección firma aparece (una como mucho) |
+| Tratamientos de la tabla de abajo | Variante de cada sección (`reverse`, `dark`, con o sin logo) y textura de Pattern |
+
+Cada página interior tiene una idea propia (un hecho de su contenido) que decide la apertura y un solo momento propio; se anota en §13. Antes de construir una página de un tipo que ya existe, comparar con `siblings.py` de la skill site-page-builder.
 
 ### Tratamientos
 
@@ -340,18 +390,50 @@ Inglés de Estados Unidos. Primera persona del plural, directo, de oficio; frase
 
 **Servicio** (primera: `src/pages/parking-lot-sealcoating/index.astro`). Contenido en un archivo propio de `src/data/` (`src/data/parking-lot-sealcoating.ts`), que la página importa y pasa por props. Secuencia: PageHero (asfalto) → SplitList "qué incluye" (papel) → Steps (concreto) → Features `dark` (asfalto) → Compare de costos (papel) → Season sin logo (concreto) → SplitList `reverse` "cuándo no" (papel) → Faq (concreto) → CTA del footer. JSON-LD: `WebPage` + `Service` + `BreadcrumbList` + `faqNode`. Para la siguiente página de servicio, copiar esta página y su archivo de datos; cuando haya tres, pasar a ruta dinámica con una colección.
 
-Aún sin construir. Previstos por la navegación y por `PageEntry.section` en `src/data/pages.ts`: servicios, ciudades (`locations`), casos de estudio, posts y legales.
+La segunda página de servicio (`src/pages/parking-lot-maintenance/index.astro`) no copia la secuencia de la primera: abre con PageHero con nota de Google y tarjeta, y su momento propio es Compare `dark` con el ciclo de 4 años.
+
+**About** (`src/pages/about-us/index.astro`, datos en `src/data/about-us.ts`). PageHero → Story ×3 alternando variante y superficie → Features `dark` → Story (garantía) → Recognition → Testimonials (Angi) → ServiceAreas → Season sin logo. JSON-LD: `AboutPage` + nodo `#business` parcial + `Person` + `BreadcrumbList`.
+
+**Página de servicio, a partir de la tercera.** Cada una fija su momento propio en una sección distinta: `/sealcoating/` Features `dark` con cifras de curado, `/line-striping/` Mosaic `dark`, `/asphalt-patching/` Steps `dark` con las fotos de un trabajo, `/crack-filling/` Threshold. `/parking-lot-sealcoating/` se rehízo contra su contenido final (13 secciones; ver §13).
+
+**Hub de áreas** (`src/pages/areas-we-serve/index.astro`): PageHero → ServiceAreas `featured` → CityGrid → Story → Season. **FAQ** (`src/pages/faq/index.astro`): PageHero con cifras → FaqGroups → Season. **Galería** (`src/pages/gallery/index.astro`): PageHero → GalleryGrid → Duo → cierre.
+
+**Caso de estudio** (`src/pages/case-studies/[slug]/index.astro`, datos en `src/data/case-studies.ts`). Esqueleto: CaseHero → Story → hueco "qué se hizo" → Story → CasePhotos → CaseRelated → CaseNext. Huecos por datos: `measure` pone la cifra; `work.scope` → Compare `dark`; `work.steps` → Steps; `work.parts` → SplitList; sin fotos no hay sección de fotos. Un caso nuevo es una entrada en `caseStudies`. El hub es CaseHero → Story → CaseIndex → Compare → Season.
+
+**Post** (`src/pages/[slug]/index.astro`, colección `posts` en `src/content.config.ts`). Los posts viven en la raíz. El markdown se genera con `node scripts/import-posts.mjs` desde `../contenido/05-blog/` y no se edita a mano; un pendiente dentro del copy deja el post fuera. Esqueleto: PostHero → PostBody → Faq → PostAuthor → PostRelated. Hub: PageHero → PostFeature → PostTopics → Season.
+
+**Legal**: un `.md` en `src/data/legal/` y un `index.astro` de cinco líneas que lo pasa a LegalDoc.
+
+Aún sin construir: páginas de ciudad (`locations`) y fase 2.
 
 ## 13. Registro de páginas
 
-| URL | Tipo | Secciones (en orden) | Fecha |
-|---|---|---|---|
-| `/` | home | Hero, LogoStrip, About, Services, Process, Work, Season, Segments, Testimonials, Recognition, Instagram, ServiceAreas, Faq, Contact, Location, Blog | 2026-11-24 |
-| `/parking-lot-sealcoating/` | servicio | PageHero, SplitList, Steps, Features (dark), Compare, Season (sin logo), SplitList (reverse), Faq | 2026-11-25 |
-| `/contact-us/` | core | espaciador, Contact (`h1`), Location | 2026-11-24 |
-| `/sitemap/` | core | lista de páginas desde `src/data/pages.ts` | 2026-11-24 |
-| `/thank-you/` | utilidad (noindex) | hero oscuro simple | 2026-11-24 |
-| 404 | utilidad (noindex) | hero oscuro simple + listas de enlaces | 2026-11-24 |
+| URL | Tipo | Secciones (en orden) | Idea propia | Fecha |
+|---|---|---|---|---|
+| `/` | home | Hero, LogoStrip, About, Recognition, Services, Process, Work, Season, Segments, Testimonials, Instagram, ServiceAreas, Faq, Contact, Location, Blog | - | 2026-11-30 |
+| `/parking-lot-sealcoating/` | servicio | PageHero (nota de Google, tarjeta), SplitList (concrete, segunda lista por slot), Story (reverse, pasos por slot), Steps (cita), Story (foto lateral, tarjeta), Features (dark, tabla por slot), Compare (after, outro), Par de tarjetas en página (cuándo toca / cuándo no, ilustración 3D), Segments (intro, compact), Story (reverse, tarjeta con cifra), ServiceAreas (título propio), Faq, Season (sin logo, phone) | Costos de sellar frente a repavimentar, y cuándo toca resellar y cuándo no conviene sellar, lado a lado | 2026-11-30 |
+| `/about-us/` | about | PageHero, Story (wide), Story (cutout + card), Story (cifra), Features (dark, con cierre), Story (cifra), Recognition (lista, sin CTA), Testimonials (Angi), ServiceAreas (título propio), Season (sin logo, h3, teléfono) | Empezó en 2017 pintando solo líneas y sumó servicios porque los clientes los pedían; el dueño, Scott Mitchell, atiende él mismo | 2026-11-30 |
+| `/parking-lot-maintenance/` | servicio | PageHero (nota de Google, tarjeta), Story (foto lateral), Features (light, html), Compare (dark, cycle), Compare (2 columnas), Season (sin logo, phone), Compare, Steps (sin títulos), Story (reverse), Story (foto lateral), LogoStrip, Story (sin foto, lista por slot), Segments (intro, compact), Faq | El calendario del lote: cada cuánto toca cada trabajo en un ciclo de 4 años y qué se hace en cada época del año | 2026-11-30 |
+| `/contact-us/` | core | espaciador con migas, Contact (`h1`, título por prop), Story (sin foto), Steps (sin títulos, cierre y tarjeta de pago por slot), Story (sin foto, lista por slot), Location (sin pegar, slot) | - | 2026-11-30 |
+| `/sitemap/` | core | hero oscuro simple con migas e intro, un panel por grupo (árbol de enlaces desde `src/data/pages.ts`; Blog por temas) | - | 2026-11-30 |
+| `/thank-you/` | utilidad (noindex) | hero oscuro simple | - | 2026-11-24 |
+| 404 | utilidad (noindex) | hero oscuro simple + listas de enlaces | - | 2026-11-24 |
+| `/privacy-policy/`, `/terms-of-service/`, `/sms-terms-and-conditions/`, `/data-deletion/` | legal | hero oscuro simple (migas, nombre del documento, fechas), LegalDoc (índice de cláusulas + rich-text) | - (texto legal literal del cliente) | 2026-11-30 |
+| `/asphalt-patching/` | servicio | PageHero (nota de Google, tarjeta), Story (sin foto), Compare (2 columnas, html), Steps (sin títulos), Compare (fila destacada, sin énfasis), Steps (dark, 3 fotos del trabajo, cierre), Story (cifra, dos listas por slot), Story (foto lateral, reverse), Story (sin foto, dos tarjetas debajo), Features (light, html, 2 tarjetas), ServiceAreas (título propio), Faq, Season (sin logo, phone) | El parche de profundidad completa en la gasolinera Maverik de Boise, paso a paso: corte con sierra, base rehecha y compactada, mezcla en caliente y rodillo; un parche sobre una base que cedió se vuelve a hundir | 2026-11-30 |
+| `/faq/` | core | PageHero (datos con cifras), FaqGroups (índice por tema, 6 grupos, 2 con foto), Season (sin logo, slot) | 28 preguntas en 6 temas, respondidas con las cifras propias de la empresa: temporada del 15 de mayo al 15 de octubre, 2 y 24 horas de curado, dos capas y unos 0.25 dólares por pie cuadrado | 2026-11-30 |
+| `/sealcoating/` | servicio | PageHero (nota de Google), Story (foto lateral), SplitList (dos listas por slot), Steps (sin títulos), Story (reverse, lista x por slot), Steps (cita, html, cierre por slot), Story (sin foto), Features (dark, cifras), Story (cifra), SplitList (reverse, slot previo), Compare (fila destacada), Season (sin logo, slot, phone), Story (foto lateral, tarjeta, cita por slot), ServiceAreas (título propio), Faq | Los tiempos de una capa de sellador: se pisa a las 2 horas, se maneja a las 24, se ve negra dos años y se vuelve a sellar cada 3 a 4 | 2026-11-30 |
+| `/crack-filling/` | servicio | PageHero (nota de Google, tarjeta), Story (sin foto), Threshold (dark, cifra + regla de ancho + tabla), Steps (con títulos, foto, cierre por slot), Chapters (2 capítulos, ilustración + cifra), Story (cifra, lista x por slot), Compare (4 columnas, fila destacada), Chapters (concrete, 3 capítulos), Story (cifra, cita por slot), Steps (sin títulos), ServiceAreas (título propio), Faq, cierre CTA en tarjeta con ilustración | El límite de media pulgada: una grieta de hasta 1/2 pulgada se rellena con caucho caliente; más ancha o en piel de cocodrilo ya es parche | 2026-11-30 |
+| `/areas-we-serve/` | hub | PageHero, ServiceAreas (featured: mapa grande, condados), CityGrid (dark, mosaico de 7), Story (foto lateral, slot), Season (sin logo, slot) | Siete ciudades en dos condados (2 en Canyon, 5 en Ada), todas atendidas desde un solo taller en Nampa: el mapa propio con las rutas desde la base | 2026-11-30 |
+| `/case-studies/` | hub | CaseHero (cifra 77,435 sq ft, ficha), Story (sin foto), CaseIndex (asfalto, tarjetas con peso), Compare (4 columnas, sin énfasis), Season (sin logo, slot) | Cinco trabajos documentados uno a uno; el de Nampa manda por tamaño (66,413 sq ft, cuatro servicios) y cada tarjeta abre con su foto o con su medida | 2026-11-30 |
+| `/case-studies/vision-bioenergy-asphalt-maintenance-nampa/` | caso | CaseHero (cifra), Story, Compare (dark, 2 columnas), Story (cifra), CaseRelated, CaseNext | Cuatro servicios en un solo lote industrial de 66,413 sq ft en Nampa, en el orden que hace durar cada paso | 2026-11-30 |
+| `/case-studies/maverik-gas-station-asphalt-patching-boise/` | caso | CaseHero (ficha sin cifra), Story, Steps (4 pasos, cierre por slot), Story, CasePhotos (1 foto), CaseRelated, CaseNext | Una zona hundida junto al bordillo de una gasolinera de Boise, cortada y reconstruida desde la base | 2026-11-30 |
+| `/case-studies/eagle-forest-products-sealcoating-striping/` | caso | CaseHero (cifra), Story, Steps (3 pasos, outro), Story (cifra), CasePhotos (1 foto vertical), CaseRelated, CaseNext | Grietas, dos capas de sellador y líneas en 11,022 sq ft, tres etapas cuyo orden no se puede cambiar | 2026-11-30 |
+| `/case-studies/church-parking-lot-striping-boise/` | caso | CaseHero (ficha sin cifra), Story, SplitList (foto del paso de peatones, outro), Story, CasePhotos (1 foto), CaseRelated, CaseNext | Repintado completo del lote de una iglesia de Boise sin mover una sola línea: plazas, plazas accesibles y un paso de peatones amarillo | 2026-11-30 |
+| `/case-studies/asphalt-driveway-paving-caldwell/` | caso | CaseHero (cifra y espesor), Story, Steps (3 pasos, outro), Story (cifra), CaseRelated, CaseNext | Un driveway de 2,500 sq ft en Caldwell pavimentado con equipo propio, con capa de 2.5 a 3 pulgadas y bordes compactados a mano junto a la valla | 2026-11-30 |
+| `/line-striping/` | servicio | PageHero (nota de Google, tarjeta), Story (wide), Story (sin foto, dos listas por slot), Steps (sin títulos, cierre por slot), Mosaic (dark, 3 fotos con pie), Story (reverse), Compare (2 opciones, sin énfasis), Duo (dos H2 con cifra), Features (light, html), Mosaic (reverse, 2 fotos), ServiceAreas (título propio), Faq, Season (sin logo, phone) | Lo que se pinta en un lote, a la vista: líneas de plaza a máquina y símbolos con plantilla (flechas, pasos de peatones, ADA, fire lane, EV, logo), en un mosaico de fotos de obra sobre asfalto | 2026-11-30 |
+| `/blog/` | hub | PageHero (lead con enlace), PostFeature (respuesta directa, saltos a temas, post destacado), PostTopics (4 grupos con ancla, filas), Season (sin logo, slot, phone) | Un post por pregunta: los cuatro temas del blog sustituyen a las seis categorías de WordPress y cada uno es un ancla de la página | 2026-11-30 |
+| `/{slug}/` (posts del blog, 12) | post | PostHero (foto a sangre o tipográfico, autor y fecha), PostBody (respuesta directa, Quick facts, rich-text, aside con servicio e índice), Faq (sin intro), PostAuthor (ficha + CTA del post), PostRelated | La respuesta va en el primer párrafo y los datos clave en una ficha propia; cada post lleva a su página de servicio | 2026-11-30 |
+| `/gallery/` | core | PageHero, GalleryGrid (índice de grupos + 7 grupos en mosaico), Duo (sin cifras), cierre CTA | 79 fotos de trabajos propios en siete grupos por servicio, sin stock; las de Twin Falls, fuera de la zona, van etiquetadas con su ciudad | 2026-11-30 |
 
 ## 14. Reglas del cliente
 
@@ -368,7 +450,11 @@ Mandan sobre el resto del documento.
 
 - **Móvil, home:** la auditoría del 2026-11-25 queda sin avisos tras subir a 40 px los enlaces de texto (`.link-arrow` en móvil y táctil), el teléfono del hero y las etiquetas del mapa (13 px, con zona táctil ampliada).
 
-- **Secciones con contenido fijo** (parametrizar al reutilizar, con los valores actuales por defecto): Hero, About, Services, Process, Work, Segments, Testimonials, Recognition, y los títulos de ServiceAreas, Contact y Blog.
+- **Home:** los bloques `precio` y `nampa` del contenido están sin construir, y el hero, el manifiesto de About y las tarjetas de Services conservan el texto corto aprobado (decisión del cliente).
+- **Secciones con contenido fijo** (parametrizar al reutilizar, con los valores actuales por defecto): Hero, About, Services, Process, Work, y los títulos de Contact y Blog.
+- **JSON-LD:** unas páginas incluyen `businessNode` completo y otras referencian el negocio por `@id` (como pide el contenido). Las dos formas son válidas; falta decidir una.
+- **Enlace dentro de un párrafo:** clase `.text-link` de `src/styles/global.css` (mismo subrayado que `.link-arrow`). `src/pages/about-us/index.astro` todavía lo define con utilidades sueltas; unificar.
+- **Open Graph propio:** `src/layouts/BaseLayout.astro` acepta `ogTitle` y `ogDescription` cuando el contenido los trae distintos del title.
 - **Radios sueltos:** `rounded-[1rem]` (igual a `--radius-card`), `rounded-[1.5rem]`, `rounded-[1.75rem]`, `rounded-[2rem]`, `rounded-xl`, `rounded-2xl`. Propuesta: un token `--radius-panel` para las tarjetas contenedoras grandes.
 - **Tamaños de texto sueltos:** 1.375rem, 1.5rem, 1.6/2.4rem (cita), 1.75–2.75rem (párrafo de About), 4rem (cifra). Propuesta: clases `.h-sub` y `.quote`.
 - **Colores sueltos:** degradado del hero con `rgb(17 24 29 / …)`, borde de `.badge[data-tone="dark"]`, sombra del chip de reseñas, colores de marca en `platforms`. `--color-white` se redefine en oscuro pero no está declarado en `@theme`.

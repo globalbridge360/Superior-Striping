@@ -1,0 +1,48 @@
+---
+// Posts para seguir leyendo al final de un artículo: tres tarjetas de texto (tema, título, extracto, fecha).
+import { Icon } from 'astro-icon/components';
+import Badge from './Badge.astro';
+import { fmtPostDate, postHref, type Post } from '../data/posts';
+
+interface Props {
+  posts: Post[];
+  title?: string;
+}
+const { posts, title = 'Keep reading' } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <section class="section-y bg-concrete" aria-labelledby="post-related-title">
+      <div class="site-container">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Badge>Blog</Badge>
+            <h2 id="post-related-title" class="h-section mt-5" data-split>{title}</h2>
+          </div>
+          <a href="/blog/" class="link-arrow inline-flex items-center gap-2 font-semibold" data-reveal>
+            Read the blog
+            <Icon name="ph:arrow-right-bold" size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <ul class="mt-10 grid gap-4 md:grid-cols-3 md:gap-6 lg:mt-14">
+          {posts.map((p) => (
+            <li class="group relative flex flex-col rounded-[1.5rem] bg-paper p-6 md:p-7" data-reveal>
+              <p class="text-sm text-ink-muted">{p.data.topicLabel}</p>
+              <h3 class="mt-3 font-display text-[1.35rem] font-medium leading-[1.15] tracking-[-0.01em] md:text-[1.5rem]">
+                <a href={postHref(p)} class="after:absolute after:inset-0 after:content-['']">{p.data.h1}</a>
+              </h3>
+              <p class="mt-3 text-ink-soft">{p.data.excerpt}</p>
+              <p class="mt-auto flex items-center justify-between gap-4 pt-7">
+                <time datetime={p.data.published} class="text-sm text-ink-muted">{fmtPostDate(p.data.published)}</time>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-asphalt transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45" aria-hidden="true">
+                  <Icon name="ph:arrow-right-bold" size={16} />
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

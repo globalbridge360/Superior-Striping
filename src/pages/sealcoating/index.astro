@@ -1,0 +1,163 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import SplitList from '../../components/sections/SplitList.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Features from '../../components/sections/Features.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Season from '../../components/sections/Season.astro';
+import ServiceAreas from '../../components/sections/ServiceAreas.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { businessNode, faqNode, BUSINESS_ID } from '../../data/schema';
+import { cities } from '../../data/site';
+import { images } from '../../data/images';
+import logo from '../../assets/img/logo-superior-striping.png';
+import { meta, hero, whatIs, rightCall, howItWorks, include, process, sealer, cure, season, often, cost, audience, areas, faq, closing } from '../../data/sealcoating';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/sealcoating/`;
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const heroImg = await getImage({ src: images.sealcoatHose.src, width: 1600, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), new URL(heroImg.src, site).toString()),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Asphalt Sealcoating', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Asphalt sealcoating',
+      serviceType: 'Asphalt sealcoating',
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+
+// Fila de lista con marca "x" (lo que no entra o no conviene), igual que las filas de SplitList
+const xRow = 'flex items-start gap-4 py-4';
+const xMark = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-concrete text-orange-deep';
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="sealcoating" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Asphalt Sealcoating' }]}
+    facts={hero.facts}
+    rating
+    image={images.sealcoatHose}
+    position="object-[60%_center]"
+  />
+
+  <Story id="what-is" title={whatIs.title} paragraphs={whatIs.paragraphs} image={images.sealcoatFresh} surface="concrete" />
+
+  <SplitList id="right-call" badge="Straight talk" title={rightCall.title} intro={rightCall.intro} items={rightCall.items} image={images.svcCrack}>
+    <p class="lead mt-10 max-w-[36rem] text-ink-soft" data-reveal>{rightCall.wrongLabel}</p>
+    <ul class="mt-6 divide-y divide-line border-y border-line">
+      {
+        rightCall.wrong.map((w) => (
+          <li class={xRow} data-reveal>
+            <span class={xMark}>
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg" set:html={w} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 max-w-[36rem] text-lg text-ink-soft" data-reveal>{rightCall.outro}</p>
+  </SplitList>
+
+  <Steps id="how-it-works" badge="How it works" title={howItWorks.title} steps={howItWorks.steps} />
+
+  <Story id="include" badge="What you get" title={include.title} paragraphs={include.paragraphs} image={images.sealcoatCrew} reverse>
+    <p class="text-lg text-ink-soft" data-reveal>{include.notLabel}</p>
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        include.not.map((n) => (
+          <li class={xRow} data-reveal>
+            <span class={xMark}>
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg">{n}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-lg text-ink-soft" data-reveal>{include.claim}</p>
+  </Story>
+
+  <Steps id="process" badge="Process" title={process.title} intro={process.intro} quote={process.quote} steps={process.steps}>
+    <p>{process.outro}</p>
+  </Steps>
+
+  <Story id="sealer" badge="Materials" title={sealer.title} paragraphs={sealer.paragraphs} />
+
+  <Features id="cure" badge="Cure time" title={cure.title} intro={cure.intro} features={cure.figures} tone="dark">
+    {cure.after.map((p, i) => <p class:list={[i > 0 && 'mt-4']}>{p}</p>)}
+  </Features>
+
+  <Story id="season" badge="Season" title={season.title} paragraphs={season.paragraphs} stat={season.stat}>
+    <p class="text-lg text-ink-soft" data-reveal>
+      Idaho nights get cold early, so late in the season the overnight low decides whether a job can go ahead, and a warm afternoon does not change that. We have sealed late and had to come back the following year, so we tell the owner about that risk up front. One of our posts covers <a class="text-link" href="/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/">whether October is too cold to sealcoat in Boise</a>.
+    </p>
+    <p class="text-lg text-ink-soft" data-reveal>{season.closing}</p>
+  </Story>
+
+  <SplitList id="how-often" title={often.title} intro={often.intro} items={often.items} image={images.lotRestriped} surface="concrete" reverse>
+    <Fragment slot="before">{often.before.map((p) => <p data-reveal>{p}</p>)}</Fragment>
+  </SplitList>
+
+  <Compare id="cost" badge="Pricing" title={cost.title} intro={cost.intro} columns={cost.columns} rows={cost.rows} highlight={0} after={cost.after} />
+
+  <Season id="estimate" title={closing.title} image={images.seasonLot} showLogo={false} phone>
+    Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a> and tell us where the asphalt is and roughly how big it is. Scott Mitchell, the owner, calls back within one business day to set a time to walk the site. The estimate is free, and you get a written quote before any work is scheduled. <a class="text-link" href="/">Superior Striping</a> is family owned and veteran owned, licensed and insured, and has been sealing asphalt in the valley for more than nine years.
+  </Season>
+
+  <Story id="lots-and-driveways" title={audience.title} paragraphs={audience.paragraphs} image={images.caseEagle} card={audience.card} surface="concrete">
+    <p class="text-lg text-ink-soft" data-reveal>
+      On a commercial property the questions are about closures, tenants and getting the stall lines back. Our <a class="text-link" href="/parking-lot-sealcoating/">commercial parking lot sealcoating</a> page is written for owners and property managers, and sealing is usually one line in a larger <a class="text-link" href="/parking-lot-maintenance/">parking lot maintenance</a> plan. Sealer covers the old paint, so <a class="text-link" href="/line-striping/">parking lot striping</a> follows at least 24 hours after the final coat. Owners in Boise can go straight to <a class="text-link" href="/boise-idaho/sealcoating/">sealcoating in Boise</a>.
+    </p>
+    <p class="text-lg text-ink-soft" data-reveal>{audience.house}</p>
+    <p class="text-lg text-ink-soft" data-reveal>
+      One recent commercial job: the lot at <a class="text-link" href="/case-studies/eagle-forest-products-sealcoating-striping/">Eagle Forest Products</a> in Eagle needed its cracks sealed, the surface sealcoated and its markings repainted. We filled the cracks with hot rubber, sealed about 11,022 square feet with two coats and restriped the lot to its existing layout. Our <a class="text-link" href="/case-studies/">case studies</a> have more jobs.
+    </p>
+    <figure class="rounded-[var(--radius-card)] bg-paper p-6" data-reveal>
+      <blockquote class="font-display text-[1.375rem] font-medium leading-tight">"{audience.review.quote}"</blockquote>
+      <figcaption class="mt-4 text-sm text-ink-muted">{audience.review.source}</figcaption>
+    </figure>
+  </Story>
+
+  <ServiceAreas title={areas.title} text={areas.text}>{areas.after}</ServiceAreas>
+
+  <Faq items={faq} title="Asphalt sealcoating FAQs" link={null} />
+
+  <p class="site-container pb-12 text-sm text-ink-muted">Updated November 2026</p>
+</BaseLayout>

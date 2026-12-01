@@ -1,0 +1,76 @@
+---
+// Dos bloques de prosa lado a lado, cada uno con su H2 y su cifra: dos preguntas cortas que se leen juntas
+// (cada cuánto y cuánto cuesta). Funde dos secciones de prosa en una. En móvil se apilan con una línea entre ambos.
+// Los párrafos aceptan HTML (enlaces con la clase `text-link`).
+import { Icon } from 'astro-icon/components';
+import Badge from '../Badge.astro';
+import Pattern from '../Pattern.astro';
+
+interface Block {
+  /** id del bloque: su H2 lleva `${id}-title` */
+  id: string;
+  title: string;
+  /** Cifra destacada bajo el título, con su leyenda */
+  stat?: { value: string; label: string };
+  /** El primero va como entrada (.lead) */
+  paragraphs: string[];
+  listTitle?: string;
+  list?: string[];
+  outro?: string[];
+}
+interface Props {
+  badge?: string;
+  blocks: [Block, Block];
+  surface?: 'paper' | 'concrete';
+}
+const { badge, blocks, surface = 'concrete' } = Astro.props;
+const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
+---
+
+<section class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={blocks.map((b) => `${b.id}-title`).join(' ')}>
+  <Pattern kind="asphalt" fade="top-right" />
+  <div class="site-container">
+    {badge && <Badge class="mb-5">{badge}</Badge>}
+    {/* Las filas son comunes a los dos bloques (subgrid): títulos, cifras y texto quedan a la misma altura */}
+    <div class="grid gap-y-12 lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr] lg:gap-x-0 lg:gap-y-8">
+      {
+        blocks.map((b, i) => (
+          <div
+            id={b.id}
+            class:list={[
+              'grid gap-y-7 lg:row-span-3 lg:grid-rows-subgrid lg:gap-y-8',
+              i === 0 ? 'lg:pr-14' : 'border-t border-line pt-12 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0',
+            ]}
+          >
+            <h2 id={`${b.id}-title`} class="h-section max-w-[13ch]" data-split>{b.title}</h2>
+            <div>
+              {b.stat && (
+                <p class:list={['inline-flex flex-col gap-2 rounded-[var(--radius-card)] p-5 pr-8', inner]} data-reveal>
+                  <span class="font-display text-[2.75rem] font-medium leading-none tracking-[-0.03em] sm:text-[4rem]">{b.stat.value}</span>
+                  <span class="text-ink-soft">{b.stat.label}</span>
+                </p>
+              )}
+            </div>
+            <div class="max-w-[38rem] space-y-5">
+              {b.paragraphs.map((p, j) => <p class:list={[j === 0 ? 'lead' : 'text-lg text-ink-soft']} data-reveal set:html={p} />)}
+              {b.list && (
+                <div class="pt-3">
+                  {b.listTitle && <h3 class="h-card" data-reveal>{b.listTitle}</h3>}
+                  <ul class="mt-5 grid gap-4">
+                    {b.list.map((f) => (
+                      <li class="flex items-start gap-3 text-ink-soft" data-reveal>
+                        <Icon name="ph:arrow-up-right-bold" size={18} class="mt-1 shrink-0 text-orange-deep" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {b.outro?.map((p) => <p class="text-lg text-ink-soft" data-reveal set:html={p} />)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

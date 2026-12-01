@@ -1,0 +1,142 @@
+---
+// Un límite que decide entre opciones: cifra grande, regla horizontal con el tramo que entra en el servicio
+// en naranja y, debajo, la tabla "qué ves / qué necesita". Sección asfalto: una por página.
+// La regla es un resumen visual de las primeras filas de la tabla; la tabla sigue siendo el contenido.
+import Badge from '../Badge.astro';
+import Pattern from '../Pattern.astro';
+
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  intro?: string;
+  /** Cifra del límite: valor, unidad y una frase corta */
+  figure: { value: string; unit?: string; label: string };
+  /** Tramos de la regla, de menor a mayor (3). `active` marca el que cubre el servicio; la marca del límite va a su derecha */
+  zones: { see: string; needs: string; active?: boolean }[];
+  /** Etiqueta de la marca del límite */
+  mark: string;
+  /** Descripción de la regla para lectores de pantalla */
+  scaleLabel: string;
+  columns: [string, string];
+  /** Dos celdas por fila; admiten HTML (enlaces con `text-link`) */
+  rows: string[][];
+  highlight?: number;
+  /** Párrafos de cierre bajo la tabla */
+  after?: string[];
+}
+const { id, badge, title, intro, figure, zones, mark, scaleLabel, columns, rows, highlight, after = [] } = Astro.props;
+---
+
+<section class="section-y relative isolate bg-asphalt" aria-labelledby={`${id}-title`}>
+  <Pattern kind="asphalt" fade="bottom-left" />
+  <div class="site-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      {badge && <Badge tone="dark">{badge}</Badge>}
+      <h2 id={`${id}-title`} class:list={['h-section max-w-[14ch]', badge && 'mt-5']} data-split>{title}</h2>
+      <p class="mt-10 flex max-w-sm items-end gap-5" data-reveal>
+        <span class="flex items-baseline gap-2 font-display font-medium leading-none tracking-[-0.03em]">
+          <span class="text-[6rem] md:text-[8rem]">{figure.value}</span>
+          {figure.unit && <span class="text-[2rem]">{figure.unit}</span>}
+        </span>
+      </p>
+      <span class="mt-5 block h-[7px] w-[min(14rem,50%)] rounded-[1px] bg-orange" aria-hidden="true"></span>
+      <p class="mt-5 max-w-[18rem] text-lg text-paper/80" data-reveal>{figure.label}</p>
+    </div>
+
+    <div>
+      {intro && <p class="lead max-w-[40rem] text-paper/80" data-reveal>{intro}</p>}
+
+      <div class:list={['overflow-hidden rounded-[var(--radius-card)] bg-paper', intro && 'mt-10']} data-reveal>
+        {/* Regla: tres tramos de ancho de grieta; el naranja es el que se rellena */}
+        <div class="scale px-5 pb-7 pt-6 md:px-8 md:pb-9 md:pt-8" role="img" aria-label={scaleLabel}>
+          <div class="scale-grid" aria-hidden="true">
+            {
+              zones.map((z, i) => (
+                <div class="relative">
+                  <span class:list={['block h-3 rounded-full', z.active ? 'bg-orange' : i === 0 ? 'bg-line' : 'bg-ink']} />
+                  {z.active && (
+                    <span class="scale-mark">
+                      <span class="rounded-[var(--radius-pill)] bg-ink px-3 py-1 text-sm font-semibold text-paper">{mark}</span>
+                    </span>
+                  )}
+                  <p class="mt-3 pr-2 font-display text-[1.0625rem] font-medium leading-tight md:text-[1.375rem]">{z.needs}</p>
+                  <p class="mt-1.5 hidden pr-3 text-sm text-ink-muted md:block">{z.see}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <table class="threshold w-full border-t border-line text-left">
+          <thead>
+            <tr>{columns.map((c) => <th scope="col" class="bg-concrete px-6 py-4 text-sm font-semibold text-ink-muted md:px-8">{c}</th>)}</tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              rows.map((r, i) => (
+                <tr class:list={[i === highlight && 'bg-concrete']}>
+                  <th scope="row" class="px-6 py-5 align-top font-normal text-ink-soft md:w-1/2 md:px-8">{r[0]}</th>
+                  <td class="px-6 py-5 align-top font-display text-[1.375rem] font-medium leading-tight md:px-8">
+                    {i === highlight && <span class="mr-2 inline-block h-2.5 w-2.5 -translate-y-0.5 rounded-full bg-orange" aria-hidden="true" />}
+                    <Fragment set:html={r[1]} />
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      {after.map((p) => <p class="mt-8 max-w-[60ch] text-lg text-paper/80" data-reveal>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .scale-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.3fr 1fr;
+    gap: 0.375rem;
+    padding-top: 2.5rem;
+  }
+  /* La marca del límite se apoya en el extremo derecho del tramo activo */
+  .scale-mark {
+    position: absolute;
+    right: 0;
+    top: -2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    white-space: nowrap;
+    transform: translateX(calc(50% + 0.1875rem));
+  }
+  .scale-mark::after {
+    content: '';
+    width: 2px;
+    height: 0.75rem;
+    margin-right: calc(50% - 1px);
+    background: var(--color-ink);
+  }
+  @media (max-width: 767px) {
+    .threshold thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .threshold tr {
+      display: block;
+      padding: 1.25rem 1.5rem;
+    }
+    .threshold th,
+    .threshold td {
+      display: block;
+      padding: 0;
+    }
+    .threshold td {
+      margin-top: 0.375rem;
+    }
+  }
+</style>

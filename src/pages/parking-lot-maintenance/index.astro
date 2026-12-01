@@ -1,0 +1,144 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Features from '../../components/sections/Features.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Season from '../../components/sections/Season.astro';
+import Steps from '../../components/sections/Steps.astro';
+import LogoStrip from '../../components/sections/LogoStrip.astro';
+import Segments from '../../components/sections/Segments.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
+import { cities } from '../../data/site';
+import { images } from '../../data/images';
+import { meta, hero, include, jobs, cycles, calendar, cost, howItWorks, closures, oneContractor, caseStudy, audiences, faq, closing } from '../../data/parking-lot-maintenance';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/parking-lot-maintenance/`;
+
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Parking Lot Maintenance', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Parking lot maintenance',
+      serviceType: 'Parking lot maintenance',
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="parking-lot-maintenance" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Parking Lot Maintenance' }]}
+    facts={hero.facts}
+    rating
+    image={images.svcStriping}
+    position="object-[70%_center]"
+  />
+
+  <Story id="include" title={include.title} paragraphs={include.paragraphs} image={images.svcSealcoating} surface="concrete" />
+
+  <Features id="services" badge="Services" title={jobs.title} features={jobs.items}>
+    {jobs.notes.map((n, i) => <p class:list={[i > 0 && 'mt-4']} set:html={n} />)}
+  </Features>
+
+  <Compare
+    id="schedule"
+    badge="Schedule"
+    title={cycles.title}
+    intro={cycles.intro}
+    columns={cycles.columns}
+    rows={cycles.rows}
+    cycle={cycles.years}
+    tone="dark"
+  />
+
+  <Compare id="calendar" badge="Calendar" title={calendar.title} intro={calendar.intro} columns={calendar.columns} rows={calendar.rows} after={calendar.after} />
+
+  <Season id="estimate" title={closing.title} image={images.svcPatching} showLogo={false} phone>
+    Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a> with the address of the property. Scott Mitchell, the owner, calls back within one business day to set a time to walk the lot. We tell you what it needs this year and what can wait, and the written quote has a price for each part. We answer Monday to Friday from 8 am to 8 pm and Saturday from 8 am to noon.
+  </Season>
+
+  <Compare
+    id="cost"
+    badge="Pricing"
+    title={cost.title}
+    intro={cost.intro}
+    columns={cost.columns}
+    rows={cost.rows}
+    highlight={0}
+    after={cost.after}
+    factorsTitle={cost.factorsTitle}
+    factors={cost.factors}
+    outro={cost.outro}
+  />
+
+  <Steps id="how-it-works" badge="Process" title={howItWorks.title} steps={howItWorks.steps} />
+
+  <Story id="closures" title={closures.title} paragraphs={closures.paragraphs} image={images.lotRestriped} reverse />
+
+  <Story id="one-contractor" title={oneContractor.title} paragraphs={oneContractor.paragraphs} image={images.crewTeam} position="object-[22%_center]" surface="concrete" />
+
+  <LogoStrip />
+
+  <Story id="case-study" badge="Case study" title={caseStudy.title} paragraphs={caseStudy.paragraphs} surface="concrete">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        caseStudy.done.map((d) => (
+          <li class="flex items-start gap-4 py-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-orange-deep">
+              <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg">{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-lg text-ink-soft" data-reveal>
+      The estimate listed each of the four services on its own line: $16,603 for sealcoating, $3,320 for crack filling, $2,500 for patching and $995 for striping, $23,418 in all. The full write-up is in the <a class="text-link" href="/case-studies/vision-bioenergy-asphalt-maintenance-nampa/">Vision Bioenergy asphalt maintenance case study</a>. For a smaller lot, see <a class="text-link" href="/case-studies/eagle-forest-products-sealcoating-striping/">Eagle Forest Products</a>, where 11,022 square feet were sealed with two coats and restriped.
+    </p>
+  </Story>
+
+  <Segments id="audiences" title={audiences.title} intro={audiences.intro} items={audiences.items} compact>
+    <p>
+      We work across Ada and Canyon counties, from <a class="text-link" href="/">our base in Nampa</a> to <a class="text-link" href="/boise-idaho/">Boise</a> and <a class="text-link" href="/meridian-idaho/">Meridian</a>. The full list is on <a class="text-link" href="/areas-we-serve/">areas we serve</a>. For large jobs we travel outside the valley, including McCall.
+    </p>
+  </Segments>
+
+  <Faq items={faq} title="Parking lot maintenance FAQ" link={null} />
+
+  <p class="site-container pb-12 text-sm text-ink-muted">Updated November 2026</p>
+</BaseLayout>

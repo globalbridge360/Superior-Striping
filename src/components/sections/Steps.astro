@@ -2,6 +2,8 @@
 // Proceso numerado de cualquier longitud (4 a 8 pasos), en filas. Process.astro queda para 3 pasos con ilustración.
 import Badge from '../Badge.astro';
 import Pattern from '../Pattern.astro';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
 
 interface Props {
   id: string;
@@ -10,18 +12,44 @@ interface Props {
   intro?: string;
   /** Frase destacada bajo la cabecera */
   quote?: string;
-  steps: { title: string; text: string }[];
+  /** Sin `title`, el paso es solo su frase, en cuerpo mayor */
+  /** `html` sustituye a `text` cuando el paso lleva un enlace (clase `text-link`) */
+  steps: { title?: string; text?: string; html?: string }[];
+  /** `dark` pone la sección sobre asfalto; las filas siguen en tarjeta clara. Una sección asfalto por página */
+  tone?: 'light' | 'dark';
+  /** Foto del trabajo bajo la cabecera, con su descripción visible (los pasos de un trabajo real) */
+  image?: SiteImage;
+  /** Frase que da paso a la lista, sobre el primer paso */
+  lead?: string;
+  /** Dos fotos verticales más del mismo trabajo, bajo los pasos, cada una con su descripción */
+  more?: SiteImage[];
 }
-const { id, badge, title, intro, quote, steps } = Astro.props;
+const { id, badge, title, intro, quote, steps, tone = 'light', image, lead, more = [] } = Astro.props;
+const dark = tone === 'dark';
+const soft = dark ? 'text-paper/80' : 'text-ink-soft';
 ---
 
-<section class="section-y relative isolate" aria-labelledby={`${id}-title`}>
-  <Pattern kind="topo" fade="top-right" class="pattern--strong" />
+<section class:list={['section-y relative isolate', dark && 'bg-asphalt']} aria-labelledby={`${id}-title`}>
+  {!dark && <Pattern kind="topo" fade="top-right" class="pattern--strong" />}
   <div class="site-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
     <div class="lg:sticky lg:top-32 lg:self-start">
-      {badge && <Badge>{badge}</Badge>}
+      {badge && <Badge tone={tone}>{badge}</Badge>}
       <h2 id={`${id}-title`} class:list={['h-section max-w-[12ch]', badge && 'mt-5']} data-split>{title}</h2>
-      {intro && <p class="mt-6 max-w-sm text-lg text-ink-soft" data-reveal>{intro}</p>}
+      {intro && <p class:list={['mt-6 text-lg', image ? 'max-w-md' : 'max-w-sm', soft]} data-reveal>{intro}</p>}
+      {
+        image && (
+          <div class="mt-8 max-w-[34rem]" data-reveal>
+            <Media
+              image={image}
+              class="aspect-[16/9] rounded-[var(--radius-card)]"
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              widths={[480, 800, 1088]}
+              caption="none"
+            />
+            <p class:list={['mt-3 text-sm', dark ? 'text-paper/60' : 'text-ink-muted']}>{image.description}</p>
+          </div>
+        )
+      }
       {
         quote && (
           <p class="mt-8 max-w-sm rounded-[var(--radius-card)] bg-paper p-6 font-display text-[1.375rem] font-medium leading-tight" data-reveal>
@@ -30,6 +58,8 @@ const { id, badge, title, intro, quote, steps } = Astro.props;
         )
       }
     </div>
+    <div>
+    {lead && <p class:list={['mb-6 text-lg', soft]} data-reveal>{lead}</p>}
     <ol class="grid gap-4">
       {
         steps.map((s, i) => (
@@ -37,11 +67,30 @@ const { id, badge, title, intro, quote, steps } = Astro.props;
             <span class="font-display text-[2rem] font-medium leading-none text-orange-deep md:row-span-2" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 class="h-card">{s.title}</h3>
-            <p class="max-w-[52ch] text-ink-soft md:col-start-2">{s.text}</p>
+            {s.title && <h3 class="h-card">{s.title}</h3>}
+            {s.html ? (
+              <p class:list={['max-w-[52ch] md:col-start-2', s.title ? 'text-ink-soft' : 'text-lg md:self-center']} set:html={s.html} />
+            ) : (
+              <p class:list={['max-w-[52ch] md:col-start-2', s.title ? 'text-ink-soft' : 'text-lg md:self-center']}>{s.text}</p>
+            )}
           </li>
         ))
       }
     </ol>
+    {/* Cierre opcional (párrafo con enlaces) por el slot */}
+    {Astro.slots.has('default') && <div class:list={['mt-8 max-w-[60ch] text-lg', soft]} data-reveal><slot /></div>}
+    {
+      more.length > 0 && (
+        <div class="mt-10 grid max-w-[40rem] grid-cols-2 gap-4" data-reveal>
+          {more.map((m) => (
+            <div>
+              <Media image={m} class="aspect-[4/5] rounded-[var(--radius-card)]" sizes="(min-width: 1024px) 19rem, 50vw" widths={[320, 608, 800]} caption="none" />
+              <p class:list={['mt-3 text-sm', dark ? 'text-paper/60' : 'text-ink-muted']}>{m.description}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    </div>
   </div>
 </section>

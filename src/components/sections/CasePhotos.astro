@@ -1,0 +1,45 @@
+---
+// Fotos de un trabajo, cada una con su pie visible. Solo fotos de ese trabajo: sin `photos`, la página no monta la sección.
+// Cada foto va en su proporción real y a un ancho que su original aguanta (los originales de obra miden ~1000 px).
+// Una foto: a la derecha de la cabecera. Dos o más: rejilla de dos columnas con las pares bajadas.
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  /** Párrafo que describe las fotos */
+  text?: string;
+  photos: { image: SiteImage; caption: string }[];
+  surface?: 'paper' | 'concrete';
+}
+const { id, badge, title, text, photos, surface = 'concrete' } = Astro.props;
+const single = photos.length === 1;
+const portrait = (p: SiteImage) => p.src.height > p.src.width;
+---
+
+<section class:list={['section-y', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
+  <div class="site-container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      {badge && <Badge>{badge}</Badge>}
+      <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
+      {text && <p class="mt-6 max-w-md text-lg text-ink-soft" data-reveal>{text}</p>}
+    </div>
+    <ul class:list={['grid gap-5', !single && 'sm:grid-cols-2 sm:items-start']}>
+      {
+        photos.map((p, i) => (
+          <li class:list={[single && portrait(p.image) && 'max-w-[30rem]', !single && i % 2 === 1 && 'sm:mt-14']} data-reveal>
+            <figure>
+              <div class="overflow-hidden rounded-[var(--radius-card)]" style={`aspect-ratio:${p.image.src.width}/${p.image.src.height}`}>
+                <Media image={p.image} class="h-full w-full" sizes={single ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 26vw, (min-width: 640px) 50vw, 100vw'} widths={[480, 800, 1000]} caption="none" />
+              </div>
+              <figcaption class="mt-3 text-sm text-ink-muted">{p.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

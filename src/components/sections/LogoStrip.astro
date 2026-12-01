@@ -11,10 +11,16 @@ const dims = (c: (typeof clients)[number]) => {
   const h = Math.round(AREA / Math.sqrt(ratio));
   return { h, w: Math.round(h * ratio) };
 };
+
+interface Props {
+  /** Etiqueta oculta de la franja: `h2` por defecto; `p` cuando el contenido la pide sin encabezado (home) */
+  headingLevel?: 'h2' | 'p';
+}
+const { headingLevel: Label = 'h2' } = Astro.props;
 ---
 
 <section class="logo-strip border-b border-line bg-paper" aria-labelledby="clients-title">
-  <h2 id="clients-title" class="sr-only">Businesses that trust Superior Striping with their parking lots</h2>
+  <Label id="clients-title" class="sr-only">Businesses that trust Superior Striping with their parking lots</Label>
   <div class="relative overflow-hidden" data-marquee data-marquee-speed="45">
     <ul class="flex w-max" data-marquee-track>
       {

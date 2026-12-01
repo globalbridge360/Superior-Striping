@@ -1,0 +1,109 @@
+---
+// Prosa con título: quién es la empresa, quién es el dueño, historia, garantía. Texto que se lee, no una lista.
+// Tres formas según lo que reciba:
+//  - sin `image`: cabecera a la izquierda (con cifra opcional) y párrafos a la derecha
+//  - `image` + `layout="side"`: texto y foto en dos mitades (`reverse` pone la foto a la izquierda);
+//    `cutout` para recortes con transparencia (retrato sobre panel) y `card` para la tarjeta montada sobre la foto
+//  - `image` + `layout="wide"`: cabecera y párrafos arriba, foto ancha debajo
+// El primer párrafo va como entrada (.lead). Lo que lleve enlaces se pasa por el slot, debajo de los párrafos.
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  paragraphs: string[];
+  surface?: 'paper' | 'concrete';
+  /** Cifra destacada bajo el título (solo sin foto lateral) */
+  stat?: { value: string; label: string };
+  image?: SiteImage;
+  layout?: 'side' | 'wide';
+  reverse?: boolean;
+  /** Encuadre de la foto (clase object-position) */
+  position?: string;
+  /** La imagen es un recorte con fondo transparente: va entera sobre un panel */
+  cutout?: boolean;
+  /** Tarjeta clara montada sobre la foto lateral */
+  card?: { title: string; text: string };
+}
+const { id, badge, title, paragraphs, surface = 'paper', stat, image, layout = 'side', reverse = false, position = '', cutout = false, card } = Astro.props;
+const side = image && layout === 'side';
+const wide = image && layout === 'wide';
+const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
+const [first, ...rest] = paragraphs;
+---
+
+<section class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
+  <Pattern kind="topo" fade={reverse ? 'top-left' : 'top-right'} />
+  <div class="site-container">
+    <div class:list={['grid gap-10', side ? 'items-center lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-[1fr_1.4fr] lg:gap-16']}>
+      {
+        !side && (
+          <div class:list={[!wide && 'lg:sticky lg:top-32 lg:self-start']}>
+            {badge && <Badge>{badge}</Badge>}
+            <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
+            {
+              stat && (
+                <p class:list={['mt-8 inline-flex max-w-sm items-center gap-5 rounded-[var(--radius-card)] p-5 pr-7', inner]} data-reveal>
+                  <span class="font-display text-[4rem] font-medium leading-none tracking-[-0.03em]">{stat.value}</span>
+                  <span class="text-ink-soft">{stat.label}</span>
+                </p>
+              )
+            }
+          </div>
+        )
+      }
+
+      <div class:list={[side && reverse && 'lg:order-2']}>
+        {
+          side && (
+            <>
+              {badge && <Badge>{badge}</Badge>}
+              <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
+            </>
+          )
+        }
+        <div class:list={['max-w-[40rem] space-y-5', side && 'mt-6']}>
+          {first && <p class="lead" data-reveal>{first}</p>}
+          {rest.map((p) => <p class="text-lg text-ink-soft" data-reveal>{p}</p>)}
+          <slot />
+        </div>
+      </div>
+
+      {
+        side && image && (
+          <div class:list={['relative isolate overflow-hidden rounded-[var(--radius-card)]', cutout && inner, reverse && 'lg:order-1']} data-reveal>
+            {cutout && <Pattern kind="asphalt" fade="top-right" />}
+            {cutout ? (
+              <Media image={image} class="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]" imgClass={`!object-contain object-bottom ${position}`} sizes="(min-width: 1024px) 45vw, 100vw" widths={[480, 800, 1080]} fallbackFormat="png" />
+            ) : (
+              <Media image={image} class="aspect-[4/3] lg:aspect-[4/5]" imgClass={position} sizes="(min-width: 1024px) 45vw, 100vw" widths={[480, 800, 1200]} parallax />
+            )}
+            {
+              card && (
+                <p class="absolute bottom-4 left-4 right-4 rounded-[1rem] bg-white p-5 sm:right-auto sm:max-w-[20rem] md:bottom-6 md:left-6">
+                  <span class="block font-display text-[1.375rem] font-medium leading-tight">{card.title}</span>
+                  <span class="mt-1 block text-sm text-ink-muted">{card.text}</span>
+                </p>
+              )
+            }
+          </div>
+        )
+      }
+    </div>
+
+    {
+      wide && image && (
+        <div class="mt-12 overflow-hidden rounded-[var(--radius-card)] lg:mt-16" data-reveal>
+          <Media image={image} class="aspect-[4/3] md:aspect-[16/9]" imgClass={position} sizes="(min-width: 1424px) 1360px, 100vw" widths={[640, 1024, 1600]} parallax />
+        </div>
+      )
+    }
+
+    {/* Slot `below`: bloque a todo el ancho bajo la prosa (tarjetas con temas vecinos) */}
+    {Astro.slots.has('below') && <div class="mt-12 lg:mt-16"><slot name="below" /></div>}
+  </div>
+</section>

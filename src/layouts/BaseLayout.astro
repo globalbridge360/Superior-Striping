@@ -11,9 +11,11 @@ interface Props {
   namespace: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
-const { title, description, namespace, noindex, jsonLd } = Astro.props;
+const { title, description, namespace, noindex, jsonLd, ogTitle, ogDescription } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
@@ -38,7 +40,7 @@ const path = Astro.url.pathname;
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <Seo title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd} />
+    <Seo title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd} ogTitle={ogTitle} ogDescription={ogDescription} />
     <slot name="head" />
   </head>
   <body data-barba="wrapper">

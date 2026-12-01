@@ -1,0 +1,82 @@
+---
+// Índice de casos de estudio. Contenido en src/data/case-studies.ts (hub + casos).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseHero from '../../components/sections/CaseHero.astro';
+import Story from '../../components/sections/Story.astro';
+import CaseIndex from '../../components/sections/CaseIndex.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Season from '../../components/sections/Season.astro';
+import { businessNode, BUSINESS_ID } from '../../data/schema';
+import { site as siteData } from '../../data/site';
+import { images } from '../../data/images';
+import { hub, caseStudies, casePath, caseCover } from '../../data/case-studies';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/img/logo-superior-striping.png';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/case-studies/`;
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const coverImg = await getImage({ src: images.caseEagle.src, width: 1000, format: 'jpg' });
+
+// Tarjetas en el orden del contenido: cada una con la foto de su trabajo o, si no hay, con su medida
+const items = hub.cards.map((card) => {
+  const c = caseStudies.find((x) => x.slug === card.slug)!;
+  return { title: c.title, href: casePath(c), text: card.text, meta: card.meta, image: caseCover(c), measure: c.measure };
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), new URL(coverImg.src, site).toString()),
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: hub.metaTitle,
+      description: hub.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      mainEntity: { '@id': `${pageUrl}#list` },
+      inLanguage: 'en-US',
+      dateModified: hub.lastmod,
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      name: 'Superior Striping case studies',
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title, url: `${site}${it.href}` })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Case Studies', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={hub.metaTitle} description={hub.description} ogDescription={hub.ogDescription} namespace="case-studies" jsonLd={jsonLd}>
+  <CaseHero
+    title={hub.title}
+    lead={hub.intro}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Case Studies' }]}
+    measure={hub.measure}
+    sheet={hub.sheet}
+    sheetLabel="The five projects at a glance"
+  />
+
+  <Story id="what-you-find" title={hub.answer.title} paragraphs={hub.answer.paragraphs} />
+
+  <CaseIndex id="projects" badge="Our work" title={hub.listTitle} items={items} />
+
+  <Compare id="coverage" badge="At a glance" title={hub.compare.title} intro={hub.compare.intro} columns={hub.compare.columns} rows={hub.compare.rows} emphasis={false} />
+
+  <Season id="estimate" title={hub.cta.title} showLogo={false}>
+    Tell us what you are seeing and we will come out and look. Estimates are free, every job is quoted on site, and the work carries a 2-year written workmanship warranty. Call <a class="text-link" href={siteData.phoneHref}>{siteData.phone}</a> or <a class="text-link" href="/contact-us/">request an estimate online</a>. For more photos of finished work, see the <a class="text-link" href="/gallery/">project gallery</a>.
+  </Season>
+</BaseLayout>

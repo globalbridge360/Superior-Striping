@@ -1,0 +1,129 @@
+---
+// Hero de artículo del blog: migas, tema, H1, raya naranja y la línea de autor y fecha. Sin CTA: aquí se viene a leer.
+// Dos variantes que eligen los datos del post:
+//  - con foto: la foto de cabecera a sangre detrás del texto con velo asfalto (como PageHero), solo si mide 1920 px o más;
+//  - sin foto: asfalto con curvas de nivel y el título como único protagonista. Mejor sin foto que con una ampliada
+//    o con una que no corresponde al post.
+// Usa los ganchos de entrada del hero (data-hero-*).
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Media from './Media.astro';
+import { images, type SiteImage } from '../data/images';
+
+interface Props {
+  title: string;
+  /** Migas: la última es el post y no lleva enlace */
+  crumbs?: { label: string; href?: string }[];
+  /** Tema del índice, enlazado a su ancla */
+  topic?: { label: string; href: string };
+  /** Línea literal del contenido: "By Scott Mitchell, Owner · Updated November 2026" */
+  byline: string;
+  /** Fecha ISO del último cambio, para <time> */
+  updated: string;
+  image?: SiteImage;
+  position?: string;
+}
+const { title, crumbs = [], topic, byline, updated, image, position = 'object-center' } = Astro.props;
+const photo = image && image.src.width >= 1920 ? image : undefined;
+const [author, ...dateParts] = byline.split('·').map((s) => s.trim());
+const dateLine = dateParts.join(' · ');
+// Los H1 de los posts son preguntas largas: por encima de ~55 caracteres bajan un escalón
+const long = title.length > 55;
+---
+
+<section
+  data-hero
+  class:list={['post-hero relative isolate flex overflow-hidden bg-asphalt text-paper', photo ? 'min-h-[32rem] md:min-h-[min(40rem,70dvh)]' : 'md:min-h-[26rem]']}
+  aria-labelledby="page-title"
+>
+  {
+    photo ? (
+      <>
+        <div class="absolute inset-0 -z-20" data-hero-media>
+          <Media image={photo} class="h-full w-full" imgClass={position} sizes="100vw" widths={[640, 1024, 1600, 2160]} priority />
+        </div>
+        <div class="post-hero__shade absolute inset-0 -z-10" aria-hidden="true" />
+      </>
+    ) : (
+      <div class="post-hero__topo absolute inset-0 -z-10" aria-hidden="true" />
+    )
+  }
+  <div class="site-container relative flex flex-col justify-end pb-10 pt-32 md:pb-14 md:pt-40">
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" data-hero-fade>
+          <ol class="flex items-center gap-2 text-sm text-paper/70">
+            {crumbs.map((c, i) => (
+              <li class:list={['flex items-center gap-2', !c.href && 'min-w-0']}>
+                {i > 0 && <Icon name="ph:caret-right-bold" size={12} class="shrink-0" aria-hidden="true" />}
+                {c.href ? (
+                  <a class="inline-flex min-h-10 items-center hover:text-paper" href={c.href}>{c.label}</a>
+                ) : (
+                  <span aria-current="page" class="truncate text-paper/90">{c.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {
+      topic && (
+        <p class="mt-5" data-hero-fade>
+          <a href={topic.href} class="badge min-h-10 transition-colors hover:border-orange" data-tone="dark">
+            <Icon name="ph:traffic-cone-fill" size={18} class="text-orange" aria-hidden="true" />
+            {topic.label}
+          </a>
+        </p>
+      )
+    }
+    <h1 id="page-title" class:list={['mt-6', long ? 'post-hero__title--long max-w-[24ch]' : 'h-section max-w-[20ch]']} data-hero-title data-split>{title}</h1>
+    <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
+    <p class="mt-8 flex items-center gap-3.5" data-hero-fade>
+      <Picture src={images.owner.src} alt="" widths={[96]} sizes="44px" formats={['avif', 'webp']} class="h-11 w-11 shrink-0 rounded-full object-cover" />
+      <span class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+        <span class="font-semibold text-paper">{author}</span>
+        {
+          dateLine && (
+            <>
+              <span class="hidden text-paper/50 sm:inline" aria-hidden="true">·</span>
+              <time datetime={updated} class="text-paper/80">{dateLine}</time>
+            </>
+          )
+        }
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Un escalón entre .h-card y .h-section para títulos de más de ~55 caracteres */
+  .post-hero__title--long {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    line-height: 1.04;
+  }
+  /* Curvas de nivel en papel muy tenue desde la esquina superior derecha (Pattern usa tinta, que sobre asfalto no se ve) */
+  .post-hero__topo {
+    background-color: color-mix(in srgb, var(--color-paper) 13%, transparent);
+    -webkit-mask-image: url('/patterns/topo.svg'), radial-gradient(90% 110% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 88%);
+    mask-image: url('/patterns/topo.svg'), radial-gradient(90% 110% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 88%);
+    -webkit-mask-size: 1800px auto, 100% 100%;
+    mask-size: 1800px auto, 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  /* Mismo velo que PageHero: el texto se lee sobre asfalto y la foto queda visible a la derecha */
+  .post-hero__shade {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 92%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 72%, transparent) 48%, color-mix(in srgb, var(--color-asphalt) 22%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--color-asphalt) 78%, transparent) 0%, transparent 50%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 70%, transparent) 0%, transparent 28%);
+  }
+  @media (max-width: 767px) {
+    .post-hero__shade {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 62%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 82%, transparent) 40%, color-mix(in srgb, var(--color-asphalt) 92%, transparent) 100%);
+    }
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import GalleryGrid from '../../components/sections/GalleryGrid.astro';
+import Duo from '../../components/sections/Duo.astro';
+import Button from '../../components/Button.astro';
+import { businessNode, BUSINESS_ID } from '../../data/schema';
+import { cta } from '../../data/site';
+import { images } from '../../data/images';
+import { hero, groups, where, cases } from '../../data/gallery';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/img/logo-superior-striping.png';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/gallery/`;
+const title = 'Project Gallery: Sealcoating & Striping Photos | Superior Striping';
+const description =
+  'Photos of real Superior Striping jobs in the Treasure Valley: sealcoating, parking lot striping, crack filling and patching. Get a free estimate.';
+const ogTitle = 'Asphalt Project Gallery | Superior Striping';
+const ogDescription = 'Sealcoating, striping, crack filling and patching jobs by Superior Striping in Nampa, Boise and the rest of the Treasure Valley.';
+
+const heroImage = images.galPatchRake;
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const heroImg = await getImage({ src: heroImage.src, width: 1600, format: 'jpg' });
+
+// Un ImageObject por foto: mismo pie que el figcaption y ciudad solo cuando consta
+const photos = await Promise.all(
+  groups
+    .flatMap((g) => g.items)
+    .map(async ({ image }) => {
+      const img = await getImage({ src: image.src, width: Math.min(image.src.width, 1600), format: 'jpg' });
+      const [city, region] = (image.location ?? '').split(', ');
+      return {
+        '@type': 'ImageObject',
+        contentUrl: new URL(img.src, site).toString(),
+        name: image.alt,
+        caption: image.description,
+        // "Treasure Valley, Idaho" es la zona, no una ciudad: no se declara como lugar de la foto
+        ...(city && region && city !== 'Treasure Valley' ? { contentLocation: { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: region } } } : {}),
+      };
+    })
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(new URL(logoImg.src, site).toString(), new URL(heroImg.src, site).toString()),
+    {
+      '@type': 'ImageGallery',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: '2026-11-29',
+      image: photos,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Gallery', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} namespace="gallery" jsonLd={jsonLd} ogTitle={ogTitle} ogDescription={ogDescription}>
+  <PageHero title={hero.title} lead={hero.lead} crumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]} image={heroImage} position="object-[70%_center]" />
+
+  <GalleryGrid groups={groups} />
+
+  <Duo blocks={[where, cases]} surface="paper" />
+
+  {/* Cierre (seccion: cta): un párrafo, sin título propio; el footer trae después la tarjeta CTA */}
+  <div class="bg-paper pb-14 lg:pb-16">
+    <div class="site-container">
+      <div class="flex flex-col gap-7 rounded-[var(--radius-card)] border border-line bg-concrete p-7 md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-14" data-reveal>
+        <p class="max-w-[44rem] text-lg text-ink-soft">
+          If your lot or driveway looks like one of the "before" photos, call <a class="text-link" href="tel:+12082492183">(208) 249-2183</a> or <a class="text-link" href="/contact-us/">request a free estimate</a>. Every job comes with a 2-year written workmanship warranty.
+        </p>
+        <Button href={cta.href} label={cta.label} class="shrink-0 self-start lg:self-center" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

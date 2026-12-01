@@ -1,0 +1,147 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Features from '../../components/sections/Features.astro';
+import ServiceAreas from '../../components/sections/ServiceAreas.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Season from '../../components/sections/Season.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
+import { cities } from '../../data/site';
+import { images } from '../../data/images';
+import { meta, hero, whatIs, when, howItWorks, methods, process, includes, potholes, cost, decisions, audiences, areas, faqTitle, faq, closing } from '../../data/asphalt-patching';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/asphalt-patching/`;
+
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: meta.h1, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Asphalt repair and patching',
+      serviceType: 'Asphalt repair and patching',
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="asphalt-patching" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: meta.h1 }]}
+    facts={hero.facts}
+    rating
+    image={images.svcPatching}
+    position="object-[58%_62%]"
+  />
+
+  <Story id="what-is" title={whatIs.title} paragraphs={whatIs.paragraphs} surface="concrete" />
+
+  <Compare id="when" badge="Patch or not" title={when.title} intro={when.intro} columns={when.columns} rows={when.rows} html />
+
+  <Steps id="how-it-works" badge="Process" title={howItWorks.title} steps={howItWorks.steps} />
+
+  <Compare id="methods" badge="Methods" title={methods.title} intro={methods.intro} columns={methods.columns} rows={methods.rows} highlight={0} emphasis={false} after={methods.after} />
+
+  {/* Momento propio: los pasos del parche de profundidad completa en la gasolinera Maverik de Boise */}
+  <Steps id="full-depth" badge="Case study" title={process.title} intro={process.intro} lead={process.lead} steps={process.steps} image={images.caseMaverik} more={[images.galPatchMaverikBase, images.galPatchMaverikDone]} tone="dark">
+    <p>
+      The full write-up, with photos of each step, is in the case study: <a class="text-link" href="/case-studies/maverik-gas-station-asphalt-patching-boise/">Gas Station Asphalt Patching in Boise</a>. Other jobs are in our <a class="text-link" href="/case-studies/">case studies</a>.
+    </p>
+  </Steps>
+
+  <Story id="includes" title={includes.title} paragraphs={[]} stat={includes.stat} surface="concrete">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        includes.included.map((d) => (
+          <li class="flex items-start gap-4 py-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-orange-deep">
+              <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg">{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="!mt-10 text-lg font-semibold" data-reveal>{includes.excludedLabel}</p>
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        includes.excluded.map((d) => (
+          <li class="flex items-start gap-4 py-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-ink-muted">
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg text-ink-soft">{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-lg text-ink-soft" data-reveal>{includes.minimum}</p>
+    <p class="text-lg text-ink-soft" data-reveal>{includes.claim}</p>
+  </Story>
+
+  <Story id="potholes" title={potholes.title} paragraphs={potholes.paragraphs} image={images.svcCrack} reverse>
+    <p class="text-lg text-ink-soft" data-reveal set:html={potholes.link} />
+  </Story>
+
+  <Story id="cost" badge="Pricing" title={cost.title} paragraphs={cost.paragraphs} surface="concrete">
+    <p class="text-lg text-ink-soft" data-reveal set:html={cost.link} />
+    <div slot="below" class="grid gap-5 md:grid-cols-2">
+      {
+        decisions.map((d) => (
+          <article class="rounded-[var(--radius-card)] bg-paper p-7 md:p-9" aria-labelledby={`${d.id}-title`} data-reveal>
+            <h2 id={`${d.id}-title`} class="h-card max-w-[18ch]">{d.title}</h2>
+            <div class="mt-5 space-y-4 text-ink-soft">
+              {d.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Story>
+
+  <Features id="audiences" title={audiences.title} features={audiences.items} />
+
+  <ServiceAreas title={areas.title} text={areas.text}>{areas.extra}</ServiceAreas>
+
+  <Faq items={faq} title={faqTitle} intro="" link={null} />
+
+  <Season id="estimate" title={closing.title} image={images.crewTeam} showLogo={false} phone>
+    Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a>. A few photos of the damage help if you have them. Scott Mitchell, the owner, calls back within one business day to set a time to look at it. We tell you whether it needs a patch, a crack fill or more than that, and you get a written quote before any work is scheduled.
+  </Season>
+
+  <p class="site-container pb-12 text-sm text-ink-muted">Updated November 2026</p>
+</BaseLayout>

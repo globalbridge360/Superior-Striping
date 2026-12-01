@@ -1,0 +1,79 @@
+---
+// Apertura del índice del blog: qué cubre (respuesta directa), saltos a los temas y el post destacado.
+// La tarjeta del destacado es la de src/components/sections/Blog.astro (foto 16:10 y texto en dos mitades).
+import { Picture } from 'astro:assets';
+import Badge from './Badge.astro';
+import Media from './Media.astro';
+import { images, type SiteImage } from '../data/images';
+import { fmtPostDate, postAuthor, postHref, type Post } from '../data/posts';
+
+interface Props {
+  id?: string;
+  badge?: string;
+  title: string;
+  text: string;
+  /** Saltos a los temas de la página */
+  topics?: { id: string; title: string; count: number }[];
+  post?: Post;
+  image?: SiteImage;
+  /** Etiqueta sobre la fecha del destacado */
+  label?: string;
+}
+const { id = 'about-the-blog', badge = 'Blog', title, text, topics = [], post, image, label = 'Featured post' } = Astro.props;
+---
+
+<section class="section-y bg-concrete" aria-labelledby={`${id}-title`}>
+  <div class="site-container">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Badge>{badge}</Badge>
+        <h2 id={`${id}-title`} class="h-section mt-5 max-w-[14ch]" data-split>{title}</h2>
+      </div>
+      <div class="lg:pt-14">
+        <p class="lead max-w-[36rem] text-ink-soft" data-reveal>{text}</p>
+        {
+          topics.length > 0 && (
+            <ul class="mt-7 flex flex-wrap gap-2.5" data-reveal>
+              {topics.map((t) => (
+                <li>
+                  <a href={`#${t.id}`} class="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] border border-line bg-paper px-4 font-medium transition-colors hover:border-orange">
+                    {t.title}
+                    <span class="text-sm text-ink-muted">{t.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      post && image && (
+        <article class="group relative mt-12 grid gap-6 rounded-[1.5rem] bg-paper p-3 md:p-4 lg:mt-16 lg:grid-cols-2 lg:gap-12" data-reveal>
+          <Media
+            image={image}
+            class="aspect-[16/10] overflow-hidden rounded-[1.1rem]"
+            imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+            sizes="(min-width: 1024px) 680px, 100vw"
+            widths={[480, 800, 1200]}
+          />
+          <div class="flex flex-col justify-center px-3 pb-4 lg:px-0 lg:pb-0 lg:pr-10">
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
+              <span class="inline-flex items-center gap-2 font-semibold text-ink"><span class="h-1 w-4 rounded-[1px] bg-orange" aria-hidden="true"></span>{label}</span>
+              <time datetime={post.data.published}>{fmtPostDate(post.data.published)}</time>
+            </p>
+            <h3 class="mt-4 font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.02em] md:text-[2.4rem]">
+              <a href={postHref(post)} class="after:absolute after:inset-0 after:content-['']">{post.data.h1}</a>
+            </h3>
+            <p class="mt-5 max-w-[34rem] text-ink-soft md:text-lg">{post.data.excerpt}</p>
+            <p class="mt-7 flex items-center gap-3 font-semibold">
+              <Picture src={images.owner.src} alt="" widths={[80]} sizes="40px" formats={['avif', 'webp']} class="h-10 w-10 rounded-full object-cover" />
+              {postAuthor(post)}
+            </p>
+          </div>
+        </article>
+      )
+    }
+  </div>
+</section>

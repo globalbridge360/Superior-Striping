@@ -7,6 +7,13 @@ import { Picture } from 'astro:assets';
 import { featuredPosts } from '../../data/posts';
 import { images } from '../../data/images';
 
+interface Props {
+  /** Nivel del título: `h3` donde el contenido lo trae como subsección (home); las tarjetas bajan un nivel. El aspecto no cambia */
+  headingLevel?: 'h2' | 'h3';
+}
+const { headingLevel: Heading = 'h2' } = Astro.props;
+const CardHeading = Heading === 'h2' ? 'h3' : 'h4';
+
 const [lead, ...rest] = featuredPosts;
 const fmt = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -16,7 +23,7 @@ const fmt = (iso: string) =>
   <div class="site-container">
     <div class="flex flex-col items-center text-center">
       <Badge>Blog</Badge>
-      <h2 id="blog-title" class="h-section mt-6 max-w-[18ch]" data-split>Straight answers about your asphalt</h2>
+      <Heading id="blog-title" class="h-section mt-6 max-w-[18ch]" data-split>Straight answers about your asphalt</Heading>
     </div>
 
     <!-- Post destacado -->
@@ -30,9 +37,9 @@ const fmt = (iso: string) =>
       />
       <div class="flex flex-col justify-center px-3 pb-4 lg:px-0 lg:pb-0 lg:pr-10">
         <time datetime={lead.date} class="text-sm text-ink-muted">{fmt(lead.date)}</time>
-        <h3 class="mt-4 font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.02em] md:text-[2.4rem]">
+        <CardHeading class="mt-4 font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.02em] md:text-[2.4rem]">
           <a href={lead.href} class="after:absolute after:inset-0 after:content-['']">{lead.title}</a>
-        </h3>
+        </CardHeading>
         <p class="mt-5 max-w-[34rem] text-ink-soft md:text-lg">{lead.excerpt}</p>
         <p class="mt-7 flex items-center gap-3 font-semibold">
           <Picture src={images.owner.src} alt="" widths={[80]} sizes="40px" formats={['avif', 'webp']} class="h-10 w-10 rounded-full object-cover" />
@@ -55,9 +62,9 @@ const fmt = (iso: string) =>
             />
             <div class="flex flex-1 flex-col px-2 pb-3 pt-5">
               <time datetime={p.date} class="text-sm text-ink-muted">{fmt(p.date)}</time>
-              <h3 class="mt-3 font-display text-[1.35rem] font-medium leading-[1.15] tracking-[-0.01em]">
+              <CardHeading class="mt-3 font-display text-[1.35rem] font-medium leading-[1.15] tracking-[-0.01em]">
                 <a href={p.href} class="after:absolute after:inset-0 after:content-['']">{p.title}</a>
-              </h3>
+              </CardHeading>
               <p class="mt-3 text-ink-soft">{p.excerpt}</p>
             </div>
           </li>

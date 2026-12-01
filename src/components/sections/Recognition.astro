@@ -2,6 +2,7 @@
 import Pattern from '../Pattern.astro';
 // Reconocimientos: #1 de Business Rate (medalla dorada con brillo que pasa), Veteran Owned y el sello BBB oficial.
 import { getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Badge from '../Badge.astro';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
@@ -23,20 +24,57 @@ const veteranImage = {
 const mask = await getImage({ src: medal, width: 640, format: 'webp' });
 const BBB_PROFILE = 'https://www.bbb.org/us/id/nampa/profile/seal-coating/superior-striping-llc-1296-1000199970/#sealclick';
 const BBB_SEAL = 'https://seal-alaskaoregonwesternwashington.bbb.org/seals/blue-seal-150-110-bbb-1000199970.png';
+
+interface Props {
+  id?: string;
+  badge?: string;
+  title?: string;
+  /** Párrafo de entrada; `null` lo quita */
+  text?: string | null;
+  /** Lista de credenciales con check (opcional); `href` enlaza el ítem a un perfil externo */
+  items?: { text: string; href?: string }[];
+  showCta?: boolean;
+}
+// Los valores por defecto son los de la home. Párrafos extra (con enlaces) entran por el slot, bajo la lista.
+const {
+  id = 'award',
+  badge = 'Recognition',
+  title = 'The #1 rated asphalt contractor in Nampa',
+  text = 'Business Rate named Superior Striping the #1 asphalt and sealcoating contractor in Nampa. We earned it the slow way: commercial-grade sealer, cracks filled before anything goes down, and lines that stay straight through an Idaho winter. We bring the same care to a home driveway and to a big commercial lot.',
+  items = [],
+  showCta = true,
+} = Astro.props;
 ---
 
-<section class="section-y bg-paper relative isolate" aria-labelledby="award-title">
+<section class="section-y bg-paper relative isolate" aria-labelledby={`${id}-title`}>
   <Pattern kind="topo" fade="bottom-left" />
   <div class="site-container grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
     <div class="flex flex-col items-start">
-      <Badge>Recognition</Badge>
-      <h2 id="award-title" class="h-section mt-6 max-w-[18ch]" data-split>The #1 rated asphalt contractor in Nampa</h2>
-      <p class="lead mt-6 max-w-[36rem] text-ink-soft" data-reveal>
-        Business Rate named Superior Striping the #1 asphalt and sealcoating contractor in Nampa. We earned it the slow way:
-        commercial-grade sealer, cracks filled before anything goes down, and lines that stay straight through an Idaho winter.
-        We bring the same care to a home driveway and to a big commercial lot.
-      </p>
-      <div class="mt-9" data-reveal><Button href={cta.href} label={cta.label} /></div>
+      <Badge>{badge}</Badge>
+      <h2 id={`${id}-title`} class="h-section mt-6 max-w-[18ch]" data-split>{title}</h2>
+      {text && <p class="lead mt-6 max-w-[36rem] text-ink-soft" data-reveal>{text}</p>}
+      {
+        items.length > 0 && (
+          <ul class="mt-8 w-full max-w-[36rem] divide-y divide-line border-y border-line">
+            {items.map((it) => (
+              <li class="flex items-start gap-4 py-4" data-reveal>
+                <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-concrete text-orange-deep">
+                  <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+                </span>
+                {it.href ? (
+                  <a class="link-arrow text-lg !font-normal" href={it.href} target="_blank" rel="noopener">
+                    <span>{it.text}<span class="sr-only"> (opens in a new tab)</span></span>
+                  </a>
+                ) : (
+                  <span class="text-lg">{it.text}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {Astro.slots.has('default') && <div class="mt-8 max-w-[36rem] space-y-5 text-lg text-ink-soft" data-reveal><slot /></div>}
+      {showCta && <div class="mt-9" data-reveal><Button href={cta.href} label={cta.label} /></div>}
 
       <ul class="mt-12 flex flex-wrap items-center gap-6" aria-label="Credentials" data-reveal>
         <li>

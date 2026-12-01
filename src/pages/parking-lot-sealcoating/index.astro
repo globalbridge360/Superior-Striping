@@ -1,138 +1,245 @@
 ---
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Media from '../../components/Media.astro';
+import Pattern from '../../components/Pattern.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import SplitList from '../../components/sections/SplitList.astro';
+import Story from '../../components/sections/Story.astro';
 import Steps from '../../components/sections/Steps.astro';
 import Features from '../../components/sections/Features.astro';
 import Compare from '../../components/sections/Compare.astro';
-import Season from '../../components/sections/Season.astro';
+import Segments from '../../components/sections/Segments.astro';
+import ServiceAreas from '../../components/sections/ServiceAreas.astro';
 import Faq from '../../components/sections/Faq.astro';
-import { businessNode, faqNode, BUSINESS_ID } from '../../data/schema';
+import Season from '../../components/sections/Season.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
 import { cities } from '../../data/site';
 import { images } from '../../data/images';
-import { included, steps, sealer, costColumns, costRows, costFactors, notRight, faq } from '../../data/parking-lot-sealcoating';
-import { getImage } from 'astro:assets';
-import logo from '../../assets/img/logo-superior-striping.png';
+import { illustrations as ill } from '../../data/illustrations';
+import { meta, hero, included, howItWorks, process, stayingOpen, sealer, cost, interval, notRight, properties, projects, areas, faq, contact } from '../../data/parking-lot-sealcoating';
 
 const site = 'https://superior-striping.com';
 const pageUrl = `${site}/parking-lot-sealcoating/`;
-const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
-const heroImg = await getImage({ src: images.sealcoatFresh.src, width: 1600, format: 'jpg' });
-const title = 'Commercial Parking Lot Sealcoating | Superior Striping';
-const description =
-  'Two-coat parking lot sealcoating with hot rubber crack filling and re-striping across the Treasure Valley. 2-year written warranty. Get a free estimate.';
 
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    businessNode(new URL(logoImg.src, site).toString(), new URL(heroImg.src, site).toString()),
     {
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: title,
-      description,
+      name: meta.title,
+      description: meta.description,
       isPartOf: { '@id': `${site}/#website` },
-      about: { '@id': `${pageUrl}#service` },
+      about: { '@id': BUSINESS_ID },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       inLanguage: 'en-US',
-    },
-    {
-      '@type': 'Service',
-      '@id': `${pageUrl}#service`,
-      name: 'Commercial parking lot sealcoating',
-      serviceType: 'Parking lot sealcoating',
-      description,
-      provider: { '@id': BUSINESS_ID },
-      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
-      url: pageUrl,
+      dateModified: meta.dateModified,
     },
     {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
-        { '@type': 'ListItem', position: 2, name: 'Parking lot sealcoating', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: meta.crumb, item: pageUrl },
       ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Commercial parking lot sealcoating',
+      serviceType: 'Parking lot sealcoating',
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cities.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
     },
     faqNode(faq, pageUrl),
   ],
 };
+
+// Fila de lista con icono en círculo (misma forma que SplitList), para las dos tarjetas de "cuándo"
+const row = 'flex items-start gap-4 py-4';
+const dot = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-concrete text-orange-deep';
 ---
 
-<BaseLayout title={title} description={description} namespace="parking-lot-sealcoating" jsonLd={jsonLd}>
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="parking-lot-sealcoating" jsonLd={jsonLd}>
   <PageHero
-    title="Commercial Parking Lot Sealcoating"
-    lead="Two coats of commercial-grade sealer over a parking lot cleaned down to bare asphalt, with every crack filled in hot rubber first. Superior Striping seals lots across the Treasure Valley and backs the work in writing."
-    crumbs={[{ label: 'Home', href: '/' }, { label: 'Parking lot sealcoating' }]}
-    facts={['Two coats standard', '2-year written warranty', 'Season: May 15 to October 15']}
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: meta.crumb }]}
+    facts={hero.facts}
+    rating
     image={images.sealcoatFresh}
     position="object-[center_65%]"
   />
 
-  <SplitList
-    id="included"
-    badge="What you get"
-    title="What is included in a parking lot sealcoating job?"
-    intro="A commercial sealcoating job covers the prep, the crack filling and two coats of sealer. We clean the parking lot to bare asphalt, fill the cracks with hot rubber, brush the edges by hand and spray the rest. Then the lot gets its lines back."
-    items={included}
-    image={images.sealcoatCrew}
-  />
+  <SplitList id="included" badge="What you get" title={included.title} intro={included.intro} items={included.items} image={images.sealcoatCrew} surface="concrete">
+    <p class="mt-9 font-semibold" data-reveal>{included.notIncludedLabel}</p>
+    <ul class="mt-4 space-y-3">
+      {
+        included.notIncluded.map((it) => (
+          <li class="flex items-start gap-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-ink-muted">
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg text-ink-soft">{it.href ? <a class="text-link" href={it.href}>{it.text}</a> : it.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 max-w-[36rem] text-ink-soft" data-reveal>{included.warranty}</p>
+  </SplitList>
 
-  <Steps
-    id="process"
-    badge="Process"
-    title="How we sealcoat a commercial parking lot"
-    intro="Six steps, and four of them happen before any sealer leaves the tank."
-    quote="Sealcoat doesn't stick to dirt."
-    steps={steps}
-  />
+  <Story id="how-it-works" badge="How it works" title={howItWorks.title} paragraphs={[howItWorks.intro]} image={images.seasonLot} reverse>
+    <ol class="divide-y divide-line border-y border-line">
+      {
+        howItWorks.steps.map((s, i) => (
+          <li class="flex items-start gap-5 py-4" data-reveal>
+            <span class="w-7 shrink-0 font-display text-[1.375rem] font-medium leading-snug text-orange-deep" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="text-lg">{s}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </Story>
 
-  <Features
-    id="sealer"
-    badge="Materials"
-    title="Commercial-grade sealer, two coats standard"
-    intro="Watered-down sealer is the most common shortcut in this trade. Here is what goes on your parking lot."
-    features={sealer}
-    tone="dark"
-  />
+  <Steps id="process" badge="Process" title={process.title} intro={process.intro} quote={process.quote} steps={process.steps} />
+
+  <Story
+    id="staying-open"
+    badge="Staying open"
+    title={stayingOpen.title}
+    paragraphs={stayingOpen.paragraphs}
+    image={images.sealcoatHose}
+    card={{ title: '2 or 3 phases', text: 'Entrances, exits and part of the parking stay open while each section cures' }}
+  >
+    <div class="rich-text text-lg" data-reveal>
+      <p><strong>{stayingOpen.planLabel}</strong></p>
+      <ul>
+        {stayingOpen.plan.map((p) => <li>{p}</li>)}
+      </ul>
+      <p>{stayingOpen.closing}</p>
+    </div>
+  </Story>
+
+  <Features id="sealer" badge="Materials" title={sealer.title} intro={sealer.intro} features={sealer.features} tone="dark">
+    {/* Tabla "One coat | Two coats": en móvil cada fila pasa a bloque con la etiqueta de su columna */}
+    <div class="overflow-hidden rounded-[var(--radius-card)] bg-paper text-base lg:w-[calc(min(var(--container-site),100vw)-4rem)]">
+      <table class="w-full text-left">
+        <thead class="max-md:sr-only">
+          <tr>
+            <td class="bg-concrete px-6 py-4"></td>
+            {sealer.coats.columns.map((c) => <th scope="col" class="bg-concrete px-6 py-4 text-sm font-semibold text-ink-muted">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {
+            sealer.coats.rows.map(([label, one, two]) => (
+              <tr class="max-md:block max-md:p-5">
+                <th scope="row" class="align-top font-display text-[1.375rem] font-medium leading-tight max-md:block md:px-6 md:py-5">{label}</th>
+                <td class="align-top text-ink-soft max-md:mt-2 max-md:block md:px-6 md:py-5">
+                  <span class="text-ink-muted md:hidden">{sealer.coats.columns[0]}: </span>{one}
+                </td>
+                <td class="align-top font-semibold max-md:mt-1 max-md:block md:bg-concrete md:px-6 md:py-5">
+                  <span class="font-normal text-ink-muted md:hidden">{sealer.coats.columns[1]}: </span>{two}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Features>
 
   <Compare
     id="cost"
     badge="Pricing"
-    title="How much does parking lot sealcoating cost in Idaho?"
-    intro="Sealcoating costs a fraction of what an overlay or a repave does, and regular sealing can roughly triple the life of the asphalt. These are ballpark figures. We quote every commercial parking lot after we walk it."
-    columns={costColumns}
-    rows={costRows}
+    title={cost.title}
+    intro={cost.intro}
+    columns={cost.columns}
+    rows={cost.rows}
     highlight={0}
-    note="Ballpark figures from our own jobs. Your written quote is the price."
-    factorsTitle="What moves a sealcoating quote"
-    factors={costFactors}
+    note={cost.note}
+    after={cost.after}
+    factorsTitle={cost.factorsTitle}
+    factors={cost.factors}
+    outro={cost.outro}
   />
 
-  <Season
-    id="interval"
-    title="How often should a parking lot be sealcoated?"
-    text="Every 3 to 4 years, and sooner on a lot with heavy traffic. In the Treasure Valley the summer sun wears asphalt harder than the winters do, and sprinkler overspray strips sealer faster than most owners expect. The season runs May 15 to October 15, and the schedule fills in June."
-    image={images.seasonLot}
-    showLogo={false}
-  />
+  {/* Momento propio: cuándo toca resellar y cuándo no conviene sellar, lado a lado */}
+  <section class="section-y relative isolate bg-concrete" aria-labelledby="interval-title">
+    <Pattern kind="asphalt" fade="top-right" />
+    <div class="site-container grid gap-5 lg:grid-cols-2 lg:gap-6">
+      <div class="rounded-[var(--radius-card)] bg-paper p-7 md:p-10" data-reveal>
+        <div class="flex items-start justify-between gap-4">
+          <Badge>Resealing</Badge>
+          <Media image={ill.timeSeason} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-40 md:w-40" imgClass="!object-contain" sizes="160px" widths={[320]} fallbackFormat="png" />
+        </div>
+        <h2 id="interval-title" class="h-section max-w-[14ch]" data-split>{interval.title}</h2>
+        <p class="lead mt-6 text-ink-soft">{interval.intro}</p>
+        <p class="mt-8 font-semibold">{interval.label}</p>
+        <ul class="mt-4 divide-y divide-line border-y border-line">
+          {
+            interval.signs.map((s) => (
+              <li class={row}>
+                <span class={dot}><Icon name="ph:check-bold" size={14} aria-hidden="true" /></span>
+                <span class="text-lg">{s}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-ink-soft">{interval.closing}</p>
+      </div>
 
-  <SplitList
-    id="not-right"
-    badge="Straight talk"
-    title="When sealcoating is not the right call"
-    intro="Sealer protects sound asphalt. It does not rebuild a parking lot that has already failed, and we will tell you so before you spend the money."
-    items={notRight}
-    image={images.svcPatching}
-    mark="x"
-    reverse
-  />
+      <div id="not-right" class="rounded-[var(--radius-card)] bg-paper p-7 md:p-10 lg:mt-14" role="group" aria-labelledby="not-right-title" data-reveal>
+        <div class="flex items-start justify-between gap-4">
+          <Badge>Straight talk</Badge>
+          <Media image={ill.patching} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-40 md:w-40" imgClass="!object-contain" sizes="160px" widths={[320]} fallbackFormat="png" />
+        </div>
+        <h2 id="not-right-title" class="h-section max-w-[14ch]" data-split>{notRight.title}</h2>
+        <p class="lead mt-6 text-ink-soft">{notRight.intro}</p>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {
+            notRight.items.map((it) => (
+              <li class={row}>
+                <span class={dot}><Icon name="ph:x-bold" size={14} aria-hidden="true" /></span>
+                <span class="text-lg">
+                  {it.text}
+                  {it.href && <>{' '}<a class="link-arrow min-h-10" href={it.href}>{it.linkLabel}</a></>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <Faq
-    items={faq}
-    title="Parking lot sealcoating FAQs"
-    intro="What owners and property managers ask before they book commercial sealcoating."
-    link={null}
-  />
+  <Segments id="properties" title={properties.title} intro={properties.intro} items={properties.items} compact>
+    {properties.notes.map((n, i) => <p class:list={[i > 0 && 'mt-4']} set:html={n} />)}
+  </Segments>
+
+  <Story id="projects" badge="Case study" title={projects.title} paragraphs={[]} image={images.caseEagle} card={projects.card} surface="concrete" reverse>
+    <h3 class="h-card" data-reveal>{projects.caseTitle}</h3>
+    <p class="text-lg text-ink-soft" data-reveal set:html={projects.caseText} />
+    <p class="text-lg text-ink-soft" data-reveal set:html={projects.more} />
+  </Story>
+
+  <ServiceAreas title={areas.title} text={areas.text}>
+    {areas.links.map((l) => <span class="block [&+&]:mt-2" set:html={l} />)}
+    <span class="mt-4 block" set:html={areas.closing} />
+  </ServiceAreas>
+
+  <Faq items={faq} title="Parking lot sealcoating FAQs" intro="What owners and property managers ask before they book commercial sealcoating." link={null} />
+
+  <Season id="contact" title={contact.title} image={images.svcSealcoating} showLogo={false} phone>
+    Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a> with the company name, the address of the lot and a rough square footage. Scott Mitchell, the owner, calls back within one business day to set a time to walk it, and the written quote follows the visit. Estimates are free. <a class="text-link" href="/">Superior Striping</a> is licensed and insured, family owned and veteran owned, and has worked on Treasure Valley pavement for more than nine years.
+  </Season>
+
+  <p class="site-container pb-12 text-sm text-ink-muted">{meta.updated}</p>
 </BaseLayout>

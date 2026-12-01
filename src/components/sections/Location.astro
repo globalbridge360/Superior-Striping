@@ -7,14 +7,23 @@ import Button from '../Button.astro';
 import { site } from '../../data/site';
 
 const mapSrc = 'https://maps.google.com/maps?cid=17761430498173705407&output=embed';
+
+interface Props {
+  /** Nivel del título: `h3` donde el contenido lo trae como subsección (home). El aspecto no cambia */
+  headingLevel?: 'h2' | 'h3';
+  /** Pegada a la sección anterior (sin espacio superior): solo cuando esa sección también es `bg-concrete` */
+  flush?: boolean;
+}
+// Un párrafo extra (con enlaces) entra por el slot, bajo los datos.
+const { headingLevel: Heading = 'h2', flush = true } = Astro.props;
 ---
 
-<section class="section-y bg-concrete !pt-0" aria-labelledby="location-title">
+<section class:list={['section-y bg-concrete', flush && '!pt-0']} aria-labelledby="location-title">
   <div class="site-container">
     <div class="grid gap-8 rounded-[2rem] border border-line bg-paper p-4 md:p-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:p-8" data-reveal>
       <div class="flex flex-col justify-center px-2 py-4 md:px-4 lg:py-8 lg:pl-8">
         <Badge class="self-start">Our location</Badge>
-        <h2 id="location-title" class="h-section mt-6">Find us in Nampa</h2>
+        <Heading id="location-title" class="h-section mt-6">Find us in Nampa</Heading>
 
         <ul class="mt-8 grid gap-5 text-lg">
           <li class="flex gap-4">
@@ -31,7 +40,12 @@ const mapSrc = 'https://maps.google.com/maps?cid=17761430498173705407&output=emb
             <Icon name="ph:phone-duotone" size={26} class="mt-0.5 shrink-0 text-orange-deep" aria-hidden="true" />
             <a href={site.phoneHref} class="inline-flex min-h-10 items-center leading-snug hover:underline">{site.phone}</a>
           </li>
+          <li class="flex gap-4">
+            <Icon name="ph:envelope-simple-duotone" size={26} class="mt-0.5 shrink-0 text-orange-deep" aria-hidden="true" />
+            <a href={site.emailHref} class="inline-flex min-h-10 items-center break-all leading-snug hover:underline">{site.email}</a>
+          </li>
         </ul>
+        {Astro.slots.has('default') && <p class="mt-6 max-w-[30rem] text-ink-soft"><slot /></p>}
 
         <a
           href={site.googleProfileUrl}

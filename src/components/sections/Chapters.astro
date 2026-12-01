@@ -1,0 +1,60 @@
+---
+// Varios bloques de prosa con H2 propio fundidos en una sola banda: título e ilustración 3D a la izquierda
+// (con una cifra opcional), texto a la derecha en .rich-text, y una línea entre capítulos.
+// Para 2 o 3 preguntas seguidas que se responden con texto y no tienen foto.
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  surface?: 'paper' | 'concrete';
+  /** Cada capítulo es una <section> con su id; los párrafos admiten HTML (enlaces con `text-link`) */
+  items: {
+    id: string;
+    title: string;
+    paragraphs: string[];
+    /** Ilustración 3D de `data/illustrations.ts` (una, o dos cuando el capítulo habla de dos cosas) */
+    art?: SiteImage | SiteImage[];
+    stat?: { value: string; label: string };
+  }[];
+}
+const { surface = 'paper', items } = Astro.props;
+const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
+---
+
+<div class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']}>
+  <Pattern kind="topo" fade="bottom-right" />
+  <div class="site-container">
+    {
+      items.map((c, i) => (
+        <section
+          id={c.id}
+          aria-labelledby={`${c.id}-title`}
+          class:list={['grid scroll-mt-28 gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16', i > 0 && 'mt-12 border-t border-line pt-12 lg:mt-16 lg:pt-16']}
+        >
+          <div class="lg:sticky lg:top-32 lg:self-start">
+            <div class="rich-text">
+              <h2 id={`${c.id}-title`} class="!mt-0 max-w-[16ch]" data-split>{c.title}</h2>
+            </div>
+            {(c.art || c.stat) && (
+              <div class:list={['mt-7 inline-flex max-w-md items-center gap-5 rounded-[var(--radius-card)] p-4', c.stat && 'pr-6', inner]} data-reveal>
+                {[c.art ?? []].flat().map((art) => (
+                  <Media image={art} class="aspect-square w-24 shrink-0 sm:w-28" imgClass="!object-contain" sizes="112px" widths={[160, 240]} fallbackFormat="png" caption="none" />
+                ))}
+                {c.stat && (
+                  <p>
+                    <span class="block font-display text-[1.75rem] font-medium leading-[1.05] tracking-[-0.02em]">{c.stat.value}</span>
+                    <span class="mt-1.5 block text-sm text-ink-muted">{c.stat.label}</span>
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+          <div class="rich-text max-w-[44rem]">
+            {c.paragraphs.map((p) => <p data-reveal set:html={p} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</div>

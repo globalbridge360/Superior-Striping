@@ -539,6 +539,14 @@ function syncHead(html: string) {
   document.head.querySelectorAll('[data-head]').forEach((n) => n.remove());
   doc.head.querySelectorAll('[data-head]').forEach((n) => document.head.appendChild(n.cloneNode(true)));
   // Los <script type="application/ld+json"> clonados se vuelven a evaluar como datos, no como código
+
+  // Estilos propios de la página de destino: Astro emite el CSS de cada componente solo en las páginas que lo usan,
+  // así que al llegar con Barba hay que añadir los que falten (nunca se quitan: son reglas con ámbito propio).
+  const styleKey = (n: Element) => n.getAttribute('href') ?? n.getAttribute('data-vite-dev-id') ?? n.textContent ?? '';
+  const present = new Set([...document.head.querySelectorAll('link[rel="stylesheet"], style')].map(styleKey));
+  doc.head.querySelectorAll('link[rel="stylesheet"], style').forEach((n) => {
+    if (!present.has(styleKey(n))) document.head.appendChild(n.cloneNode(true));
+  });
 }
 
 function markCurrentNav() {

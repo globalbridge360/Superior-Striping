@@ -9,19 +9,34 @@ import { cities, site } from '../../data/site';
 import { base, mapCities, MAP_W, MAP_H } from '../../data/areas';
 import { roadMotorway, roadTrunk, roadPrimary, rivers, creeks, lakeLowell, cityAreas, adaCounty } from '../../data/areas-geo';
 
+interface Props {
+  title?: string;
+  text?: string;
+  /** Hub de áreas: cabecera a todo el ancho, mapa más grande y, a su lado, lo que entre por el slot `aside`.
+      Sin la rejilla de ciudades ni el aviso de llamada (la página ya trae sus tarjetas de ciudad). */
+  featured?: boolean;
+}
+// Los valores por defecto son los de la home. Un párrafo extra (con enlaces) entra por el slot, bajo `text`.
+const {
+  featured = false,
+  title = 'Where we work in the Treasure Valley',
+  text = 'Our base is in Nampa. We seal, stripe and repair parking lots and driveways across Canyon and Ada counties, from Caldwell to Boise.',
+} = Astro.props;
+
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
 ---
 
 <section class="section-y bg-paper" aria-labelledby="areas-title" data-areas>
-  <div class="site-container grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-    <div>
-      <Badge>Service areas</Badge>
-      <h2 id="areas-title" class="h-section mt-6 max-w-[13ch]" data-split>Where we work in the Treasure Valley</h2>
-      <p class="lead mt-6 max-w-[34rem] text-ink-soft" data-reveal>
-        Our base is in Nampa. We seal, stripe and repair parking lots and driveways across Canyon and Ada counties,
-        from Caldwell to Boise.
-      </p>
+  <div class:list={['site-container grid', featured ? 'gap-10 lg:grid-cols-[1.6fr_0.6fr] lg:gap-x-6 lg:gap-y-14' : 'items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16']}>
+    <div class:list={[featured && 'grid gap-6 lg:col-span-2 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16']}>
+      <div>
+        <Badge>Service areas</Badge>
+        <h2 id="areas-title" class:list={['h-section mt-6', featured ? 'max-w-[17ch]' : 'max-w-[13ch]']} data-split>{title}</h2>
+      </div>
+      <p class:list={['lead max-w-[34rem] text-ink-soft', !featured && 'mt-6']} data-reveal>{text}</p>
+      {Astro.slots.has('default') && <p class="mt-5 max-w-[34rem] text-lg text-ink-soft" data-reveal><slot /></p>}
 
+      {!featured && (
       <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3" data-reveal>
         {
           cities.map((c) => (
@@ -36,7 +51,9 @@ const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
           ))
         }
       </ul>
+      )}
 
+      {!featured && (
       <a
         href={site.phoneHref}
         class="group mt-10 flex items-center gap-4 rounded-[1.25rem] border border-line bg-white p-5"
@@ -51,6 +68,7 @@ const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
           <Icon name="ph:arrow-right-bold" size={18} aria-hidden="true" />
         </span>
       </a>
+      )}
     </div>
 
     <figure class="area-map relative overflow-hidden rounded-[1.5rem] bg-concrete" data-reveal>
@@ -105,6 +123,7 @@ const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
         Meridian, Boise and Kuna.
       </figcaption>
     </figure>
+    {featured && Astro.slots.has('aside') && <slot name="aside" />}
   </div>
 </section>
 

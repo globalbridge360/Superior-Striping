@@ -2,33 +2,46 @@
 import Pattern from '../Pattern.astro';
 import Media from '../Media.astro';
 import { images } from '../../data/images';
+import type { SiteImage } from '../../data/images';
 
-
-const segments = [
+// Sin props es la sección de la home. En interiores: `title`, `intro` (párrafo junto al H2), `items` (4) y,
+// por el slot, un párrafo de cierre con enlaces que sustituye al enlace de la home.
+interface Props {
+  id?: string;
+  title?: string;
+  intro?: string;
+  items?: { title: string; text: string; image: SiteImage }[];
+  /** En móvil, foto pequeña a la izquierda y texto a la derecha (la sección baja de ~2500 a ~1000 px) */
+  compact?: boolean;
+}
+const homeSegments = [
   { title: 'Retail and restaurants', text: 'Lots that have to look sharp and stay open for customers.', image: images.segRetail },
   { title: 'Industrial and warehouses', text: 'Truck traffic, loading zones and long stretches of pavement.', image: images.segIndustrial },
   { title: 'Churches and community spaces', text: 'Crosswalks, accessible stalls and clear traffic flow.', image: images.segChurch },
   { title: 'HOAs and apartments', text: 'Shared lots and private drives on a maintenance schedule.', image: images.segHoa },
 ];
-
+const { id = 'segments', title = 'Parking lots for businesses, churches and HOAs', intro, items: segments = homeSegments, compact = false } = Astro.props;
 ---
 
-<section class="section-y bg-paper relative isolate" aria-labelledby="segments-title">
+<section class="section-y bg-paper relative isolate" aria-labelledby={`${id}-title`}>
   <Pattern kind="topo" fade="bottom-right" />
   <div class="site-container">
-    <h2 id="segments-title" class="h-section max-w-[18ch]" data-split>Parking lots for businesses, churches and HOAs</h2>
+    <div class:list={[intro && 'grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16']}>
+      <h2 id={`${id}-title`} class="h-section max-w-[18ch]" data-split>{title}</h2>
+      {intro && <p class="lead max-w-[34rem] text-ink-soft" data-reveal>{intro}</p>}
+    </div>
 
     <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         segments.map((s, i) => (
-          <li class:list={['relative', i % 2 === 1 && 'lg:mt-14']} data-reveal>
+          <li class:list={['relative', compact && 'flex items-center gap-4 sm:block', i % 2 === 1 && 'lg:mt-14']} data-reveal>
             <Media
               image={s.image}
-              class="aspect-[3/4] rounded-[var(--radius-card)]"
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              class:list={['aspect-[3/4] rounded-[var(--radius-card)]', compact && 'w-28 shrink-0 sm:w-auto']}
+              sizes={compact ? '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
               widths={[400, 700, 1000]}
             />
-            <div class="relative -mt-20 mx-3 rounded-[1rem] bg-concrete p-5">
+            <div class:list={['relative', compact ? 'sm:mx-3 sm:-mt-20 sm:rounded-[1rem] sm:bg-concrete sm:p-5' : '-mt-20 mx-3 rounded-[1rem] bg-concrete p-5']}>
               <h3 class="font-display text-[1.375rem] font-medium leading-tight">{s.title}</h3>
               <p class="mt-2 text-[0.95rem] text-ink-soft">{s.text}</p>
             </div>
@@ -36,9 +49,15 @@ const segments = [
         ))
       }
     </ul>
-    <p class="mt-12" data-reveal>
-      <a class="link-arrow text-lg" href="/parking-lot-maintenance/">See our parking lot maintenance programs</a>
-    </p>
+    {
+      Astro.slots.has('default') ? (
+        <div class="mt-12 max-w-[44rem] text-lg text-ink-soft" data-reveal><slot /></div>
+      ) : (
+        <p class="mt-12" data-reveal>
+          <a class="link-arrow text-lg" href="/parking-lot-maintenance/">See our parking lot maintenance programs</a>
+        </p>
+      )
+    }
   </div>
 
 </section>

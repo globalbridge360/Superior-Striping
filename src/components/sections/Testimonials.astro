@@ -5,7 +5,7 @@ import Badge from '../Badge.astro';
 import { site, platforms } from '../../data/site';
 
 // Reseñas reales publicadas en Google (mostradas hoy en el sitio actual). Texto literal.
-const reviews = [
+const googleReviews = [
   {
     name: 'Jim Z.',
     initials: 'JZ',
@@ -37,15 +37,44 @@ const reviews = [
     quote: 'He was professional, reliable, and the finished work looks excellent. It’s clear he takes pride in doing quality work. I highly recommend Scott and Superior Striping.',
   },
 ];
+
+interface Props {
+  id?: string;
+  badge?: string;
+  /** Título de la sección: oculto por defecto (solo lectores de pantalla) */
+  title?: string;
+  titleVisible?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  reviews?: { name: string; initials: string; quote: string }[];
+  /** De dónde salen las reseñas: etiqueta bajo la cita e icono (sin icono, solo el texto) */
+  source?: { label: string; icon?: string };
+  /** Chip con la nota de Google */
+  showRating?: boolean;
+  /** Tarjeta "Find us across the web" */
+  showPlatforms?: boolean;
+}
+// Los valores por defecto son los de la home. Un párrafo de entrada (con enlaces) entra por el slot, bajo el título visible.
+const {
+  id = 'reviews',
+  badge = 'Reviews',
+  title = 'What customers say about Superior Striping',
+  titleVisible = false,
+  headingLevel: Heading = 'h2',
+  reviews = googleReviews,
+  source = { label: 'Google review', icon: 'logos:google-icon' },
+  showRating = true,
+  showPlatforms = true,
+} = Astro.props;
 ---
 
-<section class="section-y relative overflow-hidden bg-concrete isolate" aria-labelledby="reviews-title" data-reviews>
+<section class="section-y relative overflow-hidden bg-concrete isolate" aria-labelledby={`${id}-title`} data-reviews>
   <Pattern kind="asphalt" fade="center" />
   <div class="site-container relative flex flex-col items-center text-center">
-    <Badge>Reviews</Badge>
-    <h2 id="reviews-title" class="sr-only">What customers say about Superior Striping</h2>
+    <Badge>{badge}</Badge>
+    <Heading id={`${id}-title`} class={titleVisible ? 'h-card mt-6 max-w-[24ch]' : 'sr-only'}>{title}</Heading>
+    {Astro.slots.has('default') && <p class="mt-4 max-w-[40rem] text-lg text-ink-soft" data-reveal><slot /></p>}
 
-    <a
+    {showRating && <a
       href={site.googleProfileUrl}
       target="_blank"
       rel="noopener"
@@ -59,7 +88,7 @@ const reviews = [
         {Array.from({ length: 5 }).map(() => <Icon name="ph:star-fill" size={14} />)}
       </span>
       <span class="text-ink-soft">{site.rating.count} Google reviews</span>
-    </a>
+    </a>}
 
     <div class="review-stack mt-10 max-w-[52rem]" aria-live="off">
       {
@@ -71,8 +100,8 @@ const reviews = [
             <figcaption class="mt-6 flex items-center justify-center gap-2 text-ink-soft">
               <span class="font-semibold text-ink">{r.name}</span>
               <span aria-hidden="true">·</span>
-              <Icon name="logos:google-icon" size={14} aria-hidden="true" />
-              <span class="text-sm">Google review</span>
+              {source.icon && <Icon name={source.icon} size={14} aria-hidden="true" />}
+              <span class="text-sm">{source.label}</span>
             </figcaption>
           </figure>
         ))
@@ -93,9 +122,11 @@ const reviews = [
           >
             <span class="relative grid h-12 w-12 place-items-center rounded-full bg-ink text-sm font-bold text-paper">
               {r.initials}
-              <span class="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full bg-white">
-                <Icon name="logos:google-icon" size={10} aria-hidden="true" />
-              </span>
+              {source.icon && (
+                <span class="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full bg-white">
+                  <Icon name={source.icon} size={10} aria-hidden="true" />
+                </span>
+              )}
             </span>
             <span class="sr-only">Review by {r.name}</span>
           </button>
@@ -103,8 +134,8 @@ const reviews = [
       }
     </div>
 
-    <!-- Hub de plataformas: dónde más encontrar y reseñar a Superior Striping -->
-    <div class="mt-20 w-full max-w-[64rem] rounded-[1.5rem] border border-line bg-paper p-6 text-left md:p-8" data-reveal>
+    {/* Hub de plataformas: dónde más encontrar y reseñar a Superior Striping */}
+    {showPlatforms && <div class="mt-20 w-full max-w-[64rem] rounded-[1.5rem] border border-line bg-paper p-6 text-left md:p-8" data-reveal>
       <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-5">
         <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <ul class="flex -space-x-3" aria-label="Superior Striping on review sites and social media">
@@ -141,7 +172,7 @@ const reviews = [
         </a>
       </div>
 
-    </div>
+    </div>}
   </div>
 </section>
 

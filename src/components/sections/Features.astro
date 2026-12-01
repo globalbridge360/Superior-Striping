@@ -13,7 +13,9 @@ interface Props {
   badge?: string;
   title: string;
   intro?: string;
-  features: { art?: SiteImage; icon?: string; title: string; text: string }[];
+  /** `html` sustituye a `text` cuando la frase lleva enlaces (clase `text-link`) */
+  /** `figure`: cifra grande en lugar de ilustración (plazos, medidas); el `title` es su leyenda */
+  features: { art?: SiteImage; icon?: string; figure?: string; unit?: string; title: string; text?: string; html?: string }[];
   tone?: 'light' | 'dark';
 }
 const { id, badge, title, intro, features, tone = 'light' } = Astro.props;
@@ -29,20 +31,28 @@ const dark = tone === 'dark';
       </div>
       {intro && <p class:list={['lead max-w-[34rem]', dark ? 'text-paper/80' : 'text-ink-soft']} data-reveal>{intro}</p>}
     </div>
-    <ul class:list={['mt-14 grid gap-5 sm:grid-cols-2', features.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+    <ul class:list={['mt-14 grid gap-5 sm:grid-cols-2', features.length === 3 ? 'lg:grid-cols-3' : features.length === 2 ? '' : 'lg:grid-cols-4']}>
       {
         features.map((f, i) => (
           <li
             class:list={[
-              'flex items-center gap-3 rounded-[var(--radius-card)] p-5 sm:block sm:p-7',
+              // Con `html` (párrafo largo) la tarjeta se apila también en móvil: el texto necesita todo el ancho
+              f.html || f.figure ? 'block' : 'flex items-center gap-3',
+              'rounded-[var(--radius-card)] p-5 sm:block sm:p-7',
               // Las ilustraciones llevan una losa oscura: siempre van sobre tarjeta clara, también en la sección asfalto
               dark ? 'bg-paper' : 'bg-concrete',
               i % 2 === 1 && 'lg:mt-10',
             ]}
             data-reveal
           >
+            {f.figure && (
+              <p class="flex items-baseline gap-2.5">
+                <span class="font-display text-[4rem] font-medium leading-none tracking-[-0.03em] text-orange-deep">{f.figure}</span>
+                {f.unit && <span class="font-semibold text-ink-muted">{f.unit}</span>}
+              </p>
+            )}
             {f.art ? (
-              <Media image={f.art} class="-ml-3 h-28 w-28 shrink-0 sm:-ml-5 sm:-mt-5 sm:h-44 sm:w-44 md:h-48 md:w-48" imgClass="!object-contain" sizes="192px" widths={[384]} fallbackFormat="png" />
+              <Media image={f.art} class:list={['-ml-3 h-28 w-28 shrink-0 sm:-ml-5 sm:-mt-5 sm:h-44 sm:w-44 md:h-48 md:w-48', f.html && '-mt-3']} imgClass="!object-contain" sizes="192px" widths={[384]} fallbackFormat="png" />
             ) : (
               f.icon && (
                 <span class:list={['grid h-12 w-12 place-items-center rounded-full text-orange', dark ? 'bg-concrete' : 'bg-paper']}>
@@ -51,12 +61,14 @@ const dark = tone === 'dark';
               )
             )}
             <div>
-              <h3 class:list={['h-card', f.art ? 'sm:mt-2' : 'mt-8']}>{f.title}</h3>
-              <p class="mt-3 text-ink-soft">{f.text}</p>
+              <h3 class:list={['h-card', f.art ? 'sm:mt-2' : f.figure ? 'mt-5' : 'mt-8']}>{f.title}</h3>
+              {f.html ? <p class="mt-3 text-ink-soft" set:html={f.html} /> : (f.text || !f.figure) && <p class="mt-3 text-ink-soft">{f.text}</p>}
             </div>
           </li>
         ))
       }
     </ul>
+    {/* Cierre opcional (párrafo con enlaces) por el slot */}
+    {Astro.slots.has('default') && <div class:list={['mt-10 max-w-[44rem] text-lg lg:mt-14', dark ? 'text-paper/80' : 'text-ink-soft']} data-reveal><slot /></div>}
   </div>
 </section>

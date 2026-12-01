@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
 import { images } from '../../data/images';
-import { cta } from '../../data/site';
+import { Icon } from 'astro-icon/components';
+import { cta, site } from '../../data/site';
 import logo from '../../assets/img/logo-superior-striping.png';
 import type { SiteImage } from '../../data/images';
 
@@ -14,8 +15,14 @@ interface Props {
   image?: SiteImage;
   /** Logotipo gigante al pie de la foto (recurso de la home) */
   showLogo?: boolean;
+  /** Nivel del título: h3 cuando el contenido lo trae como subsección */
+  headingLevel?: 'h2' | 'h3';
+  /** Teléfono como enlace junto al botón */
+  phone?: boolean;
 }
 const {
+  headingLevel: Heading = 'h2',
+  phone = false,
   id = 'season',
   title = "Plan next season's sealcoat now",
   text = 'Sealcoating season in Idaho runs from May 15 to October 15, and our calendar fills up by June. Lots that get walked and quoted over the winter go first.',
@@ -36,10 +43,20 @@ const {
       />
       <div class="absolute inset-0 -z-10 bg-gradient-to-t from-asphalt/70 via-transparent to-transparent" aria-hidden="true"></div>
 
-      <div class="relative z-10 m-4 max-w-[25rem] rounded-[1rem] bg-paper p-7 md:m-8 md:p-9" data-reveal>
-        <h2 id={`${id}-title`} class="h-card">{title}</h2>
-        <p class="mt-4 text-ink-soft">{text}</p>
+      {/* mb-40 en móvil: con un texto largo la tarjeta no tapa toda la foto (el marco crece) */}
+      <div class="relative z-10 m-4 mb-40 max-w-[25rem] rounded-[1rem] bg-paper p-7 md:m-8 md:mb-8 md:p-9" data-reveal>
+        <Heading id={`${id}-title`} class="h-card">{title}</Heading>
+        {/* El slot sustituye a `text` cuando el párrafo lleva enlaces */}
+        <p class="mt-4 text-ink-soft"><slot>{text}</slot></p>
         <Button href={cta.href} label={cta.label} variant="dark" class="mt-7" />
+        {
+          phone && (
+            <a href={site.phoneHref} class="mt-4 flex min-h-11 items-center gap-2 font-semibold">
+              <Icon name="ph:phone-fill" size={20} class="text-orange-deep" aria-hidden="true" />
+              {site.phone}
+            </a>
+          )
+        }
       </div>
 
       {

@@ -11,8 +11,10 @@ import { site } from '../../data/site';
 
 interface Props {
   headingLevel?: 'h1' | 'h2';
+  /** Título de la sección: cada página lo trae en su contenido */
+  title?: string;
 }
-const { headingLevel = 'h2' } = Astro.props;
+const { headingLevel = 'h2', title = 'Get your free estimate' } = Astro.props;
 const Heading = headingLevel;
 
 // Reseña real de Google (la misma que aparece en Testimonials)
@@ -29,7 +31,7 @@ const featured = {
     <div class="flex flex-col items-center text-center">
       <Badge>Free estimate</Badge>
       <Heading id="estimate-title" class:list={[headingLevel === 'h1' ? 'h-display' : 'h-section', 'mt-6 max-w-[16ch]']} data-split>
-        Get your free estimate
+        {title}
       </Heading>
       <p class="lead mt-5 max-w-[36rem] text-ink-soft" data-reveal>
         Answer a few quick questions and we'll call you back to set a time to walk the lot. The estimate is free and you don't have to commit to anything.
@@ -79,10 +81,17 @@ const featured = {
               <span class="leading-tight"><span class="block text-sm text-ink-muted">Mon to Fri, 8 am to 8 pm</span><span class="font-semibold">Sat, 8 am to noon</span></span>
             </li>
             <li class="flex items-center gap-3 sm:col-span-2">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange text-asphalt"><Icon name="ph:envelope-simple-fill" size={20} aria-hidden="true" /></span>
+              <span class="min-w-0 leading-tight"><span class="block text-sm text-ink-muted">Email</span><a class="inline-flex min-h-10 items-center break-all font-semibold" href={site.emailHref}>{site.email}</a></span>
+            </li>
+            <li class="flex items-center gap-3 sm:col-span-2">
               <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange text-asphalt"><Icon name="ph:map-pin-fill" size={20} aria-hidden="true" /></span>
               <span class="leading-tight"><span class="block text-sm text-ink-muted">Based in</span><span class="font-semibold">Nampa, Idaho, serving the Treasure Valley</span></span>
             </li>
           </ul>
+          <p class="mt-5 text-sm text-ink-muted">
+            {site.owner} gets back to you within one business day. We accept most payment methods. Ask about financing when you request your estimate.
+          </p>
         </div>
       </div>
 

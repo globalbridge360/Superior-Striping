@@ -1,0 +1,56 @@
+---
+// Siguiente caso: una tarjeta ancha enlazada, con la foto del trabajo si existe o su medida si no, y el enlace al índice.
+import { Icon } from 'astro-icon/components';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  id?: string;
+  label?: string;
+  title: string;
+  href: string;
+  place: string;
+  work: string;
+  image?: SiteImage;
+  measure?: { value: string; unit: string };
+  surface?: 'paper' | 'concrete';
+  indexLink?: { label: string; href: string };
+}
+const { id = 'next-case', label = 'Next case study', title, href, place, work, image, measure, surface = 'concrete', indexLink } = Astro.props;
+const card = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
+---
+
+<section class:list={['section-y', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
+  <div class="site-container">
+    <article class:list={['group relative grid overflow-hidden rounded-[1.5rem] border border-line md:grid-cols-[1.2fr_1fr]', card]} data-reveal>
+      <div class="flex flex-col justify-between gap-10 p-7 md:p-10 lg:p-12">
+        <p class="text-sm font-semibold text-ink-muted">{label}</p>
+        <div>
+          <h2 id={`${id}-title`} class="font-display text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.04] tracking-[-0.02em]">
+            <a href={href} class="after:absolute after:inset-0">{title}</a>
+          </h2>
+          <p class="mt-4 text-ink-soft">{place}. {work}.</p>
+        </div>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-orange text-asphalt transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45" aria-hidden="true">
+          <Icon name="ph:arrow-right-bold" size={18} />
+        </span>
+      </div>
+      {
+        image ? (
+          <Media image={image} class="aspect-[4/3] md:aspect-auto md:min-h-[22rem]" imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" sizes="(min-width: 768px) 42vw, 100vw" widths={[480, 800, 1000]} />
+        ) : (
+          measure && (
+            <p class="flex flex-col justify-end border-t border-line p-7 md:border-l md:border-t-0 md:p-10 lg:p-12">
+              <span class="text-sm text-ink-muted">About</span>
+              <span class="flex flex-wrap items-baseline gap-x-3">
+                <span class="font-display text-[clamp(3.5rem,6.6vw,6rem)] font-medium leading-[0.95] tracking-[-0.03em]">{measure.value}</span>
+                <span class="font-display text-[1.5rem] font-medium leading-none">{measure.unit}</span>
+              </span>
+            </p>
+          )
+        )
+      }
+    </article>
+    {indexLink && <p class="mt-10 flex justify-center" data-reveal><a class="link-arrow" href={indexLink.href}>{indexLink.label}</a></p>}
+  </div>
+</section>
