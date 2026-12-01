@@ -1,227 +1,1362 @@
 ---
+// Header del sitio: barra superior (reseñas, enlaces secundarios, redes, tema), fila principal con
+// mega menús de fotos (Services, Areas, Projects) y menú móvil a pantalla completa con niveles.
+// Vive fuera del contenedor de Barba: persiste entre páginas. Lógica en app.ts → initHeader / initMegaMenu / initMenu.
 import { Icon } from 'astro-icon/components';
+import { Picture } from 'astro:assets';
 import Logo from './Logo.astro';
-import Button from './Button.astro';
-import { nav, services, cities, site, cta } from '../data/site';
+import { site, cta } from '../data/site';
+import {
+  serviceTiles,
+  maintenanceCard,
+  areasCard,
+  cityRows,
+  projectsCard,
+  caseRows,
+  moreRows,
+  utilityLinks,
+  pageExists,
+} from '../data/menu';
+
+const socials = [
+  { label: 'Facebook', icon: 'simple-icons:facebook', href: site.sameAs[1] },
+  { label: 'Instagram', icon: 'simple-icons:instagram', href: site.sameAs[2] },
+];
+const panels = [
+  { id: 'dd-services', label: 'Services' },
+  { id: 'dd-areas', label: 'Areas' },
+  { id: 'dd-projects', label: 'Projects' },
+];
+const topLinks = [
+  { label: 'About', href: '/about-us/' },
+  { label: 'Contact', href: '/contact-us/' },
+].filter((l) => pageExists(l.href));
+const desktopLinks = topLinks.filter((l) => l.label !== 'Contact');
+const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+const half = Math.ceil(cityRows.length / 2);
 ---
 
 <a href="#main" class="sr-only-focusable fixed left-4 top-4 z-[70] rounded-full bg-orange px-4 py-2 font-semibold text-asphalt">
   Skip to content
 </a>
 
-<header class="site-header" data-header data-state="top">
-  <div class="site-container flex h-[72px] items-center justify-between gap-6">
-    <a href="/" class="shrink-0" aria-label="Superior Striping home">
-      <Logo priority />
-    </a>
-
-    <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-8 text-[0.95rem] font-medium">
-        {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} class="header-link">
-                {item.label}
+<header class="hdr site-header" id="hdr" data-header data-state="top">
+  <!-- Barra superior: solo escritorio; se pliega al hacer scroll -->
+  <div class="hdr__util">
+    <div class="hdr__util-clip">
+      <div class="site-container hdr__util-row">
+        <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="hdr__stars ul">
+          <span class="flex gap-[1.5px] text-orange" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Icon name="ph:star-fill" size={11} />)}
+          </span>
+          {site.rating.value} from {site.rating.count} Google reviews
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <nav aria-label="Utility" class="hdr__ulinks">
+          {utilityLinks.map((l) => <a href={l.href} class="ul">{l.label}</a>)}
+        </nav>
+        <span class="hdr__soc">
+          {
+            socials.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (opens in a new tab)`}>
+                <Icon name={s.icon} size={14} aria-hidden="true" />
               </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+            ))
+          }
+          <button type="button" class="hdr__theme" data-theme-toggle aria-pressed="false">
+            <Icon name="ph:moon-fill" size={14} class="theme-moon" aria-hidden="true" />
+            <Icon name="ph:sun-fill" size={14} class="theme-sun" aria-hidden="true" />
+            <span class="sr-only">Dark mode</span>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
 
-    <div class="flex items-center gap-3">
-      <a href={site.phoneHref} class="header-phone hidden items-center gap-2 font-semibold xl:inline-flex">
-        <Icon name="ph:phone-fill" size={18} aria-hidden="true" />
-        {site.phone}
+  <div class="site-container">
+    <div class="hdr__row">
+      <a href="/" class="hdr__mark" aria-label="Superior Striping home">
+        <Logo priority />
       </a>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
-        <Icon name="ph:moon-fill" size={18} class="theme-toggle__moon" aria-hidden="true" />
-        <Icon name="ph:sun-fill" size={18} class="theme-toggle__sun" aria-hidden="true" />
-        <span class="sr-only">Dark mode</span>
-      </button>
-      <Button href={cta.href} label={cta.label} class="hidden sm:inline-flex !py-1 !pl-5 text-[0.95rem]" />
-      <button
-        type="button"
-        class="menu-toggle lg:hidden"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        data-menu-toggle
-      >
-        <span class="sr-only">Open menu</span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-      </button>
+
+      <nav aria-label="Main" class="hdr__nav">
+        <span class="dd" data-dd>
+          {
+            panels.map((p) => (
+              <button type="button" class="ddt" data-panel={p.id} aria-controls="ddpanel" aria-expanded="false">
+                {p.label}
+                <Icon name="ph:caret-down-bold" size={12} aria-hidden="true" />
+              </button>
+            ))
+          }
+          {desktopLinks.map((l) => <a href={l.href} class="ul header-link">{l.label}</a>)}
+          <span class="ddbar" aria-hidden="true"></span>
+        </span>
+      </nav>
+
+      <div class="hdr__r">
+        <a href={site.phoneHref} class="hdr__ph ul">{site.phone}</a>
+        <a href={cta.href} class="hdr-cta">
+          <span class="hdr-cta__dot" aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={15} /></span>
+          <span class="hdr-cta__text">
+            <span>{cta.label}</span>
+            <span aria-hidden="true">{cta.label}</span>
+          </span>
+        </a>
+        <button type="button" class="burger" aria-controls="msheet" aria-expanded="false" aria-label="Open menu" data-menu-toggle>
+          <span class="burger__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
 
-<div id="mobile-menu" class="mobile-menu" data-menu hidden>
-  <div class="site-container flex min-h-[100dvh] flex-col pb-10 pt-28">
-    <nav aria-label="Mobile" class="flex-1">
-      <ul class="space-y-1">
+<!-- Mega menús de escritorio. Un solo panel fijo con tres hojas que se cruzan al cambiar de pestaña -->
+<div class="ddpanel" id="ddpanel" data-ddpanel aria-hidden="true" inert>
+  <div class="ddstage">
+    <div class="ddp" id="dd-services" aria-label="Services" role="region" inert>
+      <div class="ddcatalog" style={`--cols:${serviceTiles.length}`}>
         {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} class="mobile-menu__link" data-menu-close>
-                {item.label}
-              </a>
-            </li>
+          serviceTiles.map((t) => (
+            <a href={t.href} class="ddproduct">
+              <span class="ddphoto">
+                <Picture src={t.image.src} alt="" widths={[320, 520]} sizes="260px" formats={['avif', 'webp']} loading="lazy" class={t.position} />
+              </span>
+              <span class="ddcaption"><b>{t.label}</b></span>
+            </a>
           ))
         }
-      </ul>
-      <div class="mt-10 grid gap-8 text-paper/80 sm:grid-cols-2">
-        <div>
-          <p class="mb-3 text-sm font-semibold text-paper">Services</p>
-          <ul class="space-y-2">
-            {services.slice(0, 6).map((s) => <li><a href={s.href} data-menu-close>{s.name}</a></li>)}
-          </ul>
-        </div>
-        <div>
-          <p class="mb-3 text-sm font-semibold text-paper">Areas we serve</p>
-          <ul class="grid grid-cols-2 gap-2">
-            {cities.map((c) => <li><a href={c.href} data-menu-close>{c.name}</a></li>)}
-          </ul>
-        </div>
       </div>
-    </nav>
-    <div class="mt-10 flex flex-wrap items-center gap-4">
-      <Button href={cta.href} label={cta.label} />
-      <a href={site.phoneHref} class="inline-flex min-h-11 items-center font-semibold text-paper">{site.phone}</a>
+      <div class="ddfoot">
+        <a href={maintenanceCard.href} class="ddwide">
+          <span class="ddthumb">
+            <Picture src={maintenanceCard.image.src} alt="" widths={[200, 320]} sizes="128px" formats={['avif', 'webp']} loading="lazy" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <b>{maintenanceCard.label}</b>
+            <span>{maintenanceCard.text}</span>
+          </span>
+          <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+        </a>
+        <a href={cta.href} class="ddask">
+          <span class="min-w-0 flex-1">
+            <span>Not sure what your lot needs?</span>
+            <b>{cta.label}</b>
+          </span>
+          <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={16} /></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="ddp" id="dd-areas" aria-label="Areas" role="region" inert>
+      <div class="ddgrid">
+        <a href={areasCard.href} class="ddhero">
+          <span class="ddhero-photo">
+            <Picture src={areasCard.image.src} alt="" widths={[400, 640]} sizes="340px" formats={['avif', 'webp']} loading="lazy" />
+          </span>
+          <span class="c">
+            <span><b>{areasCard.label}</b><span>{areasCard.text}</span></span>
+            <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={16} /></i>
+          </span>
+        </a>
+        {
+          [cityRows.slice(0, half), cityRows.slice(half)].map((col, i) => (
+            <div class="ddcol">
+              <span class:list={['ddlab', i === 1 && 'ddlab--ghost']} aria-hidden={i === 1 ? 'true' : undefined}>
+                Cities we serve
+              </span>
+              {col.map((r) => (
+                <a href={r.href} class="ddrow ddrow--sm">
+                  <span class:list={['ddthumb', r.art && 'ddthumb--art']}>
+                    {(r.image || r.art) && (
+                      <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} sizes="72px" formats={['avif', 'webp']} loading="lazy" fallbackFormat="png" />
+                    )}
+                  </span>
+                  <span>
+                    <b>{r.label}</b>
+                    <span>{r.text}</span>
+                  </span>
+                  <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="ddp" id="dd-projects" aria-label="Projects" role="region" inert>
+      <div class="ddgrid">
+        <a href={projectsCard.href} class="ddhero">
+          <span class="ddhero-photo">
+            <Picture src={projectsCard.image.src} alt="" widths={[400, 640]} sizes="340px" formats={['avif', 'webp']} loading="lazy" />
+          </span>
+          <span class="c">
+            <span><b>{projectsCard.label}</b><span>{projectsCard.text}</span></span>
+            <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={16} /></i>
+          </span>
+        </a>
+        {
+          [
+            { label: 'Recent jobs', rows: caseRows },
+            { label: 'More of our work', rows: moreRows },
+          ].map((col) => (
+            <div class="ddcol">
+              <span class="ddlab">{col.label}</span>
+              {col.rows.map((r) => (
+                <a href={r.href} class="ddrow" {...ext(r.href)}>
+                  <span class:list={['ddthumb', r.icon && 'ddthumb--icon']}>
+                    {r.image ? (
+                      <Picture src={r.image.src} alt="" widths={[192]} sizes="96px" formats={['avif', 'webp']} loading="lazy" />
+                    ) : (
+                      r.icon && <Icon name={r.icon} size={30} aria-hidden="true" />
+                    )}
+                  </span>
+                  <span>
+                    <b>{r.label}</b>
+                    <span>{r.text}</span>
+                  </span>
+                  <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </div>
 
-<style>
-  .site-header {
+<!-- Menú móvil: hoja clara a pantalla completa; Services, Areas y Projects abren un segundo nivel -->
+<div class="msheet" id="msheet" data-msheet hidden>
+  <div class="mlvl on" data-level="root">
+    <nav aria-label="Mobile" class="mlinks mrow">
+      {
+        panels.map((p) => (
+          <button type="button" data-go={p.id}>
+            {p.label}
+            <i aria-hidden="true"><Icon name="ph:caret-right-bold" size={15} /></i>
+          </button>
+        ))
+      }
+      {
+        topLinks.map((l) => (
+          <a href={l.href} data-menu-close>
+            {l.label}
+            <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={15} /></i>
+          </a>
+        ))
+      }
+    </nav>
+    <hr class="mrow" />
+    <div class="mmore mrow">
+      {utilityLinks.filter((l) => l.label !== 'Contact').map((l) => <a href={l.href} data-menu-close>{l.label}</a>)}
+      <button type="button" class="mtheme" data-theme-toggle aria-pressed="false">
+        <Icon name="ph:moon-fill" size={15} class="theme-moon" aria-hidden="true" />
+        <Icon name="ph:sun-fill" size={15} class="theme-sun" aria-hidden="true" />
+        <span class="theme-moon">Dark mode</span><span class="theme-sun">Light mode</span>
+      </button>
+    </div>
+    <div class="mcontact mrow">
+      <a href={site.phoneHref} class="tel">{site.phone}</a>
+      <span class="msoc">
+        {
+          socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (opens in a new tab)`}>
+              <Icon name={s.icon} size={18} aria-hidden="true" />
+            </a>
+          ))
+        }
+      </span>
+    </div>
+    <a href={cta.href} class="mcard mrow" data-menu-close>
+      <Picture src={maintenanceCard.image.src} alt="" widths={[480, 800]} sizes="100vw" formats={['avif', 'webp']} loading="lazy" />
+      <span class="v" aria-hidden="true"></span>
+      <span class="c">
+        <b>{cta.label}<span>Free in all seven cities we serve</span></b>
+        <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={17} /></i>
+      </span>
+    </a>
+  </div>
+
+  <div class="mlvl" data-level="dd-services" aria-label="Services" role="region">
+    <button type="button" class="mback" data-back>
+      <i aria-hidden="true"><Icon name="ph:arrow-left-bold" size={14} /></i>
+      <b>Services</b>
+    </button>
+    <div class="mcatalog">
+      {
+        serviceTiles.map((t) => (
+          <a href={t.href} class="ddproduct" data-menu-close>
+            <span class="ddphoto">
+              <Picture src={t.image.src} alt="" widths={[320, 520]} sizes="45vw" formats={['avif', 'webp']} loading="lazy" />
+            </span>
+            <span class="ddcaption"><b>{t.label}</b></span>
+          </a>
+        ))
+      }
+    </div>
+    <a href={maintenanceCard.href} class="ddrow" data-menu-close>
+      <span class="ddthumb"><Picture src={maintenanceCard.image.src} alt="" widths={[192]} sizes="76px" formats={['avif', 'webp']} loading="lazy" /></span>
+      <span><b>{maintenanceCard.label}</b><span>{maintenanceCard.text}</span></span>
+      <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+    </a>
+  </div>
+
+  <div class="mlvl" data-level="dd-areas" aria-label="Areas" role="region">
+    <button type="button" class="mback" data-back>
+      <i aria-hidden="true"><Icon name="ph:arrow-left-bold" size={14} /></i>
+      <b>Areas</b>
+    </button>
+    <a href={areasCard.href} class="ddlab" data-menu-close>All areas we serve</a>
+    {
+      cityRows.map((r) => (
+        <a href={r.href} class="ddrow" data-menu-close>
+          <span class:list={['ddthumb', r.art && 'ddthumb--art']}>
+            {(r.image || r.art) && (
+              <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} sizes="64px" formats={['avif', 'webp']} loading="lazy" fallbackFormat="png" />
+            )}
+          </span>
+          <span><b>{r.label}</b><span>{r.text}</span></span>
+          <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="mlvl" data-level="dd-projects" aria-label="Projects" role="region">
+    <button type="button" class="mback" data-back>
+      <i aria-hidden="true"><Icon name="ph:arrow-left-bold" size={14} /></i>
+      <b>Projects</b>
+    </button>
+    <a href={projectsCard.href} class="ddlab" data-menu-close>All case studies</a>
+    {
+      [...caseRows, ...moreRows].map((r) => (
+        <a href={r.href} class="ddrow" data-menu-close {...ext(r.href)}>
+          <span class:list={['ddthumb', r.icon && 'ddthumb--icon']}>
+            {r.image ? (
+              <Picture src={r.image.src} alt="" widths={[192]} sizes="64px" formats={['avif', 'webp']} loading="lazy" />
+            ) : (
+              r.icon && <Icon name={r.icon} size={26} aria-hidden="true" />
+            )}
+          </span>
+          <span><b>{r.label}</b><span>{r.text}</span></span>
+          <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  :root {
+    --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---------- Subrayado que crece al pasar el cursor ---------- */
+  .hdr .ul {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    padding-bottom: 2px;
+    transition: background-size 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr .ul:hover {
+      background-size: 100% 1px;
+    }
+  }
+  .hdr .header-link[aria-current='page'] {
+    background-size: 100% 2px;
+    background-image: linear-gradient(var(--color-orange), var(--color-orange));
+  }
+
+  /* ---------- Contenedor ---------- */
+  .hdr {
     position: fixed;
     inset: 0 0 auto 0;
-    z-index: 50;
+    z-index: 62;
     color: var(--color-paper);
     transition:
-      transform 0.5s var(--ease-out-expo),
-      background-color 0.4s var(--ease-out-quart),
-      color 0.4s var(--ease-out-quart),
-      box-shadow 0.4s;
+      background-color 0.35s ease-in-out,
+      color 0.35s ease-in-out,
+      box-shadow 0.35s ease-in-out,
+      transform 0.3s ease-in-out;
   }
-  .site-header[data-state='scrolled'] {
-    background: rgb(238 240 241 / 0.88);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    color: var(--color-ink);
-    box-shadow: 0 1px 0 rgb(25 39 48 / 0.08);
-  }
-  .site-header[data-hidden='true'] {
+  .hdr[data-hidden='true'] {
     transform: translateY(-100%);
+    box-shadow: none;
   }
-  .header-link {
+  body.ddon .hdr,
+  body.mopen .hdr {
+    transform: none;
+  }
+  .hdr[data-state='solid'],
+  body.mopen .hdr {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+  body.mopen .hdr {
+    box-shadow: none;
+  }
+
+  /* ---------- Barra superior ---------- */
+  .hdr__util {
+    display: none;
+  }
+  @media (min-width: 1080px) {
+    .hdr__util {
+      display: grid;
+      grid-template-rows: 1fr;
+      background: var(--color-concrete);
+      color: var(--color-ink);
+      transition: grid-template-rows 0.35s var(--e-out), background-color 0.35s ease-in-out;
+    }
+    .hdr[data-state='solid'] .hdr__util {
+      grid-template-rows: 0fr;
+      background: transparent;
+    }
+  }
+  .hdr__util-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .hdr__util-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .hdr__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+  }
+  .hdr__ulinks {
+    display: flex;
+    gap: 1rem;
+    margin-left: auto;
+  }
+  .hdr__ulinks a {
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+  .hdr__soc {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 1.25rem;
+  }
+  .hdr__soc a,
+  .hdr__theme {
+    display: grid;
+    place-items: center;
+    min-height: 1.5rem;
+    transition: color 0.3s ease-in-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr__soc a:hover,
+    .hdr__theme:hover {
+      color: var(--color-orange);
+    }
+  }
+  .theme-sun {
+    display: none;
+  }
+  html[data-theme='dark'] .theme-sun {
+    display: block;
+  }
+  html[data-theme='dark'] .theme-moon {
+    display: none;
+  }
+
+  /* ---------- Fila principal ---------- */
+  .hdr__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.125rem;
+    min-height: 78px;
+    transition: min-height 0.35s var(--e-out);
+  }
+  .hdr[data-state='top'] .hdr__row {
+    color: var(--color-paper);
+  }
+  body.mopen .hdr__row {
+    color: var(--color-ink);
+  }
+  .hdr[data-state='solid'] .hdr__row {
+    min-height: 64px;
+  }
+  body.mopen .hdr__row {
+    min-height: 74px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hdr__row {
+      animation: hdrin 0.8s var(--e-out) 0.35s backwards;
+    }
+  }
+  @keyframes hdrin {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+  .hdr__mark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex-shrink: 0;
+    transform-origin: left center;
+    transition: transform 0.35s var(--e-out);
+  }
+  .hdr[data-state='solid'] .hdr__mark {
+    transform: scale(0.86);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr__mark:hover {
+      transform: scale(1.04);
+    }
+    .hdr[data-state='solid'] .hdr__mark:hover {
+      transform: scale(0.9);
+    }
+  }
+
+  .hdr__nav {
+    display: none;
+  }
+  @media (min-width: 1080px) {
+    .hdr__nav {
+      display: flex;
+    }
+  }
+  .dd {
     position: relative;
-    padding-block: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
   }
-  .header-link::after {
-    content: '';
+  .dd > button,
+  .dd > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: inherit;
+  }
+  .dd > a {
+    min-height: 0;
+  }
+  .dd > button svg {
+    transition: transform 0.3s var(--e-out);
+  }
+  .dd > button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .dd > button:focus-visible,
+  .dd > a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+    border-radius: 4px;
+  }
+  /* Raya que viaja de una pestaña a otra */
+  .ddbar {
     position: absolute;
     left: 0;
-    right: 0;
-    bottom: 0;
+    bottom: 6px;
+    width: 1px;
     height: 2px;
     background: var(--color-orange);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.45s var(--ease-out-expo);
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: translateX(var(--dx, 0px)) scaleX(var(--dw, 0));
+    transition: transform 0.4s var(--e-out), opacity 0.3s ease-in-out;
   }
-  .header-link:hover::after,
-  .header-link[aria-current='page']::after {
-    transform: scaleX(1);
-    transform-origin: left;
+  .dd.open .ddbar {
+    opacity: 1;
   }
-  .menu-toggle {
+
+  .hdr__r {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .hdr__ph {
+    display: none;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+  @media (min-width: 760px) {
+    .hdr__ph {
+      display: inline-block;
+    }
+  }
+  @media (min-width: 1080px) and (max-width: 1279px) {
+    .hdr__ph {
+      display: none;
+    }
+    .dd {
+      gap: 1.35rem;
+    }
+  }
+
+  /* Botón de presupuesto: píldora naranja con círculo a la izquierda */
+  .hdr-cta {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 54px;
+    padding: 0 1.5rem 0 0.5rem;
+    border-radius: 999px;
+    background: var(--color-orange);
+    color: var(--color-asphalt);
+    font-size: 1rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: background-color 0.3s ease-in-out, transform 0.2s;
+  }
+  @media (min-width: 760px) {
+    .hdr-cta {
+      display: inline-flex;
+    }
+  }
+  .hdr-cta:active {
+    transform: scale(0.98);
+  }
+  .hdr-cta__dot {
     display: grid;
-    place-content: center;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: rgb(17 24 29 / 0.14);
+    transition: transform 0.45s var(--e-out), background-color 0.3s;
   }
-  @media (min-width: 1024px) {
-    .menu-toggle {
+  .hdr-cta__text {
+    display: grid;
+    overflow: hidden;
+    height: 1.4em;
+    line-height: 1.4;
+  }
+  .hdr-cta__text span {
+    transition: transform 0.5s var(--e-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hdr-cta:hover .hdr-cta__dot {
+      transform: rotate(45deg);
+      background: var(--color-asphalt);
+      color: var(--color-orange);
+    }
+    .hdr-cta:hover .hdr-cta__text span {
+      transform: translateY(-100%);
+    }
+  }
+  .hdr-cta:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+
+  /* Hamburguesa: tres barras (la del medio más corta) que se vuelven una X */
+  .burger {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+    color: inherit;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+  @media (min-width: 1080px) {
+    .burger {
       display: none;
     }
   }
-  .menu-toggle {
-    gap: 6px;
-    width: 2.9rem;
-    height: 2.9rem;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.12);
-    border: 1px solid rgb(255 255 255 / 0.25);
+  .hdr[data-state='solid'] .burger {
+    background: var(--color-concrete);
+    box-shadow: none;
   }
-  .site-header[data-state='scrolled'] .menu-toggle {
-    background: var(--color-paper);
-    border-color: var(--color-line);
+  body.mopen .burger {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    box-shadow: none;
   }
-  .theme-toggle {
+  .burger:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  .burger__bars {
+    position: relative;
+    display: block;
+    width: 19px;
+    height: 13px;
+  }
+  .burger__bars span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.34s var(--e-out), opacity 0.18s ease-in-out;
+  }
+  .burger__bars span:nth-child(1) {
+    top: 0;
+  }
+  .burger__bars span:nth-child(2) {
+    top: 50%;
+    margin-top: -1px;
+    width: 74%;
+  }
+  .burger__bars span:nth-child(3) {
+    bottom: 0;
+  }
+  body.mopen .burger__bars span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+  body.mopen .burger__bars span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  body.mopen .burger__bars span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  /* ---------- Mega menú ---------- */
+  .ddpanel {
+    position: fixed;
+    z-index: 63;
+    top: var(--nav-bottom, 124px);
+    left: 24px;
+    right: 24px;
+    max-width: 1360px;
+    margin-inline: auto;
+    color: var(--color-ink);
+    height: var(--ddh, 0px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.22s;
+  }
+  .ddpanel.on {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  /* Puente invisible entre la pestaña y el panel: el cursor no lo cierra al bajar */
+  .ddpanel.on::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 16px;
+    pointer-events: auto;
+  }
+  @media (max-width: 1079px) {
+    .ddpanel {
+      display: none;
+    }
+  }
+  .ddstage {
+    position: relative;
+  }
+  .ddp {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 22px;
+    max-height: calc(100dvh - var(--nav-bottom, 124px) - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 38px rgb(17 24 29 / 0.14), 0 2px 6px rgb(17 24 29 / 0.05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease-in-out,
+      transform 0.3s var(--e-out),
+      visibility 0s linear 0.22s;
+  }
+  html[data-theme='dark'] .ddp {
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  .ddp.on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity 0.22s ease-in-out,
+      transform 0.3s var(--e-out),
+      visibility 0s;
+  }
+
+  /* Catálogo de servicios */
+  .ddcatalog {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ddproduct {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 16px;
+    color: var(--color-ink);
+  }
+  .ddphoto {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-concrete);
+    aspect-ratio: 4 / 3;
+  }
+  .ddphoto picture,
+  .ddhero-photo picture,
+  .ddthumb picture,
+  .mcard picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ddphoto img,
+  .ddhero img,
+  .ddthumb img,
+  .mcard img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ddphoto img,
+  .ddhero img {
+    transition: transform 0.4s var(--e-out);
+  }
+  .ddcaption {
+    display: block;
+    padding: 12px 2px 3px;
+  }
+  .ddcaption b {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  .ddfoot {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+  }
+  .ddwide,
+  .ddask {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 16px;
+    padding: 10px 18px 10px 10px;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+  .ddwide .ddthumb {
+    width: 128px;
+    height: 72px;
+    flex: 0 0 128px;
+  }
+  .ddwide b,
+  .ddask b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .ddwide b + span {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+    line-height: 1.4;
+  }
+  .ddask {
+    padding-left: 22px;
+    background: var(--color-orange);
+    color: var(--color-asphalt);
+  }
+  .ddask span span {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+  .ddask b {
+    font-size: 1.15rem;
+  }
+  .ddask > i {
     display: grid;
     place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.12);
-    border: 1px solid rgb(255 255 255 / 0.25);
-    transition: transform 0.2s;
+    background: var(--color-asphalt);
+    color: var(--color-orange);
+    transition: transform 0.45s var(--e-out);
   }
-  .theme-toggle:active {
-    transform: scale(0.94);
+
+  /* Tarjeta destacada + columnas de filas */
+  .ddgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.11fr) minmax(0, 1.11fr);
+    gap: 30px;
   }
-  .site-header[data-state='scrolled'] .theme-toggle {
+  .ddhero {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    align-self: start;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-concrete);
+    color: var(--color-ink);
+  }
+  .ddhero-photo {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .ddhero .c {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+  .ddhero b {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .ddhero b + span {
+    display: block;
+    margin-top: 7px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+  }
+  .ddhero i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     background: var(--color-paper);
-    border-color: var(--color-line);
+    transition: background-color 0.3s, color 0.3s, transform 0.45s var(--e-out);
   }
-  .theme-toggle__sun {
-    display: none;
+  .ddcol {
+    min-width: 0;
   }
-  :global(html[data-theme='dark']) .theme-toggle__sun {
+  .ddlab {
     display: block;
+    padding: 10px 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
   }
-  :global(html[data-theme='dark']) .theme-toggle__moon {
-    display: none;
+  .ddlab--ghost {
+    visibility: hidden;
   }
-  :global(html[data-theme='dark']) .site-header[data-state='scrolled'] {
-    background: rgb(15 22 26 / 0.86);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  .ddrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 82px;
+    padding: 12px;
+    margin-inline: -12px;
+    border-radius: 14px;
+    color: var(--color-ink);
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
   }
-  .menu-toggle__bar {
+  .ddthumb {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-concrete);
+  }
+  .ddrow--sm {
+    min-height: 0;
+    padding-block: 8px;
+  }
+  .ddrow--sm .ddthumb {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+  .ddthumb--art img {
+    object-fit: contain;
+    padding: 6px;
+  }
+  .ddrow > span:not(.ddthumb) {
     display: block;
-    width: 1.15rem;
-    height: 2px;
-    background: currentColor;
-    transition: transform 0.4s var(--ease-out-expo);
+    min-width: 0;
+    flex: 1;
   }
-  .menu-toggle[aria-expanded='true'] .menu-toggle__bar:first-of-type {
-    transform: translateY(4px) rotate(45deg);
+  .ddrow b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
-  .menu-toggle[aria-expanded='true'] .menu-toggle__bar:last-of-type {
-    transform: translateY(-4px) rotate(-45deg);
+  .ddrow b + span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
   }
-  .mobile-menu {
+  .ddrow > i,
+  .ddwide > i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    color: var(--color-ink-muted);
+    transition: transform 0.45s var(--e-out), color 0.3s;
+  }
+  .ddpanel a:focus-visible,
+  .msheet a:focus-visible,
+  .msheet button:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  .ddpanel a:active,
+  .msheet a:active,
+  .msheet button:active {
+    opacity: 0.75;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ddproduct:hover img,
+    .ddhero:hover img {
+      transform: scale(1.045);
+    }
+    .ddproduct:hover,
+    .ddrow:hover b,
+    .ddwide:hover b {
+      color: var(--color-orange-deep);
+    }
+    .ddrow:hover,
+    .ddwide:hover {
+      background: var(--color-concrete);
+    }
+    .ddrow:hover > i,
+    .ddwide:hover > i {
+      color: var(--color-orange-deep);
+      transform: translate(2px, -2px);
+    }
+    .ddhero:hover i {
+      background: var(--color-orange);
+      color: var(--color-asphalt);
+      transform: rotate(45deg);
+    }
+    .ddask:hover {
+      background: var(--color-orange-deep);
+    }
+    .ddask:hover > i {
+      transform: rotate(45deg);
+    }
+  }
+  @media (min-width: 1080px) and (max-width: 1279px) {
+    .ddcatalog {
+      gap: 12px;
+    }
+    .ddcaption b {
+      font-size: 0.875rem;
+    }
+    .ddgrid {
+      gap: 22px;
+    }
+    .ddthumb {
+      width: 76px;
+      height: 76px;
+      flex-basis: 76px;
+    }
+  }
+
+  /* ---------- Menú móvil ---------- */
+  .msheet {
     position: fixed;
     inset: 0;
-    z-index: 45;
-    background: var(--color-asphalt);
-    color: var(--color-paper);
+    z-index: 61;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s;
+  }
+  .msheet[hidden] {
+    display: none;
+  }
+  body.mopen .msheet {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (min-width: 1080px) {
+    .msheet {
+      display: none;
+    }
+  }
+  body.mopen {
+    overflow: hidden;
+  }
+  .mlvl {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: calc(90px + env(safe-area-inset-top)) clamp(1.25rem, 5vw, 2.5rem) calc(20px + env(safe-area-inset-bottom));
     overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(24px);
+    transition:
+      opacity 0.24s ease-in-out,
+      transform 0.4s var(--e-out),
+      visibility 0s linear 0.4s;
   }
-  .mobile-menu__link {
-    display: block;
-    font-size: clamp(2rem, 9vw, 3rem);
-    font-stretch: 112%;
-    font-weight: 750;
-    letter-spacing: -0.02em;
+  .mlvl.on {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition:
+      opacity 0.24s ease-in-out,
+      transform 0.4s var(--e-out),
+      visibility 0s;
+  }
+  .mlvl.back {
+    transform: translateX(-24px);
+  }
+  .mlvl > * {
+    flex: 0 0 auto;
+  }
+  /* Entrada escalonada de las filas al abrir */
+  .mrow {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  body.mopen .mrow {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.42s ease-in-out, transform 0.52s var(--e-out);
+  }
+  body.mopen .mrow:nth-child(1) { transition-delay: 0.05s; }
+  body.mopen .mrow:nth-child(2) { transition-delay: 0.1s; }
+  body.mopen .mrow:nth-child(3) { transition-delay: 0.15s; }
+  body.mopen .mrow:nth-child(4) { transition-delay: 0.2s; }
+  body.mopen .mrow:nth-child(5) { transition-delay: 0.25s; }
+
+  .mlinks {
+    display: flex;
+    flex-direction: column;
+  }
+  .mlinks a,
+  .mlinks button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: clamp(48px, 6.3svh, 58px);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.9svh, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.012em;
     line-height: 1.15;
+    text-align: left;
+    color: var(--color-ink);
   }
-  .mobile-menu a:hover {
-    color: var(--color-orange);
+  .mlinks i,
+  .mback i {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
   }
-  body.menu-open .site-header {
-    color: var(--color-paper);
-    background: transparent;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  .msheet hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin: clamp(8px, 1.5svh, 16px) 0;
+  }
+  .mmore {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+  .mmore a,
+  .mtheme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    text-align: left;
+  }
+  .mcontact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: clamp(8px, 1.6svh, 20px);
+  }
+  .mcontact .tel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(1.3rem, 2.7svh, 1.5rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .msoc {
+    display: flex;
+    gap: 2px;
+  }
+  .msoc a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .mcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1 1 auto !important;
+    min-height: clamp(120px, 18svh, 170px);
+    max-height: 270px;
+    margin-top: clamp(10px, 1.8svh, 24px);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-asphalt);
+    color: #fff;
+  }
+  .mcard picture {
+    position: absolute;
+    inset: 0;
+  }
+  .mcard .v {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(17 24 29 / 0.15) 0%, rgb(17 24 29 / 0.78) 100%);
+  }
+  .mcard .c {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding: clamp(14px, 2svh, 20px);
+  }
+  .mcard b {
+    display: block;
+    font-size: clamp(1.2rem, 2.5svh, 1.45rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .mcard b span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .mcard i {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-orange);
+    color: var(--color-asphalt);
+  }
+  .mback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+  .mback b {
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .mcatalog {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    padding-top: 8px;
+    margin-bottom: 12px;
+  }
+  .msheet .ddlab {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-orange);
+  }
+  .msheet .ddrow {
+    min-height: 80px;
+    padding-block: 8px;
+  }
+  .msheet .ddthumb {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ddpanel,
+    .ddpanel *,
+    .ddbar,
+    .dd > button svg,
+    .msheet,
+    .msheet * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 </style>

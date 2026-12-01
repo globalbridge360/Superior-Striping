@@ -113,7 +113,7 @@ Curvas CSS: `--ease-out-quart`, `--ease-out-expo`. En GSAP: `expo.out` para entr
 - **EstimateForm** — `src/components/EstimateForm.astro`. Formulario de una pregunta por paso (Netlify Forms, `name="estimate"`). Props: `compact` (ilustraciones y textos más pequeños, para el hero) y `preset` (`service`, `city` marcados al cargar). Va en la sección Contact o, compacto, en PageHero con `estimate`. Un solo formulario por página.
 - **Seo** — `src/components/Seo.astro`. Lo usa el layout; no se llama desde las páginas.
 - **Logo** — `src/components/Logo.astro`. Props: `class`, `priority`.
-- **Marco fijo** — `src/components/Header.astro` (fijo y transparente sobre el primer bloque; navegación desde `nav` en `src/data/site.ts`), `src/components/Footer.astro` (incluye la tarjeta CTA final con foto, máquina y conos, y las columnas de enlaces) y `src/components/MobileBar.astro` (barra inferior con CTA y llamada en móvil). Los pone el layout en todas las páginas.
+- **Marco fijo** — `src/components/Header.astro` (patrón de filtersforyou.com.au, 2026-12-01: barra superior clara con reseñas, enlaces secundarios, redes y tema, solo ≥1080 px; fila transparente sobre el hero que pasa a fondo sólido y más baja a los 64 px y se esconde al bajar pasado el hero; mega menús de fotos Services, Areas y Projects con raya naranja que viaja entre pestañas; menú móvil claro a pantalla completa con segundo nivel. Contenido en `src/data/menu.ts`, que solo enlaza páginas que existen; lógica en `app.ts` → initHeader, initMegaMenu, initMenu), `src/components/Footer.astro` (incluye la tarjeta CTA final con foto, máquina y conos, y las columnas de enlaces) y `src/components/MobileBar.astro` (barra inferior con CTA y llamada en móvil). Los pone el layout en todas las páginas.
 
 ## 5. Catálogo de secciones
 
@@ -130,7 +130,7 @@ Todas viven en `src/components/sections/`. "Contenido fijo" significa que antes 
 - **Aspecto:** foto a sangre detrás del texto con velo asfalto (más denso a la izquierda y abajo), ~780 px a 1440; migas, H1 con `.h-page`, raya naranja, lead, CTA único + teléfono, fila de datos con check.
 - **Movimiento:** los ganchos del hero (`data-hero`, `data-hero-media`, `data-hero-title`, `data-hero-stripe`, `data-hero-fade`); la barra móvil se esconde mientras se ve.
 - **Estado:** `reutilizable`. **Notas:** uno por página y siempre el primer bloque. La foto debe medir 1920 px de ancho o más (si no, la compilación falla) y verse nítida a tamaño real.
-- **Variantes:** `rating` (nota de Google enlazada, primer dato bajo el CTA), `aside` (segundo párrafo en tarjeta de cristal: a la derecha en escritorio, bajo los datos en móvil) y `estimate` (`{ service?, city? }`): el configurador compacto en tarjeta `bg-paper` de 28rem a la derecha en escritorio y bajo el lead en móvil; sustituye al botón, el teléfono queda como "Or call…" y `aside` pasa a párrafo bajo el lead. Lo llevan las páginas de servicio (§14).
+- **Variantes:** `rating` (nota de Google enlazada, primer dato bajo el CTA), `aside` (segundo párrafo en tarjeta de cristal: a la derecha en escritorio, bajo los datos en móvil) y `estimate` (`{ service?, city? }`): el configurador compacto en tarjeta `bg-paper` de 28rem a la derecha en escritorio y bajo el lead en móvil; sustituye al botón, el teléfono queda como "Or call…" y `aside` pasa a párrafo bajo el lead. Lo llevan las páginas de servicio (§14). `scenic` (páginas de ciudad): hero a pantalla completa con velo suave para fotos de paisaje; las fotos de cada ciudad están en `src/data/city-photos.ts` (reales, con licencia libre y acabado de atardecer) y `credit` pinta el pie de atribución que piden las licencias CC BY / CC BY-SA.
 
 ### Story — `src/components/sections/Story.astro`
 - **Para qué contenido:** prosa con título (2 a 5 párrafos): quién es la empresa, el dueño, la historia, la garantía, un caso. Props: `id`, `badge`, `title`, `paragraphs`, `surface` (`paper` | `concrete`), `stat` (`value`, `label`), `image`, `layout` (`side` | `wide`), `reverse`, `position`, `cutout`, `card` (`title`, `text`); slot para párrafos con enlaces o listas.
@@ -294,7 +294,7 @@ Secuencia de la home (claro): hero oscuro con video → franja de logos (papel) 
 
 **Hero interior.** Es PageHero (§5): foto a sangre con velo asfalto, migas, H1 `.h-page`, raya, lead y CTA + teléfono. Toda página interior con contenido abre con él. Las utilidades (`src/pages/404.astro`, `src/pages/thank-you/index.astro`) usan un hero oscuro simple escrito en la página, y `src/pages/contact-us/index.astro` abre con un espaciador y Contact como H1.
 
-El header es fijo y transparente arriba, así que el primer bloque de toda página debe ser oscuro o dejar ~96–160 px libres arriba.
+El header es fijo y transparente arriba (mide ~110 px en escritorio con la barra superior), así que el primer bloque de toda página debe ser oscuro y dejar ~144–160 px libres arriba en escritorio.
 
 ### Qué varía entre páginas
 

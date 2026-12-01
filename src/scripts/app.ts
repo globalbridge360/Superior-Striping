@@ -21,62 +21,222 @@ if (!reduceMotion) {
 }
 
 /* ---------------- Header ---------------- */
+// Arriba del todo: transparente sobre el hero, con la barra superior. Pasados 64 px: fondo sólido y
+// fila más baja. Pasado el hero: se esconde al bajar y vuelve al subir.
 function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (!header) return;
-  ScrollTrigger.create({
-    start: 'top -80',
-    end: 'max',
-    onUpdate: (self) => {
-      const scrolled = self.progress > 0 || window.scrollY > 80;
-      header.dataset.state = scrolled ? 'scrolled' : 'top';
-      if (document.body.classList.contains('menu-open')) return;
-      header.dataset.hidden = String(self.direction === 1 && window.scrollY > 400);
-    },
-    onLeaveBack: () => {
-      header.dataset.state = 'top';
+  const FLIP = 64;
+  let lastY = window.scrollY;
+  const heroH = () => {
+    const first = document.querySelector<HTMLElement>('[data-barba="container"] > :first-child');
+    return first ? first.offsetHeight : 600;
+  };
+  const update = () => {
+    const y = window.scrollY;
+    header.dataset.state = y > FLIP ? 'solid' : 'top';
+    const body = document.body.classList;
+    if (y <= heroH() || body.contains('mopen') || body.contains('ddon')) {
       header.dataset.hidden = 'false';
-    },
-  });
+    } else if (Math.abs(y - lastY) > 6) {
+      header.dataset.hidden = String(y > lastY);
+    }
+    lastY = y;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
+
+/* ---------------- Mega menú (escritorio) ---------------- */
+function initMegaMenu() {
+  const dd = document.querySelector<HTMLElement>('[data-dd]');
+  const panel = document.querySelector<HTMLElement>('[data-ddpanel]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (!dd || !panel || !header) return;
+  const btns = [...dd.querySelectorAll<HTMLButtonElement>('.ddt')];
+  const panes = [...panel.querySelectorAll<HTMLElement>('.ddp')];
+  const bar = dd.querySelector<HTMLElement>('.ddbar');
+  let cur: string | null = null;
+
+  const measure = () => {
+    panel.style.setProperty('--nav-bottom', Math.max(0, header.getBoundingClientRect().bottom + 12) + 'px');
+    const pane = cur ? document.getElementById(cur) : null;
+    if (pane) panel.style.setProperty('--ddh', pane.offsetHeight + 'px');
+  };
+  const barTo = (btn: HTMLElement | null) => {
+    if (!bar) return;
+    if (!btn) { bar.style.setProperty('--dw', '0'); return; }
+    const a = dd.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    bar.style.setProperty('--dx', b.left - a.left + 'px');
+    bar.style.setProperty('--dw', String(b.width - 18));
+  };
+  const set = (name: string | null) => {
+    if (name === cur) return;
+    cur = name;
+    const open = !!cur;
+    let hit: HTMLElement | null = null;
+    btns.forEach((b) => {
+      const on = b.dataset.panel === cur;
+      b.setAttribute('aria-expanded', String(on));
+      if (on) hit = b;
+    });
+    panes.forEach((p) => {
+      const active = p.id === cur;
+      p.classList.toggle('on', active);
+      p.inert = !active;
+    });
+    measure();
+    panel.inert = !open;
+    panel.classList.toggle('on', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    dd.classList.toggle('open', open);
+    document.body.classList.toggle('ddon', open);
+    if (open) header.dataset.hidden = 'false';
+    barTo(hit);
+  };
+
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let closeT = 0;
+  let intentT = 0;
+  const cancel = () => { clearTimeout(closeT); clearTimeout(intentT); };
+  const closeSoon = () => {
+    cancel();
+    closeT = window.setTimeout(() => { if (!panel.contains(document.activeElement)) set(null); }, 240);
+  };
+
+  btns.forEach((b) => {
+    const name = b.dataset.panel!;
+    b.addEventListener('click', (e) => { e.stopPropagation(); cancel(); set(cur === name ? null : name); });
+    if (hover) {
+      b.addEventListener('mouseenter', () => { cancel(); intentT = window.setTimeout(() => set(name), 90); });
+      b.addEventListener('mouseleave', () => clearTimeout(intentT));
+    }
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && cur === name)) {
+        e.preventDefault();
+        cancel();
+        set(name);
+        panel.querySelector<HTMLElement>('.ddp.on a')?.focus({ preventScroll: true });
+      }
+    });
+  });
+  if (hover) {
+    dd.addEventListener('mouseleave', closeSoon);
+    panel.addEventListener('mouseenter', cancel);
+    panel.addEventListener('mouseleave', closeSoon);
+  }
+  document.addEventListener('focusin', (e) => {
+    if (!cur) return;
+    const t = e.target as Node;
+    if (panel.contains(t)) cancel();
+    if (!dd.contains(t) && !panel.contains(t)) { cancel(); set(null); }
+  });
+  window.addEventListener('click', (e) => {
+    const t = e.target as Node;
+    if (!dd.contains(t) && !panel.contains(t)) { cancel(); set(null); }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cur) {
+      const b = dd.querySelector<HTMLElement>('.ddt[aria-expanded="true"]');
+      cancel();
+      set(null);
+      b?.focus();
+    }
+  });
+  // Tab al final del panel: pasa a la siguiente pestaña y cierra
+  panel.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !cur) return;
+    const links = [...document.getElementById(cur)!.querySelectorAll<HTMLElement>('a[href]')];
+    const trigger = dd.querySelector<HTMLElement>('.ddt[aria-expanded="true"]')!;
+    if (e.shiftKey && document.activeElement === links[0]) {
+      e.preventDefault();
+      trigger.focus();
+    } else if (!e.shiftKey && document.activeElement === links[links.length - 1]) {
+      e.preventDefault();
+      const next = trigger.nextElementSibling as HTMLElement | null;
+      set(null);
+      next?.focus();
+    }
+  });
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { cancel(); set(null); }));
+  matchMedia('(min-width: 1080px)').addEventListener('change', (m) => { if (!m.matches) { cancel(); set(null); } });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(measure);
+    panes.forEach((p) => ro.observe(p));
+    ro.observe(header);
+  }
+  // El header cambia de alto al hacer scroll: el panel lo sigue
+  window.addEventListener('scroll', () => { if (cur) measure(); }, { passive: true });
+  window.addEventListener('resize', () => { measure(); barTo(dd.querySelector('.ddt[aria-expanded="true"]')); }, { passive: true });
+  document.fonts?.ready.then(measure);
+  // Barba: al cambiar de página se cierra
+  closeMegaMenu = () => { cancel(); set(null); };
+}
+let closeMegaMenu = () => {};
 
 /* ---------------- Menú móvil ---------------- */
 function initMenu() {
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const menu = document.querySelector<HTMLElement>('[data-menu]');
-  if (!toggle || !menu) return;
+  const sheet = document.querySelector<HTMLElement>('[data-msheet]');
+  if (!toggle || !sheet) return;
+  const levels = [...sheet.querySelectorAll<HTMLElement>('.mlvl')];
+  const root = sheet.querySelector<HTMLElement>('[data-level="root"]')!;
+  let open = false;
+  let hideT = 0;
 
-  const setOpen = (open: boolean) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('.sr-only')!.textContent = open ? 'Close menu' : 'Open menu';
-    document.body.classList.toggle('menu-open', open);
-    if (open) {
-      menu.hidden = false;
+  const showLevel = (name: string, back = false) => {
+    levels.forEach((l) => {
+      const on = l.dataset.level === name;
+      l.classList.toggle('on', on);
+      l.inert = !on;
+      // El nivel que sale se va hacia el lado contrario del que entra
+      l.classList.toggle('back', !on && (back ? false : l === root));
+    });
+    const target = levels.find((l) => l.dataset.level === name);
+    target?.scrollTo(0, 0);
+    target?.querySelector<HTMLElement>(name === 'root' ? 'a, button' : '[data-back]')?.focus({ preventScroll: true });
+  };
+
+  const setOpen = (v: boolean) => {
+    if (v === open) return;
+    open = v;
+    clearTimeout(hideT);
+    toggle.setAttribute('aria-expanded', String(v));
+    toggle.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    if (v) {
+      sheet.hidden = false;
+      showLevel('root');
+      void sheet.offsetWidth; // fuerza el estilo inicial para que la entrada anime
+      document.body.classList.add('mopen');
       lenis?.stop();
-      if (!reduceMotion) {
-        gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.6, ease: 'expo.out' });
-        gsap.fromTo(menu.querySelectorAll('.mobile-menu__link'), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: 'expo.out', delay: 0.1 });
-      }
-      menu.querySelector<HTMLElement>('a')?.focus();
     } else {
+      document.body.classList.remove('mopen');
       lenis?.start();
-      if (reduceMotion) {
-        menu.hidden = true;
-      } else {
-        gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.45, ease: 'expo.in', onComplete: () => { menu.hidden = true; } });
-      }
+      hideT = window.setTimeout(() => { sheet.hidden = true; showLevel('root'); }, reduceMotion ? 0 : 320);
     }
   };
 
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu.querySelectorAll('[data-menu-close]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  toggle.addEventListener('click', () => setOpen(!open));
+  sheet.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => showLevel(b.dataset.go!)));
+  sheet.querySelectorAll<HTMLElement>('[data-back]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const from = b.closest<HTMLElement>('.mlvl')!.dataset.level;
+      showLevel('root', true);
+      sheet.querySelector<HTMLElement>(`[data-go="${from}"]`)?.focus({ preventScroll: true });
+    }),
+  );
+  sheet.querySelectorAll('[data-menu-close]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (e.key === 'Escape' && open) {
       setOpen(false);
       toggle.focus();
     }
   });
+  matchMedia('(min-width: 1080px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+  closeMobileMenu = () => setOpen(false);
 }
+let closeMobileMenu = () => {};
 
 /* ---------------- Animaciones por página ---------------- */
 let pageCtx: gsap.Context | null = null;
@@ -608,6 +768,8 @@ function initBarba() {
       {
         name: 'stripe-pass',
         async leave() {
+          closeMegaMenu();
+          closeMobileMenu();
           lenis?.stop();
           if (!band || !line) return;
           const tl = gsap.timeline();
@@ -646,7 +808,15 @@ function initBarba() {
   });
 
   // Ya sin el contenedor anterior, se vuelven a medir las posiciones por si algo cambió de alto
-  barba.hooks.after(() => ScrollTrigger.refresh());
+  barba.hooks.after(() => {
+    ScrollTrigger.refresh();
+    // Enlace con ancla (p. ej. /areas-we-serve/#cities): tras revelar la página, baja a esa sección
+    const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+    if (target) {
+      if (lenis) lenis.scrollTo(target, { offset: -90 });
+      else target.scrollIntoView();
+    }
+  });
 }
 
 /* ---------------- Barra de contacto en móvil ----------------
@@ -675,14 +845,16 @@ function mobileBar(container: Element) {
 /* ---------------- Tema claro / oscuro ---------------- */
 function initTheme() {
   const root = document.documentElement;
-  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   sync();
-  btn?.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    sync();
-  });
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      sync();
+    }),
+  );
   // Si el visitante nunca eligió, seguimos el tema del sistema
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     let saved: string | null = null;
@@ -696,6 +868,7 @@ function initTheme() {
 /* ---------------- Arranque ---------------- */
 initTheme();
 initHeader();
+initMegaMenu();
 initMenu();
 markCurrentNav();
 const first = document.querySelector('[data-barba="container"]');

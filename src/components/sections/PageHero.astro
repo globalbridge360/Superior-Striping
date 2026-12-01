@@ -27,8 +27,12 @@ interface Props {
   /** Formulario configurador compacto en el hero (páginas de servicio, área × servicio y hub de áreas).
    *  Sustituye al botón: el formulario es el CTA. `service`/`city` llegan marcados. Con él, `aside` pasa a párrafo bajo el lead. */
   estimate?: { service?: string; city?: string };
+  /** Foto de paisaje (páginas de ciudad): hero a pantalla completa y velo más suave para que la foto se luzca */
+  scenic?: boolean;
+  /** Atribución de la foto cuando su licencia la pide (p. ej. "Photo: Autor, CC BY 4.0") */
+  credit?: string;
 }
-const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside, estimate } = Astro.props;
+const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside, estimate, scenic = false, credit } = Astro.props;
 
 const MIN_WIDTH = 1920;
 if (image && image.src.width < MIN_WIDTH) {
@@ -38,7 +42,10 @@ if (image && image.src.width < MIN_WIDTH) {
 
 <section
   data-hero
-  class="relative isolate flex min-h-[34rem] overflow-hidden bg-asphalt text-paper md:min-h-[min(46rem,78dvh)]"
+  class:list={[
+    'relative isolate flex min-h-[34rem] overflow-hidden bg-asphalt text-paper',
+    scenic ? 'md:min-h-[max(46rem,100dvh)]' : 'md:min-h-[min(46rem,78dvh)]',
+  ]}
   aria-labelledby="page-title"
 >
   {
@@ -47,7 +54,8 @@ if (image && image.src.width < MIN_WIDTH) {
         <div class="absolute inset-0 -z-20" data-hero-media>
           <Media image={image} class="h-full w-full" imgClass={position} sizes="100vw" widths={[640, 1024, 1600, 2160]} priority />
         </div>
-        <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true" />
+        <div class:list={['hero-shade absolute inset-0 -z-10', scenic && 'hero-shade--scenic']} aria-hidden="true" />
+        {credit && <p class="absolute bottom-2 right-3 z-10 text-[0.68rem] text-paper/60">{credit}</p>}
       </>
     )
   }
@@ -140,6 +148,13 @@ if (image && image.src.width < MIN_WIDTH) {
       linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 92%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 70%, transparent) 45%, color-mix(in srgb, var(--color-asphalt) 20%, transparent) 100%),
       linear-gradient(0deg, color-mix(in srgb, var(--color-asphalt) 75%, transparent) 0%, transparent 45%),
       linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 70%, transparent) 0%, transparent 28%);
+  }
+  /* Paisaje: velo suave, solo lo justo para leer el texto a la izquierda y abajo */
+  .hero-shade--scenic {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 62%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 30%, transparent) 50%, transparent 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--color-asphalt) 55%, transparent) 0%, transparent 40%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 50%, transparent) 0%, transparent 22%);
   }
   @media (max-width: 767px) {
     .hero-shade {

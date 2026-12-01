@@ -48,7 +48,7 @@ html[data-theme='dark'] {
   --color-line: #2b3840;
   --color-asphalt: #070b0e;
 }
-html[data-theme='dark'] :is(.bg-asphalt, [data-hero], .site-header[data-state='top'], .mobile-menu) {
+html[data-theme='dark'] :is(.bg-asphalt, [data-hero], body:not(.mopen) .hdr[data-state='top'] .hdr__row) {
   --color-paper: #f8f9f9;
   --color-concrete: #eef0f1;
   --color-white: #ffffff;
