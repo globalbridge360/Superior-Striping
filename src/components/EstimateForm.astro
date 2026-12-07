@@ -1,6 +1,7 @@
 ---
 // Formulario de presupuesto inspirado en JP&E: una pregunta a la vez, con ilustraciones que ayudan
-// a elegir. Sin JS se ven todas las preguntas juntas y el envío funciona igual (Netlify Forms).
+// a elegir. Sin JS se ven todas las preguntas juntas y el envío funciona igual: lo recibe el Worker en
+// /api/estimate (worker/index.ts), que lo manda por correo con Resend.
 import { Icon } from 'astro-icon/components';
 import Media from './Media.astro';
 import { illustrations as ill } from '../data/illustrations';
@@ -52,14 +53,12 @@ const tileGrid = compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-3 sm
   <form
     name="estimate"
     method="POST"
-    action="/thank-you/"
-    data-netlify="true"
-    netlify-honeypot="company-website"
+    action="/api/estimate"
     class="estimate-form"
     data-estimate
     novalidate
   >
-    <input type="hidden" name="form-name" value="estimate" />
+    <input type="hidden" name="page" value="" data-estimate-page />
     <p class="hidden">
       <label>Leave this field empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
     </p>
@@ -190,6 +189,7 @@ const tileGrid = compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-3 sm
         By sending this you agree we may call or text you about your estimate. See our
         <a class="underline" href="/sms-terms-and-conditions/">SMS terms</a>.
       </p>
+      {site.turnstileSiteKey && <div class="mt-4 min-h-0" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
     </fieldset>
 
     <p class="mt-4 hidden rounded-xl bg-orange/10 px-4 py-3 text-sm text-ink" role="alert" data-estimate-error></p>

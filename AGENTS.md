@@ -1,3 +1,10 @@
+## Diseño y páginas nuevas
+
+Antes de crear o modificar una página, lee `DESIGN.md` completo. Es la fuente de verdad del diseño:
+tokens, catálogo de secciones, tratamientos, receta de página y reglas del cliente (sección 14, "Reglas del cliente").
+No uses valores sueltos donde hay token, no inventes contenido y no añadas librerías de animación.
+El texto visible del sitio va en inglés.
+
 ## Development
 
 When starting the dev server, use background mode:

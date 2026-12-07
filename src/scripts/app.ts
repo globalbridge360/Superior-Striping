@@ -557,6 +557,31 @@ function areasMap(scope: Element) {
     .from(root.querySelectorAll('[data-area-pill]'), { opacity: 0, duration: 0.6, stagger: 0.08 }, 0.7);
 }
 
+/* Cloudflare Turnstile (anti-spam del formulario). El script se carga solo en páginas con formulario
+   y en modo explícito, porque Barba no ejecuta scripts del HTML nuevo. */
+type Turnstile = {
+  render(el: HTMLElement, opts: Record<string, unknown>): string;
+  getResponse(id: string): string | undefined;
+  reset(id: string): void;
+};
+let turnstileReady: Promise<Turnstile> | null = null;
+function loadTurnstile(): Promise<Turnstile> {
+  const w = window as unknown as { turnstile?: Turnstile; onTurnstileLoad?: () => void };
+  if (w.turnstile) return Promise.resolve(w.turnstile);
+  turnstileReady ??= new Promise((resolve, reject) => {
+    w.onTurnstileLoad = () => resolve(w.turnstile!);
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    s.async = true;
+    s.onerror = () => {
+      turnstileReady = null;
+      reject(new Error('turnstile'));
+    };
+    document.head.appendChild(s);
+  });
+  return turnstileReady;
+}
+
 /* Formulario de presupuesto: una pregunta a la vez */
 function estimateForm(scope: Element) {
   scope.querySelectorAll<HTMLFormElement>('[data-estimate]').forEach((form) => {
@@ -624,6 +649,30 @@ function estimateForm(scope: Element) {
     nextBtn.addEventListener('click', () => valid(cur) && show(cur + 1));
     back.addEventListener('click', () => show(cur - 1));
 
+    // Página desde la que se envía, para el correo del lead
+    const pageField = form.querySelector<HTMLInputElement>('[data-estimate-page]');
+    if (pageField) pageField.value = location.pathname;
+
+    // Turnstile: se pinta en la última pregunta y solo se ve si Cloudflare necesita que la persona haga clic
+    const tsSlot = form.querySelector<HTMLElement>('[data-turnstile]');
+    let tsId: string | null = null;
+    let ts: Turnstile | null = null;
+    if (tsSlot) {
+      loadTurnstile()
+        .then((t) => {
+          if (!tsSlot.isConnected) return;
+          ts = t;
+          tsId = t.render(tsSlot, {
+            sitekey: tsSlot.dataset.sitekey,
+            appearance: 'interaction-only',
+            size: 'flexible',
+            theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+            action: 'estimate',
+          });
+        })
+        .catch(() => {});
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const missing = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]:not([type="radio"])')).filter((f) => !f.value.trim());
@@ -634,12 +683,21 @@ function estimateForm(scope: Element) {
         showError('Add your name and a phone number so we can call you back.');
         return;
       }
+      if (tsSlot && ts && tsId && !ts.getResponse(tsId)) {
+        showError('One moment, we’re checking the form is from a person. Try sending again in a few seconds.');
+        return;
+      }
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
       try {
-        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-        if (!res.ok) throw new Error(String(res.status));
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!res.ok) {
+          const out = (await res.json().catch(() => null)) as { message?: string } | null;
+          if (ts && tsId) ts.reset(tsId);
+          showError(out?.message || 'We couldn’t send your request. Please call or text us at (208) 249-2183.');
+          return;
+        }
+        err.classList.add('hidden');
         form.classList.add('hidden');
         done.classList.remove('hidden');
         done.focus();

@@ -4,12 +4,21 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "superior-striping",
   "compatibility_date": "2026-11-27",
+  // Worker para el formulario (/api/estimate); el resto lo sirven los archivos estáticos
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // Las URLs terminan en barra (trailingSlash: 'always' en astro.config.mjs)
     "html_handling": "auto-trailing-slash",
     // Sirve dist/404.html con estado 404
     "not_found_handling": "404-page"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Destino y remitente de los leads. Secretos aparte: RESEND_API_KEY y TURNSTILE_SECRET_KEY
+  "vars": {
+    "LEAD_TO": "estimates@superior-striping.com",
+    "LEAD_FROM": "Superior Striping Website <website@superior-striping.com>"
+  }
 }

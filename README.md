@@ -67,5 +67,8 @@ Al crear o editar cualquier página o sección:
 - Redirecciones 301 en `public/_redirects` cuando el sitio sustituya al actual (`../rediseno/redirecciones-301.csv`).
 - Las páginas enlazadas desde la home (servicios, ciudades, casos) todavía no existen en este proyecto.
 - Instagram: `src/data/instagram.ts` es una lista fija (capturas del perfil). Para que se actualice sola hace falta un token de la API de Instagram.
-- Formulario: hoy usa atributos de Netlify Forms (`data-netlify`), que en Cloudflare no envían nada. Falta conectarlo a un webhook (n8n) o a Formspree.
+- Formulario: lo recibe el Worker `worker/index.ts` en `POST /api/estimate` y lo envía por correo con Resend a `LEAD_TO` (`wrangler.jsonc` → `vars`). Anti-spam: campo trampa `company-website` y Cloudflare Turnstile (clave pública en `src/data/site.ts` → `turnstileSiteKey`; sin clave no se pinta el widget ni se exige).
+  - Secretos en Cloudflare (Workers → superior-striping → Settings → Variables and Secrets, tipo Secret): `RESEND_API_KEY` y `TURNSTILE_SECRET_KEY`. Nunca en el código.
+  - En local: `.dev.vars` (ignorado por git) con `LEAD_DRY_RUN=1` escribe el lead en la consola de `npm run preview` en vez de enviarlo.
+  - Si Resend falla, el lead queda completo en los logs del Worker (Observability) y el visitante ve el teléfono.
 - Ilustraciones: generadas con Codex; prompt y originales en `../sitio-assets/ilustraciones/`.
