@@ -11,7 +11,7 @@ export const site = {
   emailHref: 'mailto:estimates@superior-striping.com',
   // Clave pública del widget Cloudflare Turnstile del formulario (vacía = sin widget).
   // La clave secreta va como secreto del Worker (TURNSTILE_SECRET_KEY), nunca aquí.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAGksXgSisXDCTSk2',
   street: '2710 S Banner Ct',
   city: 'Nampa',
   region: 'ID',
