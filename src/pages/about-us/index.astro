@@ -18,9 +18,9 @@ const personId = `${pageUrl}#scott-mitchell`;
 const ownerImg = await getImage({ src: images.owner.src, width: 1080, format: 'png' });
 // Enlace dentro de un párrafo: en línea, mismo subrayado fino que .link-arrow
 const link = 'font-semibold underline decoration-1 underline-offset-[0.3em] hover:decoration-orange';
-const title = 'About Superior Striping | Veteran-Owned Asphalt Contractor';
+const title = 'About Superior Striping | Veteran-Owned Asphalt Contractor Since 2017';
 const description =
-  'About Superior Striping, a veteran-owned, family-owned asphalt contractor in Nampa, Idaho. Two coats, a 2-year written warranty. Request a free estimate.';
+  'Veteran-owned, family-owned asphalt contractor in Nampa since 2017, rated 4.9 on Google. We call back in one business day. Request a free estimate.';
 const ogTitle = 'About Superior Striping | Veteran-Owned Asphalt Contractor in Nampa';
 const ogDescription =
   'Who we are, who owns the company and how we work: two coats of sealer, cracks filled first and a 2-year written warranty on every job.';
@@ -41,7 +41,7 @@ const jsonLd = {
       mainEntity: { '@id': BUSINESS_ID },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       inLanguage: 'en-US',
-      dateModified: '2026-11-29',
+      dateModified: '2026-12-07',
     },
     {
       '@type': ['LocalBusiness', 'GeneralContractor'],
@@ -79,9 +79,10 @@ const jsonLd = {
 <BaseLayout title={title} description={description} namespace="about-us" jsonLd={jsonLd} ogTitle={ogTitle} ogDescription={ogDescription}>
   <PageHero
     title="About Superior Striping"
-    lead="Superior Striping is a veteran-owned, family-owned asphalt contractor based in Nampa, Idaho. We sealcoat, stripe and repair parking lots and driveways across the Treasure Valley, and we have been doing it since 2017."
+    lead="Superior Striping is a veteran-owned, family-owned asphalt contractor based in Nampa, Idaho. We sealcoat, stripe and repair parking lots and driveways across the Treasure Valley, and we have been doing it since 2017. We call back within one business day, and every job has a 2-year written warranty."
     crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
     facts={['Veteran-owned and family-owned', 'Licensed and insured', '2-year written warranty']}
+    rating
     image={images.svcStriping}
     position="object-[30%_center]"
   />

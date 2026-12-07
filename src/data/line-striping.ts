@@ -10,21 +10,21 @@ const a = (href: string, label: string) => `<a class="text-link" href="${href}">
 export const meta = {
   title: 'Parking Lot Striping in the Treasure Valley | Superior Striping',
   description:
-    'Parking lot striping in Nampa, Boise, Meridian and the Treasure Valley: new layouts, restripes and stencils, 2-year written warranty. Get a free estimate.',
+    'Faded parking lot lines repainted in 2 to 4 hours on a typical restripe, at night or on weekends if needed. 2-year warranty. Get a free estimate.',
   h1: 'Parking Lot Striping & Line Painting',
   ogTitle: 'Parking Lot Striping & Line Painting | Superior Striping',
   ogDescription:
     'New layouts, restripes and stenciled markings for parking lots across the Treasure Valley. Family-owned, veteran-owned, 2-year written warranty.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   serviceDescription:
     'Layout and painting of parking lot markings, including stall lines, arrows, crosswalks and stenciled markings, as a restripe of an existing layout or a new layout.',
 };
 
 // El párrafo del hero va en dos partes: las tres primeras frases bajo el H1 y las cuatro últimas en la tarjeta.
 export const hero = {
-  lead: 'Faded lines make a lot harder to use. Drivers guess where the stalls are, park across two spaces and cut through the walkways. Superior Striping does parking lot striping for businesses, property managers, churches and HOAs across the Treasure Valley, from our base in Nampa.',
+  lead: 'We restripe a typical lot in 2 to 4 hours, and every job has a 2-year written warranty. We can work at night or on a weekend if the lot can\'t close. Faded lines make a lot harder to use. Drivers guess where the stalls are, park across two spaces and cut through the walkways. Superior Striping does parking lot striping for businesses, property managers, churches and HOAs across the Treasure Valley, from our base in Nampa.',
   aside:
-    'We lay out and paint stall lines, arrows, crosswalks and stenciled markings. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled. Every job comes with a 2-year written workmanship warranty.',
+    'We lay out and paint stall lines, arrows, crosswalks and stenciled markings. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
   facts: [
     'Family-owned and veteran-owned, licensed and insured',
     'More than nine years of striping and asphalt maintenance in the Treasure Valley',

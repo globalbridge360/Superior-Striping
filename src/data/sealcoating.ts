@@ -8,18 +8,18 @@ const a = (href: string, label: string) => `<a class="text-link" href="${href}">
 export const meta = {
   title: 'Asphalt Sealcoating in the Treasure Valley, ID | Superior Striping',
   description:
-    'Two-coat asphalt sealcoating for parking lots and driveways in the Treasure Valley. Hot rubber crack filling and a 2-year warranty. Get a free estimate.',
+    'We seal gray, dried-out asphalt: most lots in 1 to 2 days, driveways in 3 to 6 hours. Two coats and a 2-year written warranty. Get a free estimate.',
   h1: 'Asphalt Sealcoating',
   ogTitle: 'Asphalt Sealcoating in the Treasure Valley | Superior Striping',
   ogDescription:
     'What sealcoating is, how we apply it, when the season runs and what it costs next to an overlay or a repave. Two coats and a 2-year written warranty.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   serviceDescription:
     'Two coats of cold-applied, water-based asphalt emulsion sprayed over asphalt that has been cleaned to bare surface and crack filled with hot rubber, for parking lots and driveways in the Treasure Valley.',
 };
 
 export const hero = {
-  lead: 'Superior Striping applies asphalt sealcoating to parking lots and driveways across the Treasure Valley: the surface cleaned down to bare asphalt, cracks filled with hot rubber, edges cut in by brush and two sprayed coats of commercial-grade sealer. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
+  lead: 'We seal most commercial lots in 1 to 2 days and driveways in 3 to 6 hours, with a 2-year written warranty. Superior Striping applies asphalt sealcoating to parking lots and driveways across the Treasure Valley: the surface cleaned down to bare asphalt, cracks filled with hot rubber, edges cut in by brush and two sprayed coats of commercial-grade sealer. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
   facts: ['Two coats standard', '2-year written warranty', 'Season: May 15 to October 15'],
 };
 

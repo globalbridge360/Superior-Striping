@@ -12,15 +12,15 @@ const a = (href: string, label: string) => `<a class="text-link relative z-10" h
 export const meta = {
   title: 'Areas We Serve in the Treasure Valley, ID | Superior Striping',
   description:
-    'Superior Striping does asphalt work in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. Find your city and call us for a free estimate.',
+    'Asphalt work in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. We call back in one business day, 2-year written warranty. Get an estimate.',
   h1: 'Areas We Serve in the Treasure Valley',
   ogTitle: 'Areas We Serve in the Treasure Valley | Superior Striping',
   ogDescription: 'Sealcoating, striping, crack filling and patching in seven Treasure Valley cities, from a contractor based in Nampa.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
 };
 
 export const hero = {
-  lead: 'Superior Striping is an asphalt contractor based in Nampa. We sealcoat, stripe, crack fill and patch asphalt in seven Treasure Valley cities, in Ada and Canyon counties. Pick your city below for the work we do there, or call (208) 249-2183.',
+  lead: 'Superior Striping is an asphalt contractor based in Nampa. We sealcoat, stripe, crack fill and patch asphalt in seven Treasure Valley cities, in Ada and Canyon counties. None of them is far from our shop. We call back within one business day, seal most commercial lots in 1 to 2 days, and put a 2-year written warranty on every job. Pick your city below for the work we do there, or call (208) 249-2183.',
   // Datos cortos sacados de la respuesta directa (no son texto nuevo)
   facts: ['Seven cities in Ada and Canyon counties', 'Free estimates in all seven cities', '2-year written workmanship warranty'],
 };

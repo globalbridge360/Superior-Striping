@@ -82,7 +82,14 @@ if (image && image.src.width < MIN_WIDTH) {
       }
       <h1 id="page-title" class="h-page mt-3 max-w-[15ch]" data-hero-title data-split>{title}</h1>
       <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
-      <p class="lead mt-8 max-w-[36rem] text-paper/90" data-hero-fade><slot name="lead">{lead}</slot></p>
+      {
+        estimate && (
+          <div class="mt-7 lg:hidden" data-hero-fade>
+            <Button href="#estimate" label={cta.label} />
+          </div>
+        )
+      }
+      <p class:list={['lead max-w-[36rem] text-paper/90', estimate ? 'mt-6 lg:mt-8' : 'mt-8']} data-hero-fade><slot name="lead">{lead}</slot></p>
       {estimate && aside && <p class="mt-4 max-w-[36rem] text-paper/80" data-hero-fade>{aside}</p>}
       <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
         {!estimate && <Button href={cta.href} label={cta.label} />}
@@ -96,7 +103,7 @@ if (image && image.src.width < MIN_WIDTH) {
       estimate && (
         <div
           id="estimate"
-          class="scroll-mt-28 rounded-[1.5rem] bg-paper p-5 text-ink md:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-end"
+          class="scroll-mt-28 rounded-[1.5rem] bg-paper p-5 text-ink md:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
           data-hero-card
         >
           <h2 class="font-display text-[1.6rem] font-medium leading-tight">{cta.label}</h2>

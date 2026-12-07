@@ -8,15 +8,15 @@ import { images } from './images';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Commercial Parking Lot Sealcoating | Superior Striping',
+  title: 'Commercial Parking Lot Sealcoating | 4.9 on Google - Superior Striping',
   description:
-    'Two-coat parking lot sealcoating with hot rubber crack filling and re-striping across the Treasure Valley. 2-year written warranty. Get a free estimate.',
+    'We seal most commercial lots in 1 to 2 days, in phases if yours has to stay open. Crack filling first, 2-year written warranty. Get a free estimate.',
   h1: 'Commercial Parking Lot Sealcoating',
   ogTitle: 'Commercial Parking Lot Sealcoating | Superior Striping',
   ogDescription:
     'Two coats of commercial-grade sealer over a parking lot cleaned to bare asphalt, cracks filled with hot rubber, lines repainted. 2-year written warranty.',
   crumb: 'Parking Lot Sealcoating',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   updated: 'Updated November 2026',
   serviceDescription:
     'Two-coat sealcoating for commercial parking lots, with the lot cleaned to bare asphalt, cracks filled with hot rubber and stall lines repainted after sealing.',
@@ -24,7 +24,7 @@ export const meta = {
 
 // El párrafo del hero va en dos partes: las dos primeras frases bajo el H1 y la tercera en la tarjeta.
 export const hero = {
-  lead: 'Two coats of commercial-grade sealer over a parking lot cleaned down to bare asphalt, with every crack filled in hot rubber first and the stall lines repainted by the same crew. Superior Striping seals lots across the Treasure Valley.',
+  lead: 'We seal most commercial lots in 1 to 2 days, in 2 or 3 phases if needed, with a 2-year written warranty. Two coats of commercial-grade sealer over a parking lot cleaned down to bare asphalt, with every crack filled in hot rubber first and the stall lines repainted by the same crew. Superior Striping seals lots across the Treasure Valley.',
   aside: 'We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
   facts: ['Two coats standard', '2-year written warranty', 'Season: May 15 to October 15'],
 };

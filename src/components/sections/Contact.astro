@@ -13,8 +13,14 @@ interface Props {
   headingLevel?: 'h1' | 'h2';
   /** Título de la sección: cada página lo trae en su contenido */
   title?: string;
+  /** Texto bajo el título. Por defecto, el de la home; /contact-us/ trae el suyo (promesa del titular, 2026-12-07) */
+  lead?: string;
 }
-const { headingLevel = 'h2', title = 'Get your free estimate' } = Astro.props;
+const {
+  headingLevel = 'h2',
+  title = 'Get your free estimate',
+  lead = "Answer a few quick questions and we'll call you back to set a time to walk the lot. The estimate is free and you don't have to commit to anything.",
+} = Astro.props;
 const Heading = headingLevel;
 
 // Reseña real de Google (la misma que aparece en Testimonials)
@@ -34,7 +40,7 @@ const featured = {
         {title}
       </Heading>
       <p class="lead mt-5 max-w-[36rem] text-ink-soft" data-reveal>
-        Answer a few quick questions and we'll call you back to set a time to walk the lot. The estimate is free and you don't have to commit to anything.
+        {lead}
       </p>
     </div>
 

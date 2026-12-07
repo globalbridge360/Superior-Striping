@@ -10,21 +10,21 @@ const a = (href: string, label: string) => `<a class="text-link" href="${href}">
 export const meta = {
   title: 'Parking Lot Maintenance for Property Managers | Superior Striping',
   description:
-    'Parking lot maintenance in the Treasure Valley: crack filling, sealcoating, restriping and patching on one schedule, from one crew. Get a free estimate.',
+    'Crack filling, sealcoating, restriping and patching on one schedule. Most lots sealed in 1 to 2 days, 2-year written warranty. Get a free estimate.',
   h1: 'Parking Lot Maintenance for Property Managers & Businesses',
   ogTitle: 'Parking Lot Maintenance for Property Managers & Businesses',
   ogDescription:
     'A maintenance schedule for your lot: crack filling, sealcoating, restriping and patching from one Treasure Valley crew, with a 2-year written warranty.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   serviceDescription:
     'Scheduled maintenance for commercial parking lots: hot rubber crack filling, two-coat sealcoating, restriping and asphalt patching from one crew.',
 };
 
 // El párrafo del hero va en dos partes: las tres primeras frases bajo el H1 y las dos últimas en la tarjeta.
 export const hero = {
-  lead: 'A parking lot wears out slowly and then all at once. Cracks let water in, the surface dries out and turns gray, the lines fade, and one spring there is a pothole at the entrance. Parking lot maintenance is the work that keeps that from happening on your budget year.',
+  lead: 'We seal most commercial lots in 1 to 2 days and restripe them in 2 to 4 hours, with a 2-year written warranty. A parking lot wears out slowly and then all at once. Cracks let water in, the surface dries out and turns gray, the lines fade, and one spring there is a pothole at the entrance. Parking lot maintenance is the work that keeps that from happening on your budget year.',
   aside:
-    'Superior Striping handles crack filling, sealcoating, restriping and patching for commercial properties across the Treasure Valley, with one crew and a 2-year written workmanship warranty. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
+    'Superior Striping handles crack filling, sealcoating, restriping and patching for commercial properties across the Treasure Valley, with one crew. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.',
   facts: [
     'Family-owned and veteran-owned, based in Nampa',
     'Licensed and insured',

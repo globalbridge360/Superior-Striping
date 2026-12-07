@@ -7,21 +7,21 @@ import { illustrations as ill } from './illustrations';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Asphalt Repair & Patching | Superior Striping',
+  title: 'Asphalt Repair & Patching | 4.9 on Google - Superior Striping',
   description:
-    'Asphalt repair, patching and pothole repair for parking lots and driveways in the Treasure Valley. 2-year written warranty. Get a free estimate today.',
+    'We patch potholes and failed asphalt across the Treasure Valley. Drive on it in 1 to 4 hours, 2-year written warranty. Get a free estimate today.',
   h1: 'Asphalt Repair & Patching',
   ogTitle: 'Asphalt Repair & Patching | Superior Striping',
   ogDescription:
     'Potholes, alligator cracking, sunken spots and broken edges cut out and replaced with new asphalt. Parking lots and driveways in the Treasure Valley.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   serviceDescription:
     'Asphalt repair and patching for parking lots and driveways in the Treasure Valley: potholes, alligator cracking, sunken spots and broken edges are replaced with new asphalt without repaving the whole surface.',
 };
 
 // El párrafo del hero va en dos partes: las dos primeras frases bajo el H1 y las dos últimas en la tarjeta.
 export const hero = {
-  lead: 'Superior Striping does asphalt repair on parking lots and driveways across the Treasure Valley: pothole repair, asphalt patching of sunken or broken sections, and failed edges. We replace the part of the pavement that has failed and leave the rest alone.',
+  lead: 'You can drive on a patch 1 to 4 hours after we finish, and every job has a 2-year written warranty. Most lots stay open while we work. Superior Striping does asphalt repair on parking lots and driveways across the Treasure Valley: pothole repair, asphalt patching of sunken or broken sections, and failed edges. We replace the part of the pavement that has failed and leave the rest alone.',
   aside:
     'We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled. We are family-owned and veteran-owned, based in Nampa, licensed and insured.',
   facts: ['2-year written warranty', 'Free estimates', 'Parking lots and driveways'],

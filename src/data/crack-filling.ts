@@ -7,23 +7,23 @@ import { illustrations as ill } from './illustrations';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Asphalt Crack Filling & Sealing | Superior Striping',
+  title: 'Asphalt Crack Filling & Sealing | 4.9 on Google - Superior Striping',
   description:
-    'Hot rubber asphalt crack filling for parking lots and driveways across the Treasure Valley. Cracks up to 1/2 inch, 2-year warranty. Get a free estimate.',
+    'Hot rubber crack filling that keeps water out of the base, for Treasure Valley lots and driveways. 2-year written warranty. Get a free estimate.',
   h1: 'Asphalt Crack Filling & Crack Sealing',
   ogTitle: 'Asphalt Crack Filling & Crack Sealing | Superior Striping',
   ogDescription:
     'We clean each crack, blow it out and fill it with hot rubber before water reaches the base. Parking lots and driveways across the Treasure Valley.',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-07',
   serviceDescription:
     'Asphalt crack filling with hot rubber for parking lots and driveways in the Treasure Valley: cracks up to about half an inch wide are cleaned, blown out and filled flush so water cannot reach the base.',
 };
 
 // El párrafo del hero va en dos partes: las dos primeras frases bajo el H1 y las dos últimas en la tarjeta.
 export const hero = {
-  lead: 'Superior Striping does asphalt crack filling with hot rubber on parking lots and driveways across the Treasure Valley. We clean each crack out, blow it clear and fill it flush, so water stays out of the base before winter gets to it.',
+  lead: 'We call back within one business day and fill cracks with hot rubber under a 2-year written warranty. Superior Striping does asphalt crack filling with hot rubber on parking lots and driveways across the Treasure Valley. We clean each crack out, blow it clear and fill it flush, so water stays out of the base before winter gets to it.',
   aside:
-    'We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled. We are a family-owned, veteran-owned crew based in Nampa, licensed and insured.',
+    'The on-site estimate is free, and you get a written quote before any work is scheduled. We are a family-owned, veteran-owned crew based in Nampa, licensed and insured.',
   facts: ['Hot rubber, for cracks up to about 1/2 inch', '2-year written warranty', 'Free estimates'],
 };
 
