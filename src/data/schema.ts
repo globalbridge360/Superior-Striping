@@ -10,6 +10,7 @@ const offerCatalog = [
   { name: 'Parking lot striping', path: '/line-striping/' },
   { name: 'Asphalt crack filling', path: '/crack-filling/' },
   { name: 'Asphalt patching', path: '/asphalt-patching/' },
+  { name: 'Asphalt paving and overlays', path: '/asphalt-paving/' },
   { name: 'Bollards, parking blocks and signs', path: '/bollards-parking-blocks-signage/' },
   { name: 'Rock hauling', path: '/rock-hauling/' },
   { name: 'Gravel driveway repair', path: '/gravel-driveway-repair/' },

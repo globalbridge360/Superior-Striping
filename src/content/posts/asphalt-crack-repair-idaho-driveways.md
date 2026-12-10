@@ -1,12 +1,12 @@
 ---
-title: "How to Repair Asphalt Driveway Cracks in Idaho: DIY vs Pro | Superior Striping"
+title: "Asphalt Driveway Crack Repair: DIY vs Pro | Superior Striping"
 description: "Clean the crack, let it dry and fill it with rubberized filler. That works up to about 1/2 inch. Wider cracks need patching. Get a free estimate."
 h1: "How to Repair Cracks in Your Asphalt Driveway (The Right Way)"
 ogTitle: "How to Repair Cracks in Your Asphalt Driveway (The Right Way)"
 ogDescription: "Which driveway cracks you can fill yourself, why store-bought filler lets go and how hot rubber crack filling is done."
 robots: "index, follow"
 published: "2026-05-19"
-updated: "2026-11-26"
+updated: "2026-12-09"
 byline: "By Scott Mitchell, Owner · Updated November 2026"
 topic: "repair"
 topicLabel: "Cracks, patching and repair"
@@ -15,7 +15,7 @@ excerpt: "How to clean, dry and fill a driveway crack yourself, and the width at
 service: "/crack-filling/"
 hero: "svcCrack"
 image: "blogCrack"
-faq: {"title":"Asphalt driveway crack repair FAQ","items":[{"q":"Can I repair asphalt driveway cracks myself?","a":"Yes, if there are only a few and they are narrow. Clean each crack to bare asphalt, let it dry and fill it with a rubberized filler. Expect to redo it, because store-bought filler does not hold the way hot rubber does."},{"q":"How wide of a driveway crack can be filled?","a":"Up to about 1/2 inch. That is the cutoff we use for hot rubber. At about 1/2 inch and wider, the crack is wide enough that the area needs patching instead."},{"q":"Will driveway crack filler fix alligator cracking?","a":"No. Alligator cracking is a structural failure, and filler in the lines does not repair it. The failed section has to be patched."},{"q":"Do hairline cracks in an asphalt driveway need to be filled?","a":"No. Hairline stress cracks are too narrow to take rubber. Sealcoating covers them, and that is part of how sealcoating helps prevent potholes."},{"q":"Is driveway crack repair included when you sealcoat?","a":"Crack filling is part of our standard sealcoating process. The cracks are cleaned, blown out and filled with hot rubber before the sealer goes on, and on residential jobs it is sometimes included as part of the deal."},{"q":"How much does professional driveway crack repair cost in Idaho?","a":"It is quoted with the job. As a ballpark, sealcoating runs about $0.25 per square foot, and the number and depth of the cracks is one of the things that moves the price. Small jobs have a $500 minimum charge."}]}
+faq: {"title":"Asphalt driveway crack repair FAQ","items":[{"q":"Can I repair asphalt driveway cracks myself?","a":"Yes, if there are only a few and they are narrow. Clean each crack to bare asphalt, let it dry and fill it with a rubberized filler. Expect to redo it, because store-bought filler does not hold the way hot rubber does."},{"q":"How wide of a driveway crack can be filled?","a":"Up to about 1/2 inch. That is the cutoff we use for hot rubber. At about 1/2 inch and wider, the crack is wide enough that the area needs patching instead."},{"q":"Will driveway crack filler fix alligator cracking?","a":"No. Alligator cracking is a structural failure, and filler in the lines does not repair it. The failed section has to be patched."},{"q":"Do hairline cracks in an asphalt driveway need to be filled?","a":"No. Hairline stress cracks are too narrow to take rubber. Sealcoating covers them, and that is part of how sealcoating helps prevent potholes."},{"q":"Is driveway crack repair included when you sealcoat?","a":"Crack filling is part of our standard sealcoating process. The cracks are cleaned, blown out and filled with hot rubber before the sealer goes on. The filling is normally in the sealcoating quote, and if there is enough cracking to need its own line, we tell you before the job."},{"q":"How much does professional driveway crack repair cost in Idaho?","a":"It is quoted with the job. Sealcoating runs from about $0.25 to $1.50 per square foot, and the number and depth of the cracks is one of the things that decides where a job lands. Small jobs have a $500 minimum charge."}]}
 cta: {"title":"Have it done with hot rubber","text":["We fill the cracks, seal the driveway with two coats and put the warranty in writing."],"buttonLabel":"Get a free estimate","buttonHref":"/contact-us/"}
 ---
 
@@ -74,9 +74,9 @@ None of this makes a DIY repair useless. It buys time on a small crack. It is no
 
 ## How do we repair asphalt driveway cracks with hot rubber?
 
-We scratch out the edges and broom the surface with wire brooms, clean out each crack and blow it off thoroughly, then fill it with hot rubber and level it flush. After that the driveway gets two coats of sealer. Hot rubber stays flexible, so it moves with the asphalt.
+We scratch out the edges and broom the surface with wire brooms, clean out each crack and blow it off thoroughly, then fill it with hot rubber and level it flush. After that [the driveway gets two coats of sealer](/driveway-sealcoating/). Hot rubber stays flexible, so it moves with the asphalt.
 
-Crack filling is part of our standard sealcoating process, and on residential jobs it is sometimes included as part of the deal. Doing both on one visit matters. Sealer applied over open cracks does not hide them, and they show back through.
+Crack filling is part of our standard sealcoating process, and it is normally in the sealcoating quote. If a driveway has enough cracking to need its own line, we tell you before the job. Doing both on one visit matters. Sealer applied over open cracks does not hide them, and they show back through.
 
 After sealcoating you can walk on the driveway in about 2 hours and drive on it after 24. The work carries a 2-year written workmanship warranty.
 

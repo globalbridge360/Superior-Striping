@@ -1,0 +1,151 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import SplitList from '../../components/sections/SplitList.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Duo from '../../components/sections/Duo.astro';
+import CaseIndex from '../../components/sections/CaseIndex.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Season from '../../components/sections/Season.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
+import { cities as cityList } from '../../data/site';
+import { images } from '../../data/images';
+import { caseItems, caseSectionTitle } from '../../data/service-cases';
+import {
+  meta, caseSlugs, hero, whatIs, signs, whyAndCrown, process, compareRock, comparePaving, cost, afterEstimate, upkeepAndAudience, areas, faqTitle, faq, closing,
+} from '../../data/gravel-driveway-repair';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/gravel-driveway-repair/`;
+const crumb = 'Gravel Driveway Repair';
+
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.schemaName,
+      description: meta.schemaDescription,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: meta.serviceName,
+      serviceType: meta.serviceName,
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cityList.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="gravel-driveway-repair" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: crumb }]}
+    facts={hero.facts}
+    rating
+    image={images.galGravelHouse}
+    position="object-[50%_60%]"
+    estimate={{ service: 'Rock hauling and gravel' }}
+  />
+
+  <Story id="what-is" title={whatIs.title} paragraphs={whatIs.paragraphs} surface="concrete">
+    <p class="text-lg text-ink-soft" data-reveal set:html={whatIs.html} />
+  </Story>
+
+  <SplitList id="signs" title={signs.title} intro={signs.intro} items={signs.items} image={images.galGravelLoop}>
+    <p class="mt-8 text-lg text-ink-soft" data-reveal>{signs.after}</p>
+  </SplitList>
+
+  <Duo blocks={[whyAndCrown.why, whyAndCrown.crown]} surface="concrete" />
+
+  {/* Momento propio: la secuencia del trabajo sobre asfalto, con lo que incluye y lo que no */}
+  <Steps id="process" badge="Process" title={process.title} intro={process.intro} steps={process.steps} tone="dark">
+    <p class="font-semibold text-paper">{process.includedLabel}</p>
+    <ul class="mt-4 divide-y divide-paper/20 border-y border-paper/20">
+      {
+        process.included.map((d) => (
+          <li class="flex items-start gap-4 py-4">
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-orange-deep">
+              <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+            </span>
+            <span>{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-10 font-semibold text-paper">{process.excludedLabel}</p>
+    <ul class="mt-4 divide-y divide-paper/20 border-y border-paper/20">
+      {
+        process.excluded.map((d) => (
+          <li class="flex items-start gap-4 py-4">
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-ink-muted">
+              <Icon name="ph:x-bold" size={14} aria-hidden="true" />
+            </span>
+            <span>{d}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Steps>
+
+  <Compare id="repair-or-rock" title={compareRock.title} intro={compareRock.intro} columns={compareRock.columns} rows={compareRock.rows} emphasis={false} />
+
+  <Compare id="paving" title={comparePaving.title} intro={comparePaving.intro} columns={comparePaving.columns} rows={comparePaving.rows} after={comparePaving.after} html emphasis={false} surface="concrete" />
+
+  <Story id="cost" badge="Pricing" title={cost.title} paragraphs={cost.paragraphs} />
+
+  <Steps id="after-estimate" title={afterEstimate.title} intro={afterEstimate.intro} steps={afterEstimate.steps}>
+    <p>{afterEstimate.warranty}</p>
+  </Steps>
+
+  <Duo blocks={[upkeepAndAudience.upkeep, upkeepAndAudience.audience]} surface="paper" />
+
+  <Story id="areas" badge="Service areas" title={areas.title} paragraphs={areas.paragraphs} image={images.galGravelCarport} surface="concrete">
+    <ul class="grid gap-x-8 sm:grid-cols-2">
+      {
+        areas.list.map((c) => (
+          <li class="flex items-center gap-3 border-t border-line py-3 text-lg" data-reveal>
+            <Icon name="ph:map-pin-bold" size={18} class="shrink-0 text-orange-deep" aria-hidden="true" />
+            <span set:html={c.html} />
+          </li>
+        ))
+      }
+    </ul>
+  </Story>
+
+  <CaseIndex id="cases" badge="Our work" title={caseSectionTitle} items={caseItems(caseSlugs)} tone="light" />
+
+  <Faq items={faq} title={faqTitle} intro="" link={null} />
+
+  <Season id="quote" title={closing.title} image={images.galGravelDriveway} showLogo={false} phone>
+    <Fragment set:html={closing.html} />
+  </Season>
+
+  <p class="site-container pb-12 text-sm text-ink-muted">{closing.updated}</p>
+</BaseLayout>

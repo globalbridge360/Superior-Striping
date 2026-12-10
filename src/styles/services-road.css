@@ -1,0 +1,697 @@
+/* Estilos de ServicesRoad (src/components/sections/ServicesRoad.astro). Van en un archivo aparte, enlazado dentro de
+   la propia sección, para que no bloqueen el primer pintado de la home: el navegador pinta el hero y lo de arriba
+   sin esperarlos y los tiene mucho antes de que se llegue a la sección. Todas las clases llevan el prefijo road-. */
+/* Superficie, arcén y asfalto recién puesto (neutros del sistema) y la raya: --color-line-yellow (DESIGN.md §3) */
+.road {
+  --road-surface: color-mix(in srgb, var(--color-paper) 9%, var(--color-asphalt));
+  --road-shoulder: rgb(248 249 249 / 0.28);
+  --road-fresh: color-mix(in srgb, #000 45%, var(--color-asphalt));
+  --road-paint: var(--color-line-yellow);
+  --road-w: 18px;
+  --edge-w: 2px;
+  --paint-w: 2px;
+  position: relative;
+  isolation: isolate;
+  padding-block: 3.25rem;
+  color: var(--color-paper);
+}
+@media (min-width: 1024px) {
+  .road {
+    padding-block: 3.5rem;
+  }
+}
+
+/* ---------- Base (sin JS) y modo track: cabecera + lista ---------- */
+.road-pin {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .road-pin {
+    padding-inline: 2rem;
+  }
+}
+.road-lead {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 36rem;
+}
+.road-progress,
+.road-bg,
+.road-svg,
+.road-paint,
+.road-dots,
+.road-machine {
+  display: none;
+}
+.road-stage {
+  margin-top: 3rem;
+  position: relative;
+}
+.road-stops {
+  display: grid;
+  gap: 1.5rem;
+}
+.road-stop {
+  transition:
+    opacity 0.5s var(--ease-out-quart),
+    transform 0.2s var(--ease-out-quart);
+}
+.road-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.road-card:has(a:focus-visible) {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+.road-card a:focus-visible {
+  outline: none;
+}
+.road-card__arrow,
+.road-mini__arrow {
+  transition: transform 0.25s var(--ease-out-quart);
+}
+.group:hover .road-card__arrow,
+.group:hover .road-mini__arrow {
+  transform: rotate(45deg);
+}
+.road-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-asphalt) 80%, var(--color-paper));
+}
+.road-card__media-inner {
+  position: absolute;
+  inset: 0;
+}
+.road-card__num {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  padding: 0.3rem 0.7rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.road-card__num > span {
+  display: block;
+}
+.road-card__body {
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+.road-mask {
+  overflow: clip;
+  padding-bottom: 0.08em;
+}
+@media (min-width: 768px) {
+  .road-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .road-card__media {
+    aspect-ratio: auto;
+    min-height: 15rem;
+  }
+  .road-card__body {
+    align-self: center;
+    padding: 1.75rem;
+  }
+}
+@media (min-width: 1080px) {
+  .road-pin {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .road-head {
+    position: sticky;
+    top: 8rem;
+  }
+  .road-stage {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Cierre: el párrafo de la sección, la frase de rock hauling y gravel y sus dos tarjetas compactas ---------- */
+.road-more {
+  margin-top: 3.5rem;
+}
+.road-more__grid {
+  display: grid;
+  gap: 2rem;
+}
+.road-more__list {
+  display: grid;
+  gap: 1rem;
+}
+.road-more__note {
+  max-width: 42rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+}
+.road-mini {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition: transform 0.2s var(--ease-out-quart);
+}
+.road-mini:hover {
+  transform: translateY(-4px);
+}
+.road-mini:has(a:focus-visible) {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+.road-mini a:focus-visible {
+  outline: none;
+}
+.road-mini__media {
+  position: relative;
+  min-height: 6rem;
+}
+.road-mini__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.1rem;
+}
+.road-mini__title {
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+@media (min-width: 768px) {
+  .road-more__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .road-mini {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    min-height: 8.5rem;
+  }
+  .road-mini__body {
+    padding: 1.25rem;
+  }
+}
+@media (min-width: 1080px) {
+  .road-more__grid {
+    grid-template-columns: clamp(22rem, 30vw, 36rem) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: end;
+  }
+  /* En escritorio las compactas van en vertical (foto arriba) y miden lo mismo: título arriba (2 líneas como
+     mucho) y flecha abajo a la derecha, en la misma línea de base en las dos */
+  .road-more__list {
+    align-items: stretch;
+  }
+  .road-more__list > li {
+    display: flex;
+  }
+  .road-mini {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .road-mini__media {
+    aspect-ratio: 2 / 1;
+    min-height: 0;
+  }
+  .road-mini__body {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .road-mini__title {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .road-mini__arrow {
+    align-self: flex-end;
+  }
+}
+
+/* ---------- Piezas comunes de los modos con JS ---------- */
+.road[data-mode] .road-svg,
+.road[data-mode] .road-paint,
+.road[data-mode] .road-dots,
+.road[data-mode] .road-machine {
+  display: block;
+}
+.road-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.road-edge,
+.road-base,
+.road-fresh {
+  fill: none;
+  /* Punta redondeada con el mismo arcén alrededor: asfalto que se va extendiendo, no un bloque con esquina recta
+     (corrección de William, 2026-12-09). El asfalto fresco también, para que la punta no quede de otro tono. */
+  stroke-linecap: round;
+}
+.road-edge {
+  stroke: var(--road-shoulder);
+  stroke-width: calc(var(--road-w) + 2 * var(--edge-w));
+}
+.road-base {
+  stroke: var(--road-surface);
+  stroke-width: var(--road-w);
+}
+.road-fresh {
+  stroke: var(--road-fresh);
+  stroke-width: var(--road-w);
+  /* Doce tramos superpuestos de largo creciente: cada escalón cambia ~1 nivel de color, así que se lee como un
+     degradado continuo desde la punta (más oscura, recién extendida) hacia atrás */
+  opacity: 0.065;
+}
+.road-paint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.road-paint__inner {
+  position: absolute;
+  inset: 0;
+}
+.road-paint__line {
+  fill: none;
+  stroke: var(--road-paint);
+  stroke-width: var(--paint-w);
+  stroke-linecap: butt;
+  stroke-dasharray: var(--paint-dash, 10 10);
+  shape-rendering: geometricPrecision;
+}
+.road-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.road-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--dot, 12px);
+  height: var(--dot, 12px);
+  margin: calc(var(--dot, 12px) / -2) 0 0 calc(var(--dot, 12px) / -2);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.road-dot.is-near {
+  /* --vis: 0 mientras la máquina pasa por encima (el punto se oculta entero, nunca medio tapado por un tambor) */
+  opacity: var(--vis, 1);
+}
+.road-dot__core,
+.road-dot__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.road-dot__core {
+  background: var(--color-asphalt);
+  box-shadow: 0 0 0 2px rgb(248 249 249 / 0.4);
+  transform: scale(0.7);
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    background-color 0.25s;
+}
+.road-dot.is-on .road-dot__core {
+  background: var(--color-orange);
+  box-shadow: 0 0 0 2px var(--color-paper);
+  transform: scale(1);
+}
+.road-dot__ring {
+  border: 2px solid var(--color-orange);
+  opacity: 0;
+}
+/* Poste que une la parada con su tarjeta: se dibuja al llegar la máquina */
+.road-post {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(248 249 249 / 0.45);
+}
+.road-post::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+.road-post[data-side='below'] {
+  transform-origin: 50% 0;
+}
+.road-post[data-side='below']::after {
+  bottom: -4px;
+}
+.road-post[data-side='above'] {
+  transform-origin: 50% 100%;
+}
+.road-post[data-side='above']::after {
+  top: -4px;
+}
+.road-post[data-side='right'] {
+  height: 2px;
+  width: auto;
+  margin: -1px 0 0;
+  transform-origin: 0 50%;
+}
+.road-post[data-side='right']::after {
+  left: auto;
+  right: -4px;
+  top: -3px;
+  margin: 0;
+}
+/* La máquina: render 3D en vista 3/4, erguida sobre la carretera (cuadrado de 1024; el suelo está al 91 %) */
+.road-machine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--mw, 120px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Sombra de contacto fija (gradiente, sin blur) */
+.road-machine__shadow {
+  position: absolute;
+  left: 10%;
+  right: 12%;
+  top: 84%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.28) 55%, transparent);
+}
+.road-machine__body,
+.road-machine__unit {
+  position: absolute;
+  inset: 0;
+}
+.road-machine__img {
+  position: absolute;
+  inset: 0;
+}
+/* Los renders miran a la izquierda; la carretera avanza a la derecha: el espejo va en el conjunto (render + capas) */
+.road-machine__art {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+}
+.road-machine__unit[data-machine-unit='striper'] {
+  opacity: 0;
+}
+/* Rueda: círculo con transformación fija a la elipse del render; dentro, la cara gira y la luz se queda */
+.road-wheel {
+  position: absolute;
+  aspect-ratio: 1;
+}
+.road-wheel img,
+.road-wheel__nut {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.road-wheel__nut {
+  inset: auto;
+  height: auto;
+}
+/* Tambor: textura de acero que se desplaza dentro de la silueta del tambor */
+.road-drum {
+  position: absolute;
+  overflow: hidden;
+  -webkit-mask: var(--mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--mask) 0 0 / 100% 100% no-repeat;
+}
+.road-drum__tex {
+  position: absolute;
+  left: 0;
+  top: -100%;
+  height: 300%;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+}
+.road[data-active] .road-wheel__face,
+.road[data-active] .road-drum__tex,
+.road[data-active] .road-machine__body {
+  will-change: transform;
+}
+
+/* ---------- Modo track (<1080 px y movimiento reducido): carretera vertical a la izquierda ---------- */
+.road[data-mode='track'] .road-stops {
+  padding-left: var(--lane, 4.75rem);
+  gap: 2.5rem;
+}
+/* La máquina cabe entera en el carril (el JS ajusta carril, tamaño y eje): no toca las tarjetas */
+.road[data-mode='track'] .road-machine {
+  z-index: 1;
+}
+/* La carretera nace del fondo bajo el título (fundido de 64 px), sin muñón redondeado suelto al principio; por
+   abajo el área de la máscara sobra para que la punta redondeada del final no se recorte */
+.road[data-mode='track'] .road-svg {
+  -webkit-mask: linear-gradient(to bottom, transparent 0, #000 64px) top / 100% calc(100% + 120px) no-repeat;
+  mask: linear-gradient(to bottom, transparent 0, #000 64px) top / 100% calc(100% + 120px) no-repeat;
+}
+.road[data-mode='track'] .road-stops {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Modo road (≥1080 px): sección fijada y carretera horizontal ---------- */
+.road[data-mode='road'] {
+  padding-top: 0;
+}
+.road[data-mode='road'] .road-pin {
+  position: relative;
+  max-width: none;
+  height: 100vh;
+  padding-left: max(2rem, calc((100% - var(--container-site)) / 2 + 2rem));
+  padding-right: 0;
+  grid-template-columns: clamp(22rem, 30vw, 36rem) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+/* Columna izquierda a todo el alto: insignia y título arriba (a la altura de la carretera), contador abajo */
+.road[data-mode='road'] .road-head {
+  position: relative;
+  top: auto;
+  z-index: 2;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: var(--pad-t, 5rem);
+  padding-bottom: 2.5rem;
+}
+.road[data-mode='road'] .road-head .road-progress {
+  margin-top: auto;
+}
+/* El título usa el tamaño de los H2 de la home (.h-section); en la columna estrecha solo se aprieta el interlineado */
+.road[data-mode='road'] .road-title {
+  line-height: 1.02;
+}
+.road[data-mode='road'] .road-progress {
+  display: block;
+}
+/* El escenario llega hasta debajo del pin (--exit-h): por ahí baja la carretera hasta la fila final */
+.road[data-mode='road'] .road-stage {
+  align-self: start;
+  height: calc(100vh + var(--exit-h, 0px));
+  overflow: clip;
+  /* Lo que sale por la izquierda se desvanece bajo la columna de texto (máscara, no una capa de color encima) */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 clamp(4rem, 12%, 11rem));
+  mask-image: linear-gradient(90deg, transparent, #000 clamp(4rem, 12%, 11rem));
+}
+/* Curvas de nivel del sistema (public/patterns/topo.svg), muy tenues, con parallax lento */
+.road[data-mode='road'] .road-bg {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 40vw);
+  background: rgb(248 249 249 / 0.07);
+  -webkit-mask-image: url('/patterns/topo.svg'), radial-gradient(70% 80% at 60% 40%, #000, transparent 85%);
+  mask-image: url('/patterns/topo.svg'), radial-gradient(70% 80% at 60% 40%, #000, transparent 85%);
+  -webkit-mask-size: 1800px auto, 100% 100%;
+  mask-size: 1800px auto, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.road[data-mode='road'] .road-world {
+  position: absolute;
+  left: 0;
+  top: var(--pad-t, 5rem);
+  height: var(--world-h, 80vh);
+  width: var(--world-w, 4000px);
+}
+.road[data-mode='road'] .road-stops {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+.road[data-mode='road'] .road-stop {
+  z-index: 2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw, 320px);
+}
+.road[data-mode] .road-stop:hover {
+  transform: translateY(-4px);
+}
+.road[data-mode='road'] .road-card {
+  display: block;
+}
+.road[data-mode='road'] .road-card__media {
+  aspect-ratio: 16 / 9.5;
+  min-height: 0;
+}
+.road[data-mode='road'] .road-card__body {
+  padding: calc(var(--cw) * 0.05) calc(var(--cw) * 0.055) calc(var(--cw) * 0.06);
+}
+.road[data-mode='road'] .road-card__title {
+  font-size: clamp(1.2rem, calc(var(--cw) * 0.064), 1.75rem);
+}
+.road[data-mode='road'] .road-card__text {
+  font-size: clamp(0.9375rem, calc(var(--cw) * 0.046), 1.0625rem);
+  line-height: 1.45;
+}
+/* Tarjeta en fila (foto a la izquierda) cuando el alto de la pantalla no da para la vertical */
+.road[data-mode='road'][data-cards='row'] .road-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+}
+.road[data-mode='road'][data-cards='row'] .road-card__media {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+.road[data-mode='road'][data-cards='row'] .road-card__body {
+  align-self: center;
+  padding: calc(var(--cw) * 0.045) calc(var(--cw) * 0.045) calc(var(--cw) * 0.05);
+}
+.road[data-mode='road'][data-cards='row'] .road-card__title {
+  font-size: clamp(1.15rem, calc(var(--cw) * 0.052), 1.6rem);
+}
+.road[data-mode='road'][data-cards='row'] .road-card__text {
+  font-size: clamp(0.9375rem, calc(var(--cw) * 0.036), 1.0625rem);
+}
+
+/* Parada atenuada: sigue legible y clicable; vuelve al 100 % al momento con el cursor o el foco */
+.road[data-mode] .road-stop.is-past {
+  opacity: 0.62;
+}
+.road[data-mode] .road-stop.is-past:hover,
+.road[data-mode] .road-stop.is-past:focus-within {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+/* Cierre en escritorio: la primera fila (--exit-h) es la franja por la que llega la carretera */
+/* Cierre en escritorio: misma rejilla que el pin (columna de texto + escenario) dentro del contenedor de la home.
+   La primera fila (--exit-h) es la franja por la que llega la carretera; debajo, párrafo y compactas en bloque. */
+.road[data-mode='road'] .road-more {
+  margin-top: 0;
+}
+.road[data-mode='road'] .road-more__grid {
+  grid-template-rows: var(--exit-h, 0px) auto;
+  align-items: start;
+}
+.road[data-mode='road'] .road-lead {
+  grid-column: 1;
+  grid-row: 2;
+}
+.road[data-mode='road'] .road-more__side {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Contador de la columna izquierda: número grande y el servicio activo debajo */
+.road-progress {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.road-progress__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.road-progress__count {
+  display: inline-flex;
+  overflow: hidden;
+  font-size: clamp(3.5rem, 5vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-paper);
+  padding-bottom: 0.04em;
+}
+.road-progress__count > span,
+.road-progress__name > span {
+  display: block;
+}
+.road-progress__total {
+  font-size: clamp(1rem, 1.2vw, 1.375rem);
+  color: rgb(248 249 249 / 0.6);
+}
+.road-progress__name {
+  margin-top: 0.6rem;
+  max-width: 22ch;
+  min-height: 2.5em;
+  overflow: clip;
+  font-size: clamp(1.05rem, 1.15vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgb(248 249 249 / 0.82);
+}
+.road-progress__bar {
+  position: relative;
+  display: block;
+  width: min(100%, 16rem);
+  height: 2px;
+  margin-top: 1.1rem;
+  background: rgb(248 249 249 / 0.18);
+  overflow: hidden;
+}
+.road-progress__bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+}

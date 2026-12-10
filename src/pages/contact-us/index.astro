@@ -2,6 +2,7 @@
 // Contacto. Texto de contenido/01-nucleo/contact-us.md. El formulario (EstimateForm, dentro de Contact) abre la
 // página; debajo va lo que el contenido añade: cómo funciona el presupuesto, qué pasa después, pago y horario.
 import { Icon } from 'astro-icon/components';
+import GoogleLogo from '../../components/GoogleLogo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/sections/Contact.astro';
 import Location from '../../components/sections/Location.astro';
@@ -13,7 +14,7 @@ import { pages } from '../../data/pages';
 
 const site = 'https://superior-striping.com';
 const pageUrl = `${site}/contact-us/`;
-const title = 'Contact Superior Striping | Free Asphalt Estimates - 4.9 on Google';
+const title = 'Contact Superior Striping | Free Asphalt Estimates';
 const description =
   'Request a free asphalt estimate. We call back within one business day and every job has a 2-year written warranty. Or call (208) 249-2183 today.';
 const ogTitle = 'Request a Free Asphalt Estimate | Superior Striping';
@@ -24,7 +25,7 @@ const dateModified = pages.find((p) => p.path === '/contact-us/')?.lastmod;
 const how = {
   title: 'How does the free estimate work?',
   paragraphs: [
-    'You send the form, call or text (208) 249-2183, or email estimates@superior-striping.com. Scott Mitchell, the owner, gets back to you within one business day and sets a time to walk your lot or driveway. On site we look at the cracks, the base and the traffic, measure the area and put a quote in writing. The estimate costs nothing and you are not committed to anything.',
+    'You send the form, call or text (208) 249-2183, or email estimates@superior-striping.com. Scott Mitchell, the owner, gets back to you within one business day and sets a time to walk your lot or driveway. On site we look at the cracks, the base and the traffic, measure the area and put a quote in writing. The estimate costs nothing and you are not committed to anything. If you want a ballpark first, see our <a class="text-link" href="/sealcoating-cost/">sealcoating cost</a> guide.',
     'If the asphalt is too far gone for sealcoating to help, we tell you during the walk and point you to patching or repaving.',
   ],
 };
@@ -100,7 +101,7 @@ const jsonLd = {
 ---
 
 <BaseLayout title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} namespace="contact" jsonLd={jsonLd}>
-  <div class="bg-concrete pt-24 md:pt-28">
+  <div class="bg-concrete pt-24 md:pt-28" data-header-light>
     <nav aria-label="Breadcrumb" class="site-container">
       <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-ink-muted">
         <li><a class="inline-flex min-h-10 items-center hover:text-ink" href="/">Home</a></li>
@@ -117,7 +118,7 @@ const jsonLd = {
     lead="Answer a few quick questions and we'll call you back within one business day to set a time to walk the lot. The estimate is free, you don't have to commit to anything, and every job has a 2-year written warranty."
   />
 
-  <Story id="how-it-works" title={how.title} paragraphs={how.paragraphs} />
+  <Story id="how-it-works" title={how.title} paragraphs={how.paragraphs} html />
 
   <Steps id="after-you-send" title={after.title} intro={after.intro} steps={after.steps}>
     {after.closing.map((p, i) => <p class:list={[i > 0 && 'mt-4']}>{p}</p>)}
@@ -156,12 +157,12 @@ const jsonLd = {
     </p>
     <p class="text-lg text-ink-soft" data-reveal>
       Not sure which service you need? Pick "Not sure yet" on the form, or read about <a class="text-link" href="/sealcoating/">asphalt sealcoating</a>,{' '}
-      <a class="text-link" href="/line-striping/">parking lot striping</a>, <a class="text-link" href="/crack-filling/">crack filling</a> and{' '}
+      <a class="text-link" href="/driveway-sealcoating/">driveway sealcoating</a>, <a class="text-link" href="/line-striping/">parking lot striping</a>, <a class="text-link" href="/crack-filling/">crack filling</a> and{' '}
       <a class="text-link" href="/asphalt-patching/">asphalt patching</a> first. If you manage several properties, our{' '}
       <a class="text-link" href="/parking-lot-maintenance/">parking lot maintenance</a> page explains how we plan the work across a year.
     </p>
     <p class="text-lg text-ink-soft" data-reveal>
-      Superior Striping has {biz.rating.value} stars from {biz.rating.count} reviews on Google. More on our{' '}
+      Superior Striping has {biz.rating.value} stars from {biz.rating.count} reviews on Google<GoogleLogo size={16} class="ml-1" />. More on our{' '}
       <a class="text-link" href="/reviews/">customer reviews</a> page.
     </p>
   </Story>

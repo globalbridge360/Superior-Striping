@@ -1,0 +1,94 @@
+---
+// Pinta bloques de src/data/page-content (párrafos, listas, tablas, cita, subtítulos) con los estilos del sitio.
+// Para el cuerpo de una sección que no necesita una pieza propia (Story, Duo, Steps lo reciben por slot).
+import { Icon } from 'astro-icon/components';
+import GoogleLogo from './GoogleLogo.astro';
+import type { Block } from '../data/page-content';
+
+interface Props {
+  blocks: Block[];
+  /** El primer párrafo va como entrada (.lead) */
+  lead?: boolean;
+  /** Las listas con enlaces a ciudades se pintan en dos columnas con un pin */
+  grid?: boolean;
+  /** Dentro de una sección asfalto (Steps/Compare tone="dark"): párrafos en papel al 80 % en vez de ink-soft */
+  tone?: 'light' | 'dark';
+}
+const { blocks, lead = false, grid = false, tone = 'light' } = Astro.props;
+const soft = tone === 'dark' ? 'text-paper/80' : 'text-ink-soft';
+const firstP = blocks.findIndex((b) => b.t === 'p');
+---
+
+<div class="space-y-5">
+  {
+    blocks.map((b, i) => {
+      // Atribución de una reseña de Google ("Nombre, 5 out of 5 stars on Google, mes"): lleva la G delante (§14)
+      if (b.t === 'p' && /^[^.<]{2,60}, \d out of 5 stars on Google\b/.test(b.text ?? ''))
+        return (
+          <p class:list={['flex items-start gap-2 text-sm', tone === 'dark' ? 'text-paper/70' : 'text-ink-muted']} data-reveal>
+            <GoogleLogo size={14} class="mt-[0.2rem] shrink-0" />
+            <span set:html={b.html} />
+          </p>
+        );
+      if (b.t === 'p') return <p class:list={['text-lg', soft, lead && i === firstP && 'lead']} data-reveal set:html={b.html} />;
+      if (b.t === 'h3' || b.t === 'h4') return <h3 class="h-card pt-4" data-reveal>{b.text}</h3>;
+      if (b.t === 'ul' && grid)
+        return (
+          <ul class="grid gap-x-8 sm:grid-cols-2">
+            {b.items.map((it) => (
+              <li class="flex items-center gap-3 border-t border-line py-3 text-lg" data-reveal>
+                <Icon name="ph:map-pin-bold" size={18} class="shrink-0 text-orange-deep" aria-hidden="true" />
+                <span set:html={it} />
+              </li>
+            ))}
+          </ul>
+        );
+      if (b.t === 'ul')
+        return (
+          <ul class="divide-y divide-line border-y border-line">
+            {b.items.map((it) => (
+              <li class="flex items-start gap-4 py-4" data-reveal>
+                <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-concrete text-orange-deep">
+                  <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+                </span>
+                <span class="text-lg" set:html={it} />
+              </li>
+            ))}
+          </ul>
+        );
+      if (b.t === 'ol')
+        return (
+          <ol class="divide-y divide-line border-y border-line">
+            {b.items.map((it, n) => (
+              <li class="flex items-start gap-4 py-4" data-reveal>
+                <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-paper" aria-hidden="true">{n + 1}</span>
+                <span class="text-lg" set:html={it} />
+              </li>
+            ))}
+          </ol>
+        );
+      if (b.t === 'quote')
+        return (
+          <blockquote class="border-l-4 border-orange pl-6 font-display text-[1.5rem] font-medium leading-snug md:text-[1.75rem]" data-reveal>
+            <p set:html={b.html} />
+          </blockquote>
+        );
+      if (b.t === 'table')
+        return (
+          <div class="overflow-x-auto rounded-[var(--radius-card)] border border-line bg-paper" data-reveal>
+            <table class="w-full text-left">
+              <thead>
+                <tr>{b.head.map((h) => <th scope="col" class="bg-concrete px-5 py-3 text-sm font-semibold text-ink-muted" set:html={h} />)}</tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {b.rows.map((r) => (
+                  <tr>{r.map((c, j) => (j === 0 ? <th scope="row" class="px-5 py-4 text-left font-semibold" set:html={c} /> : <td class="px-5 py-4 text-ink-soft" set:html={c} />))}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      return null;
+    })
+  }
+</div>

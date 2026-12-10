@@ -1,0 +1,143 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import SplitList from '../../components/sections/SplitList.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Duo from '../../components/sections/Duo.astro';
+import Mosaic from '../../components/sections/Mosaic.astro';
+import CaseIndex from '../../components/sections/CaseIndex.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Season from '../../components/sections/Season.astro';
+import { faqNode, BUSINESS_ID } from '../../data/schema';
+import { cities as cityList } from '../../data/site';
+import { images } from '../../data/images';
+import { caseItems, caseSectionTitle } from '../../data/service-cases';
+import {
+  meta, caseSlugs, hero, whatTheyDo, bollards, blocks, signs, when, howItWorks, includes, priceAndAudience, areas, work, faqTitle, faq, closing,
+} from '../../data/bollards-parking-blocks-signage';
+
+const site = 'https://superior-striping.com';
+const pageUrl = `${site}/bollards-parking-blocks-signage/`;
+
+// JSON-LD tal como lo define el archivo de contenido: el negocio se referencia por @id (se define completo en la home)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.schemaName,
+      description: meta.schemaDescription,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': BUSINESS_ID },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      inLanguage: 'en-US',
+      dateModified: meta.dateModified,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Bollards, Parking Blocks & Signs', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: meta.serviceName,
+      serviceType: meta.serviceName,
+      description: meta.serviceDescription,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: cityList.map((c) => ({ '@type': 'City', name: c.name, sameAs: c.wiki })),
+      url: pageUrl,
+    },
+    faqNode(faq, pageUrl),
+  ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="bollards-parking-blocks-signage" jsonLd={jsonLd}>
+  <PageHero
+    title={meta.h1}
+    lead={hero.lead}
+    aside={hero.aside}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Bollards, Parking Blocks & Signs' }]}
+    facts={hero.facts}
+    rating
+    image={images.svcBollards}
+    position="object-[50%_60%]"
+    estimate={{ service: 'Bollards and blocks' }}
+  />
+
+  <Story id="what-they-do" title={whatTheyDo.title} paragraphs={whatTheyDo.paragraphs} image={images.galAdaBollardsBlocks} surface="concrete" />
+
+  <SplitList id="bollards" title={bollards.title} intro={bollards.intro} items={bollards.items} image={images.galBollardsFence} reverse>
+    <p slot="before">{bollards.before[0]}</p>
+    <p slot="before">{bollards.before[1]}</p>
+    <p class="mt-8 text-lg text-ink-soft" data-reveal>{bollards.after}</p>
+  </SplitList>
+
+  {/* Momento propio: concreto o goma, lado a lado, sobre asfalto */}
+  <Compare id="blocks" title={blocks.title} intro={blocks.intro} columns={blocks.columns} rows={blocks.rows} after={blocks.after} emphasis={false} tone="dark" />
+
+  <Story id="signs" title={signs.title} paragraphs={signs.paragraphs} image={images.galParkingSign} reverse />
+
+  <SplitList id="when" title={when.title} intro={when.intro} items={when.items} image={images.galParkingBlocksRow} surface="concrete">
+    <p slot="before">{when.before[0]}</p>
+    <p class="mt-8 text-lg text-ink-soft" data-reveal set:html={when.after} />
+  </SplitList>
+
+  <Steps id="how-it-works" badge="Process" title={howItWorks.title} steps={howItWorks.steps}>
+    <p>{howItWorks.warranty}</p>
+  </Steps>
+
+  <Story id="includes" title={includes.title} paragraphs={[]} surface="paper">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        includes.items.map((it) => (
+          <li class="flex items-start gap-4 py-4" data-reveal>
+            <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-concrete text-orange-deep">
+              <Icon name="ph:check-bold" size={14} aria-hidden="true" />
+            </span>
+            <span class="text-lg">{it.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    {includes.after.map((p) => <p class="text-lg text-ink-soft" data-reveal>{p}</p>)}
+  </Story>
+
+  <Duo blocks={[priceAndAudience.cost, priceAndAudience.audience]} surface="concrete" />
+
+  <Story id="areas" title={areas.title} paragraphs={areas.paragraphs} surface="paper">
+    <div class="grid gap-x-10 gap-y-8 pt-4 sm:grid-cols-2">
+      {
+        areas.cities.map((c) => (
+          <div id={c.id} class="border-t border-line pt-6" data-reveal>
+            <h3 class="h-card max-w-[18ch]">{c.title}</h3>
+            <p class="mt-3 text-ink-soft" set:html={c.html} />
+          </div>
+        ))
+      }
+    </div>
+  </Story>
+
+  <Mosaic id="work" title={work.title} paragraphs={[]} images={[images.galBollardsWall, images.galBollardsTank, images.galBollardsRed]} surface="concrete">
+    <p class="lead text-ink-soft" data-reveal set:html={work.html} />
+  </Mosaic>
+
+  <CaseIndex id="cases" badge="Our work" title={caseSectionTitle} items={caseItems(caseSlugs)} tone="light" />
+
+  <Faq items={faq} title={faqTitle} intro="" link={null} />
+
+  <Season id="quote" title={closing.title} image={images.galParkingBlocks} showLogo={false} phone buttonLabel={closing.buttonLabel}>
+    <Fragment set:html={closing.html} />
+  </Season>
+
+  <p class="site-container pb-12 text-sm text-ink-muted">{closing.updated}</p>
+</BaseLayout>

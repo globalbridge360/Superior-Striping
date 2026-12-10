@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import GoogleLogo from '../../components/GoogleLogo.astro';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sections/PageHero.astro';
@@ -136,7 +137,7 @@ const xMark = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-c
     <Fragment slot="before">{often.before.map((p) => <p data-reveal>{p}</p>)}</Fragment>
   </SplitList>
 
-  <Compare id="cost" badge="Pricing" title={cost.title} intro={cost.intro} columns={cost.columns} rows={cost.rows} highlight={0} after={cost.after} />
+  <Compare id="cost" badge="Pricing" title={cost.title} intro={cost.intro} columns={cost.columns} rows={cost.rows} highlight={0} after={cost.after} html />
 
   <Season id="estimate" title={closing.title} image={images.seasonLot} showLogo={false} phone>
     Send the form, call or text (208) 249-2183, or email <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a> and tell us where the asphalt is and roughly how big it is. Scott Mitchell, the owner, calls back within one business day to set a time to walk the site. The estimate is free, and you get a written quote before any work is scheduled. <a class="text-link" href="/">Superior Striping</a> is family owned and veteran owned, licensed and insured, and has been sealing asphalt in the valley for more than nine years.
@@ -146,13 +147,13 @@ const xMark = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-c
     <p class="text-lg text-ink-soft" data-reveal>
       On a commercial property the questions are about closures, tenants and getting the stall lines back. Our <a class="text-link" href="/parking-lot-sealcoating/">commercial parking lot sealcoating</a> page is written for owners and property managers, and sealing is usually one line in a larger <a class="text-link" href="/parking-lot-maintenance/">parking lot maintenance</a> plan. Sealer covers the old paint, so <a class="text-link" href="/line-striping/">parking lot striping</a> follows at least 24 hours after the final coat. Owners in Boise can go straight to <a class="text-link" href="/boise-idaho/sealcoating/">sealcoating in Boise</a>.
     </p>
-    <p class="text-lg text-ink-soft" data-reveal>{audience.house}</p>
+    <p class="text-lg text-ink-soft" data-reveal set:html={audience.house} />
     <p class="text-lg text-ink-soft" data-reveal>
       One recent commercial job: the lot at <a class="text-link" href="/case-studies/eagle-forest-products-sealcoating-striping/">Eagle Forest Products</a> in Eagle needed its cracks sealed, the surface sealcoated and its markings repainted. We filled the cracks with hot rubber, sealed about 11,022 square feet with two coats and restriped the lot to its existing layout. Our <a class="text-link" href="/case-studies/">case studies</a> have more jobs.
     </p>
     <figure class="rounded-[var(--radius-card)] bg-paper p-6" data-reveal>
       <blockquote class="font-display text-[1.375rem] font-medium leading-tight">"{audience.review.quote}"</blockquote>
-      <figcaption class="mt-4 text-sm text-ink-muted">{audience.review.source}</figcaption>
+      <figcaption class="mt-4 flex items-center gap-2 text-sm text-ink-muted"><GoogleLogo size={14} />{audience.review.source}</figcaption>
     </figure>
   </Story>
 

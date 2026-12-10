@@ -82,5 +82,9 @@ import { site, cta } from '../data/site';
     :global(body) {
       padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     }
+    /* y que un elemento enfocado con Tab no quede debajo de la barra */
+    :global(html) {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
 </style>

@@ -1,0 +1,133 @@
+---
+// Plantilla de las páginas de ciudad y de ciudad × servicio. Todo sale de una entrada de src/data/city-pages.ts:
+// el texto literal (JSON importado de contenido/03-ciudades) y la composición de esa página (`pieces`).
+// Esqueleto fijo: PageHero con el formulario compacto (ciudad, y servicio en ciudad × servicio, ya marcados)
+// → bandas de prosa → trabajos (la sección asfalto) → … → Faq → cierre. Lo que varía por página está en los datos:
+// foto del hero, qué secciones llevan foto o ilustración y cómo se agrupan, casos por servicio, vecinas o no.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../sections/PageHero.astro';
+import Steps from '../sections/Steps.astro';
+import Faq from '../sections/Faq.astro';
+import CityBand from './CityBand.astro';
+import CityJobs from './CityJobs.astro';
+import CityNearby from './CityNearby.astro';
+import CityClose from './CityClose.astro';
+import Blocks from './Blocks.astro';
+import { cities } from '../../data/site';
+import { cityPhotos } from '../../data/city-photos';
+import { bbbProfile, caseCards, type Block, type CityPageConfig } from '../../data/city-pages';
+
+interface Props {
+  page: CityPageConfig;
+}
+const { page } = Astro.props;
+const { data, city, hero, pieces } = page;
+
+// "ciudades-cercanas-y-cta" trae dos H2 (vecinas y cierre): se parte en dos secciones para componerlas por separado
+const sections = data.sections.flatMap((s) => {
+  if (s.name !== 'ciudades-cercanas-y-cta') return [s];
+  const at = s.blocks.findIndex((b, i) => i > 0 && b.type === 'h2');
+  return [
+    { name: s.name, blocks: s.blocks.slice(0, at) },
+    { name: 'cta', blocks: s.blocks.slice(at) },
+  ];
+});
+const section = (name: string) => {
+  const s = sections.find((x) => x.name === name);
+  if (!s) throw new Error(`${data.url}: falta la sección "${name}" en el contenido`);
+  return s.blocks;
+};
+
+// La composición sigue el orden del contenido: si el archivo reordena secciones, el build falla aquí
+const used = pieces.flatMap((p) =>
+  p.kind === 'band' ? p.items.map((i) => i.section) : p.kind === 'jobs' ? [p.section, p.reviews] : p.kind === 'faq' ? ['faq'] : [p.section],
+);
+const expected = sections.map((s) => s.name).filter((n) => n !== 'hero');
+if (used.join() !== expected.join()) {
+  throw new Error(`${data.url}: la composición no sigue el contenido.\n  contenido: ${expected.join(', ')}\n  piezas:    ${used.join(', ')}`);
+}
+
+// Hero. Contenido: [valoración de Google] [promesa] [botón + teléfono + horario] [comprobaciones].
+// La valoración la pinta PageHero (`rating` + `ratingFirst`, encima del H1, enlazada al perfil), una sola vez;
+// el botón lo sustituye el formulario; lo que sigue al teléfono pasa a `aside`; las comprobaciones, a `facts`.
+const heroBlocks = section('hero');
+const isRating = (b: Block) => b.type === 'p' && /^Rated [\d.]+ stars from \d+ reviews on Google\.?$/.test(b.text);
+const leadBlock = heroBlocks.find((b) => b.type === 'p' && !isRating(b)) as Extract<Block, { type: 'p' }>;
+const btn = heroBlocks.find((b) => b.type === 'btn') as Extract<Block, { type: 'btn' }> | undefined;
+const aside = btn?.after
+  .replace(/^or call <a [^>]*>[^<]*<\/a>\.?\s*/i, '')
+  .replace(/^<a href="tel:[^>]*>[^<]*<\/a>\s*/i, '')
+  .replace(/<[^>]+>/g, '')
+  .trim();
+const checks = (heroBlocks.find((b) => b.type === 'ul') as Extract<Block, { type: 'ul' }> | undefined)?.items ?? [];
+const facts = checks
+  .map((h) => h.replace(/<[^>]+>/g, '').trim())
+  .map((t) => (/^BBB Accredited/.test(t) ? { label: t, href: bbbProfile } : t));
+
+const cityHref = cities.find((c) => c.name === city)?.href;
+const crumbHref: Record<string, string> = { Home: '/', 'Areas We Serve': '/areas-we-serve/', [city]: cityHref ?? '/' };
+const crumbs = data.crumbs.map((label, i) => (i < data.crumbs.length - 1 ? { label, href: crumbHref[label] } : { label }));
+
+const photo = cityPhotos[city];
+const heroImage = hero.image ?? photo.image;
+const credit = hero.image ? undefined : (photo.credit ?? undefined);
+
+// Casos: por servicio, sin repetir, en el orden de `cases`
+const caseList = [...new Set(Object.values(page.cases).flat())].map((slug) => {
+  const c = caseCards[slug];
+  if (!c) throw new Error(`${data.url}: caso desconocido "${slug}"`);
+  return c;
+});
+
+const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const faqTitle = (section('faq').find((b) => b.type === 'h2') as Extract<Block, { type: 'h2' }>).text;
+
+const stepsData = (name: string) => {
+  const blocks = section(name);
+  const h2 = blocks.find((b) => b.type === 'h2') as Extract<Block, { type: 'h2' }>;
+  const intro = blocks.find((b) => b.type === 'p') as Extract<Block, { type: 'p' }>;
+  const olAt = blocks.findIndex((b) => b.type === 'ol');
+  const ol = blocks[olAt] as Extract<Block, { type: 'ol' }>;
+  return { title: h2.text, intro: intro.text, steps: ol.items.map((html) => ({ html })), rest: blocks.slice(olAt + 1) };
+};
+---
+
+<BaseLayout title={data.title} description={data.description} ogTitle={data.ogTitle} ogDescription={data.ogDescription} namespace={page.namespace} jsonLd={data.schema}>
+  <PageHero
+    title={data.h1}
+    crumbs={crumbs}
+    rating
+    ratingFirst
+    facts={facts}
+    image={heroImage}
+    position={hero.position}
+    scenic={hero.scenic}
+    credit={credit}
+    aside={aside || undefined}
+    estimate={{ city, ...(hero.service ? { service: hero.service } : {}) }}
+  >
+    <Fragment slot="lead" set:html={leadBlock.html} />
+  </PageHero>
+
+  {
+    pieces.map((p) => {
+      if (p.kind === 'band') return <CityBand surface={p.surface} badge={p.badge} items={p.items.map((it) => ({ ...it, blocks: section(it.section) }))} />;
+      if (p.kind === 'jobs') return <CityJobs id={p.section} blocks={section(p.section)} reviews={section(p.reviews)} cases={caseList} photos={p.photos} />;
+      if (p.kind === 'steps') {
+        const s = stepsData(p.section);
+        return (
+          <Steps id={p.section} badge="How it works" title={s.title} intro={s.intro} steps={s.steps}>
+            <Blocks blocks={s.rest} />
+          </Steps>
+        );
+      }
+      if (p.kind === 'faq') return <Faq items={data.faq} title={faqTitle} intro="" link={null} titleSize={faqTitle.split(' ').length > 5 ? 'sub' : 'section'} />;
+      if (p.kind === 'nearby') return <CityNearby id={p.section} blocks={section(p.section)} />;
+      if (p.kind === 'close') return <CityClose id={p.section} blocks={section(p.section)} />;
+      return null;
+    })
+  }
+
+  <p class="site-container pb-12 text-sm text-ink-muted">Updated {updated}</p>
+</BaseLayout>

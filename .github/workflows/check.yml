@@ -1,0 +1,67 @@
+# Puerta antes de desplegar: build + comprobaciones estáticas sobre dist/ en cada push y PR,
+# y los tests de navegador (Playwright) como job aparte sobre el mismo dist/.
+#
+# Las comprobaciones de cobertura leen ../rediseno/sitemap-final.csv y ../contenido/_guia/manifest.json, que viven
+# fuera de sitio/. Si el repositorio solo contiene sitio/, esos dos archivos tienen que estar en el checkout
+# (ver README, "Tests"); si no, check-coverage falla diciendo qué archivo falta.
+name: check
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Build y comprobaciones estáticas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build + checks (npm run check)
+        run: npm run check
+      - name: Guardar dist/ para los tests de navegador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 3
+
+  browser:
+    name: Tests de navegador (Playwright)
+    runs-on: ubuntu-latest
+    needs: static
+    # Corre aunque falle alguna comprobación estática, siempre que el build haya dejado dist/
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Instalar Chromium de Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Tests de navegador
+        run: npm run test:browser
+      - name: Informe de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

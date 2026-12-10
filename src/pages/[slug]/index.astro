@@ -36,8 +36,11 @@ const cardImage = postImage(d.image) ?? heroImage;
 
 const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
 const businessImg = await getImage({ src: images.heroPoster.src, width: 1600, format: 'jpg' });
-const postImg = cardImage ? await getImage({ src: cardImage.src, width: Math.min(1600, cardImage.src.width), format: 'jpg' }) : undefined;
-const pageName = d.title.replace(/\s*\|\s*Superior Striping$/, '');
+// Imagen del post para el JSON-LD: 1200 px de ancho (lo que pide Google para Article) y nunca más de 1600 de alto
+const postImgWidth = cardImage ? Math.min(cardImage.src.width, 1200, Math.round((1600 * cardImage.src.width) / cardImage.src.height)) : 0;
+const postImg = cardImage ? await getImage({ src: cardImage.src, width: postImgWidth, format: 'jpg' }) : undefined;
+// WebPage.name = <title> completo (03-schema-base.md)
+const pageName = d.title;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -76,7 +79,11 @@ const jsonLd = {
       dateModified: d.updated,
       articleSection: d.topicLabel,
       inLanguage: 'en-US',
-      ...(postImg && cardImage ? { image: { '@type': 'ImageObject', url: new URL(postImg.src, site).toString(), caption: cardImage.description } } : {}),
+      // Sin foto propia, la imagen Open Graph del sitio (Google pide image en BlogPosting)
+      image:
+        postImg && cardImage
+          ? { '@type': 'ImageObject', url: new URL(postImg.src, site).toString(), caption: cardImage.description }
+          : { '@type': 'ImageObject', url: `${site}/og/superior-striping-og.jpg` },
     },
     ...(d.faq ? [faqNode(d.faq.items, pageUrl)] : []),
   ],

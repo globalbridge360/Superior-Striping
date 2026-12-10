@@ -3,7 +3,7 @@
 export const homeFaq = [
   {
     q: 'How much does parking lot sealcoating cost in Nampa and the Treasure Valley?',
-    a: 'About $0.25 per square foot is a fair ballpark for sealcoating, against roughly $3 for an overlay and $4 for a full repave. The number moves with how dirty the surface is and how many cracks need filling. Every job is quoted on site, and the estimate is free.',
+    a: 'Sealcoating runs from about $0.25 to $1.50 per square foot, against roughly $3 for an overlay and $4 for a full repave. Where a lot lands depends on how dirty the surface is and how many cracks need filling, because that prep is most of the work. Every job is quoted on site, and the estimate is free.',
   },
   {
     q: 'How often should an asphalt parking lot in the Treasure Valley be sealcoated?',

@@ -1,7 +1,16 @@
 // Contenido de /gallery/ (contenido/01-nucleo/gallery.md). El texto va literal.
 // Cada foto sale del catálogo `images.ts`: su `alt` es el alt y su `description` es el pie visible.
 // `size` solo se indica cuando el tamaño automático (según proporción y resolución) no conviene.
+import { getImage } from 'astro:assets';
 import { images, type SiteImage } from './images';
+
+/** Versión grande de una foto de la galería (el enlace de cada foto y el contentUrl de su ImageObject): WebP que
+ *  cabe en 1600 × 1600, así una foto vertical no pasa de 1600 px de alto. Un solo archivo para los dos usos. */
+export const galleryFull = (image: SiteImage) => {
+  const { width: w, height: h } = image.src;
+  const width = Math.min(w, w >= h ? 1600 : Math.round((1600 * w) / h));
+  return getImage({ src: image.src, width, format: 'webp', quality: 72 });
+};
 
 export type GallerySize = 'std' | 'tall' | 'wide' | 'big';
 
@@ -35,7 +44,7 @@ export const groups: GalleryGroup[] = [
     label: 'Sealcoating',
     title: 'Sealcoating photos',
     intro:
-      'Two coats on every job. The edges are cut in by brush where the asphalt meets concrete, and the rest is sprayed. See how we handle <a class="text-link" href="/sealcoating/">asphalt sealcoating</a> and <a class="text-link" href="/parking-lot-sealcoating/">parking lot sealcoating</a> for commercial lots.',
+      'Two coats on every job. The edges are cut in by brush where the asphalt meets concrete, and the rest is sprayed. See how we handle <a class="text-link" href="/sealcoating/">asphalt sealcoating</a> and <a class="text-link" href="/parking-lot-sealcoating/">parking lot sealcoating</a> for commercial lots, and <a class="text-link" href="/driveway-sealcoating/">driveway sealcoating</a> for homes.',
     items: [
       i(images.svcSealcoating),
       i(images.sealcoatCrew),
@@ -122,7 +131,7 @@ export const groups: GalleryGroup[] = [
     label: 'Paving',
     title: 'Asphalt paving photos',
     intro:
-      'We pave with our own equipment. These photos show driveways and commercial lots being graded, paved and compacted, including work in Twin Falls. One driveway is written up step by step: <a class="text-link" href="/case-studies/asphalt-driveway-paving-caldwell/">asphalt driveway paving in Caldwell</a>.',
+      '<a class="text-link" href="/asphalt-paving/">We pave with our own equipment</a>. These photos show driveways and commercial lots being graded, paved and compacted, including work in Twin Falls. One driveway is written up step by step: <a class="text-link" href="/case-studies/asphalt-driveway-paving-caldwell/">asphalt driveway paving in Caldwell</a>.',
     items: [
       i(images.galPavePaver),
       i(images.galPaveCrew),

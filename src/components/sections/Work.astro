@@ -7,6 +7,13 @@ import Media from '../Media.astro';
 import { images } from '../../data/images';
 
 // Los cinco casos publicados, en el orden de contenido/01-nucleo/home.md. Cada tarjeta lleva una foto de ese trabajo.
+// tone: 'asphalt' (por defecto, la home actual) o 'light' (fondo papel, para cuando Services pase a ser la carretera)
+interface Props {
+  tone?: 'asphalt' | 'light';
+}
+const { tone = 'asphalt' } = Astro.props;
+const dark = tone === 'asphalt';
+
 const slides: { title: string; tag: string; place: string; href: string; image: (typeof images)[keyof typeof images]; pos?: string }[] = [
   { title: 'Vision Bioenergy Oilseeds', tag: 'Asphalt maintenance', place: 'Nampa', href: '/case-studies/vision-bioenergy-asphalt-maintenance-nampa/', image: images.galSealVisionSqueegee },
   { title: 'Eagle Forest Products', tag: 'Sealcoating and striping', place: 'Eagle', href: '/case-studies/eagle-forest-products-sealcoating-striping/', image: images.caseEagle },
@@ -16,12 +23,12 @@ const slides: { title: string; tag: string; place: string; href: string; image: 
 ];
 ---
 
-<section class="section-y overflow-hidden bg-asphalt text-paper" aria-labelledby="work-title" data-work>
+<section class:list={['work section-y overflow-hidden', dark ? 'bg-asphalt text-paper' : 'bg-paper text-ink']} data-tone={tone} aria-labelledby="work-title" data-work>
   <div class="site-container">
     <div class="flex flex-col items-start gap-6">
-      <Badge tone="dark">Our work</Badge>
+      <Badge tone={dark ? 'dark' : 'light'}>Our work</Badge>
       <h2 id="work-title" class="h-section max-w-[18ch]" data-split>Recent asphalt projects in Nampa, Boise, Eagle and Caldwell</h2>
-      <p class="lead max-w-[36rem] text-paper/80" data-reveal>These are jobs we have finished, with the scope as it was done.</p>
+      <p class:list={['lead max-w-[36rem]', dark ? 'text-paper/80' : 'text-ink-soft']} data-reveal>These are jobs we have finished, with the scope as it was done.</p>
     </div>
   </div>
 
@@ -41,9 +48,9 @@ const slides: { title: string; tag: string; place: string; href: string; image: 
               <span class="flex items-end justify-between gap-4 px-1 pb-1 pt-5">
                 <span>
                   <span class="block font-display text-[1.375rem] font-medium leading-tight md:text-[1.75rem]">{s.title}</span>
-                  <span class="mt-1 block text-sm text-paper/60">{s.place}, Idaho</span>
+                  <span class:list={['mt-1 block text-sm', dark ? 'text-paper/60' : 'text-ink-muted']}>{s.place}, Idaho</span>
                 </span>
-                <span class="shrink-0 text-right text-sm text-paper/80 md:text-base">{s.tag}</span>
+                <span class:list={['shrink-0 text-right text-sm md:text-base', dark ? 'text-paper/80' : 'text-ink-soft']}>{s.tag}</span>
               </span>
             </a>
             <span class="work-shade" data-work-shade aria-hidden="true"></span>
@@ -63,8 +70,8 @@ const slides: { title: string; tag: string; place: string; href: string; image: 
   </div>
 
   <div class="site-container mt-28 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 md:mt-14">
-    <a class="link-arrow text-paper" href="/case-studies/">See every case study</a>
-    <a class="link-arrow text-paper" href="/gallery/">Browse the project gallery</a>
+    <a class:list={['link-arrow', dark ? 'text-paper' : 'text-ink']} href="/case-studies/">See every case study</a>
+    <a class:list={['link-arrow', dark ? 'text-paper' : 'text-ink']} href="/gallery/">Browse the project gallery</a>
   </div>
 </section>
 
@@ -145,6 +152,22 @@ const slides: { title: string; tag: string; place: string; href: string; image: 
   }
   .work-arrow:hover {
     background: var(--color-orange);
+  }
+  /* Variante clara: tarjeta y velo de las vecinas en tonos de papel, flechas oscuras */
+  .work[data-tone='light'] .work-card {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .work[data-tone='light'] .work-shade {
+    background: linear-gradient(90deg, rgb(248 249 249 / 0.9), rgb(248 249 249 / 0.55));
+  }
+  .work[data-tone='light'] .work-arrow {
+    background: var(--color-asphalt);
+    color: var(--color-paper);
+  }
+  .work[data-tone='light'] .work-arrow:hover {
+    background: var(--color-orange);
+    color: var(--color-asphalt);
   }
   .work-arrow:active {
     transform: scale(0.94);

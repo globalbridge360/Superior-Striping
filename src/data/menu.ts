@@ -7,6 +7,7 @@ import { cityCards } from './areas-we-serve';
 import { cityPhotos } from './city-photos';
 import { caseStudies, casePath, caseCover } from './case-studies';
 import { site, services } from './site';
+import { thumb } from './menu-thumbs';
 
 // Rutas de las páginas que genera src/pages (más los posts del blog, que no van en el menú)
 const pageFiles = Object.keys(import.meta.glob('/src/pages/**/index.astro'));
@@ -39,6 +40,7 @@ const serviceImages: Record<string, { image: SiteImage; position?: string }> = {
   '/line-striping/': { image: images.galStripeArrow },
   '/crack-filling/': { image: images.svcCrack },
   '/asphalt-patching/': { image: images.svcPatching },
+  '/asphalt-paving/': { image: images.galPaveCaldwellGrading },
   '/bollards-parking-blocks-signage/': { image: images.svcBollards },
   '/rock-hauling/': { image: images.galDumpTruck },
   '/gravel-driveway-repair/': { image: images.galGravelDriveway },
@@ -46,13 +48,13 @@ const serviceImages: Record<string, { image: SiteImage; position?: string }> = {
 
 export const serviceTiles: MenuTile[] = services
   .filter((s) => pageExists(s.href) && serviceImages[s.href])
-  .map((s) => ({ label: s.name, href: s.href, ...serviceImages[s.href] }));
+  .map((s) => ({ label: s.name, href: s.href, ...serviceImages[s.href], image: thumb(serviceImages[s.href].image) }));
 
 export const maintenanceCard = {
   label: 'Parking lot maintenance',
   text: 'One plan for sealcoating, striping, crack filling and repairs on commercial lots.',
   href: '/parking-lot-maintenance/',
-  image: images.segRetail,
+  image: thumb(images.segRetail),
 };
 
 /* ---------- Areas: tarjeta destacada y ciudades ---------- */
@@ -60,7 +62,7 @@ export const areasCard = {
   label: 'Areas we serve',
   text: 'Seven cities in Ada and Canyon counties, from our shop in Nampa',
   href: '/areas-we-serve/',
-  image: images.seasonLot,
+  image: thumb(images.seasonLot),
 };
 
 // Una ciudad sin página propia lleva a su tarjeta en /areas-we-serve/
@@ -69,7 +71,7 @@ export const cityRows: MenuRow[] = cityCards.map((c) => ({
   text: c.href === '/' ? `${c.meta}, home base` : c.meta,
   href: pageExists(c.href) ? c.href : '/areas-we-serve/#cities',
   // Foto de paisaje de la ciudad; si no hay, la de un trabajo allí o la ilustración
-  image: cityPhotos[c.name]?.image ?? c.image,
+  image: thumb(cityPhotos[c.name]?.image ?? c.image),
   art: cityPhotos[c.name] || c.image ? undefined : c.art,
 }));
 
@@ -79,18 +81,18 @@ export const projectsCard = {
   label: 'Case studies',
   text: 'Real jobs, with the photos and what we did on each one',
   href: '/case-studies/',
-  image: (firstCase && caseCover(firstCase)) || images.caseEagle,
+  image: thumb((firstCase && caseCover(firstCase)) || images.caseEagle),
 };
 
 export const caseRows: MenuRow[] = caseStudies.slice(0, 3).map((c) => ({
   label: c.title.replace(/ in (Nampa|Boise|Caldwell|Eagle|Meridian)$/, ''),
   text: c.city,
   href: casePath(c),
-  image: caseCover(c),
+  image: thumb(caseCover(c)),
 }));
 
 export const moreRows: MenuRow[] = [
-  { label: 'Gallery', text: 'Photos from lots and driveways we worked on', href: '/gallery/', image: images.galStripeLargeLot },
+  { label: 'Gallery', text: 'Photos from lots and driveways we worked on', href: '/gallery/', image: thumb(images.galStripeLargeLot) },
   // Sin página de reseñas todavía: lleva al perfil de Google
   {
     label: 'Reviews',
@@ -98,7 +100,7 @@ export const moreRows: MenuRow[] = [
     href: pageExists('/reviews/') ? '/reviews/' : site.googleProfileUrl,
     icon: 'logos:google-icon',
   },
-  { label: 'Guides & tips', text: 'Answers on sealcoating, striping and repairs', href: '/blog/', image: images.blogStriper },
+  { label: 'Guides & tips', text: 'Answers on sealcoating, striping and repairs', href: '/blog/', image: thumb(images.blogStriper) },
 ].filter((r) => r.href.startsWith('http') || pageExists(r.href));
 
 /* ---------- Barra superior y menú móvil ---------- */

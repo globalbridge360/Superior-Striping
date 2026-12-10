@@ -20,25 +20,35 @@ interface Props {
   id: string;
   badge?: string;
   title: string;
-  /** 3 a 7 ítems; el primero es el destacado */
+  /** 3 a 7 ítems; el primero es el destacado (con 1 o 2, los casos de una página de servicio) */
   items: Item[];
+  /** `dark` (por defecto) es la sección asfalto de la página; `light` la pone sobre concreto, con las mismas tarjetas */
+  tone?: 'dark' | 'light';
 }
-const { id, badge, title, items } = Astro.props;
-const [lead, ...rest] = items;
+const { id, badge, title, items, tone = 'dark' } = Astro.props;
+const dark = tone === 'dark';
+// Un enlace de la línea de servicios que apunta a la página actual se queda en texto (sin autoenlace)
+const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const unlinkSelf = (html: string) => html.replace(/<a\b[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, (m, href, label) => (href === here ? label : m));
+const [lead, ...rest] = items.map((it) => ({ ...it, meta: unlinkSelf(it.meta) }));
 // Filas de dos con anchos alternos: ancha + estrecha, estrecha + ancha
 const span = (i: number) => (i % 4 === 0 || i % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5');
+// Con un solo caso tras el destacado (páginas de servicio con dos casos) no queda media fila vacía: va a todo el
+// ancho, en horizontal y con la foto a la derecha.
+const solo = rest.length === 1;
 ---
 
-<section class="section-y bg-asphalt text-paper" aria-labelledby={`${id}-title`}>
+<section class:list={['section-y', dark ? 'bg-asphalt text-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
   <div class="site-container">
-    {badge && <Badge tone="dark">{badge}</Badge>}
+    {badge && <Badge tone={dark ? 'dark' : 'light'}>{badge}</Badge>}
     <h2 id={`${id}-title`} class:list={['h-section max-w-[12ch]', badge && 'mt-5']} data-split>{title}</h2>
 
     <ol class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
-      <li class="group relative grid overflow-hidden rounded-[1.5rem] bg-paper lg:col-span-12 lg:grid-cols-[1fr_1.1fr]" data-reveal>
+      <li class:list={['group relative grid overflow-hidden rounded-[1.5rem] bg-paper lg:col-span-12 lg:grid-cols-[1fr_1.1fr]', !dark && 'border border-line']} data-reveal>
+        {/* En escritorio la foto llena la altura del texto (picture absoluto): una foto vertical no estira la tarjeta */}
         {
           lead.image ? (
-            <Media image={lead.image} class="aspect-[4/3] lg:aspect-auto lg:min-h-[26rem]" sizes="(min-width: 1024px) 46vw, 100vw" widths={[480, 800, 1000]} />
+            <Media image={lead.image} class="relative aspect-[4/3] lg:aspect-auto lg:min-h-[26rem] lg:[&_picture]:absolute lg:[&_picture]:inset-0" sizes="(min-width: 1024px) 46vw, 100vw" widths={[480, 800, 1000]} />
           ) : (
             lead.measure && (
               <p class="flex flex-col justify-between gap-10 bg-concrete p-7 md:p-10 lg:p-12">
@@ -71,11 +81,11 @@ const span = (i: number) => (i % 4 === 0 || i % 4 === 3 ? 'lg:col-span-7' : 'lg:
 
       {
         rest.map((it, i) => (
-          <li class:list={['group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-paper', span(i)]} data-reveal>
+          <li class:list={['group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-paper', !dark && 'border border-line', solo ? 'lg:col-span-12 lg:grid lg:grid-cols-[1.1fr_1fr]' : span(i)]} data-reveal>
             {it.image ? (
               <Media
                 image={it.image}
-                class="aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-[19rem]"
+                class={`relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto ${solo ? 'lg:order-last lg:min-h-[19rem] lg:[&_picture]:absolute lg:[&_picture]:inset-0' : 'lg:h-[19rem]'}`}
                 imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 widths={[480, 800, 1000]}

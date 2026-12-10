@@ -1,5 +1,5 @@
 ---
-// Imagen de contenido: siempre <figure> + <picture> (AVIF, WebP, JPG) + alt + descripción.
+// Imagen de contenido: siempre <figure> + <picture> (AVIF y WebP; el <img> de respaldo es el WebP mayor) + alt + descripción.
 // La descripción va en <figcaption>; `caption="hidden"` la deja solo para lectores de pantalla
 // cuando el diseño no tiene sitio visible (p. ej. fondos de tarjeta con texto propio).
 import { Picture } from 'astro:assets';
@@ -15,8 +15,11 @@ interface Props {
   captionClass?: string;
   priority?: boolean;
   parallax?: boolean;
-  /** png para recortes con transparencia */
-  fallbackFormat?: 'jpg' | 'png';
+  /** Formato del <img> de respaldo. WebP por defecto: es el mismo archivo que la mayor <source> WebP, así que no
+   *  añade otro a dist/. `png` para recortes con transparencia si hiciera falta un respaldo sin pérdida. */
+  fallbackFormat?: 'webp' | 'jpg' | 'png';
+  /** Calidad de codificación (64 por defecto). Más baja solo para fotos tapadas por un velo oscuro (footer) */
+  quality?: number;
 }
 
 const {
@@ -29,11 +32,14 @@ const {
   captionClass = '',
   priority = false,
   parallax = false,
-  fallbackFormat = 'jpg',
+  fallbackFormat = 'webp',
+  quality = 64,
 } = Astro.props;
 
 const usable = widths.filter((w) => w <= image.src.width);
 const finalWidths = usable.length ? usable : [image.src.width];
+// El <img src> de respaldo se pide al mayor ancho del srcset, no a las dimensiones del original
+// (sin `width`, Astro lo emite al tamaño completo de la foto: 2–4 MB en JPG o PNG).
 ---
 
 <figure class:list={['media-fill overflow-hidden', !/\b(absolute|fixed|sticky)\b/.test(className) && 'relative', className]}>
@@ -41,10 +47,11 @@ const finalWidths = usable.length ? usable : [image.src.width];
     src={image.src}
     alt={image.alt}
     widths={finalWidths}
+    width={Math.max(...finalWidths)}
     sizes={sizes}
     formats={['avif', 'webp']}
     fallbackFormat={fallbackFormat}
-    quality={64}
+    quality={quality}
     loading={priority ? 'eager' : 'lazy'}
     decoding={priority ? 'sync' : 'async'}
     fetchpriority={priority ? 'high' : 'auto'}

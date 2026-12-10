@@ -1,0 +1,14 @@
+---
+// Sello oficial BBB enlazado al perfil: mismo sello, enlace y alt que en Recognition.astro (home).
+import { bbbProfile as BBB_PROFILE } from '../../data/city-pages';
+const BBB_SEAL = 'https://seal-alaskaoregonwesternwashington.bbb.org/seals/blue-seal-150-110-bbb-1000199970.png';
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<a href={BBB_PROFILE} target="_blank" rel="nofollow noopener" class:list={['inline-block rounded-xl bg-[#fff] p-2 ring-1 ring-line transition-transform hover:-translate-y-0.5', cls]}>
+  <img src={BBB_SEAL} width="150" height="110" loading="lazy" decoding="async" alt="Superior Striping, LLC BBB Business Review: BBB Accredited Business, A+ rating" class="h-[72px] w-auto" />
+  <span class="sr-only">(opens the BBB profile in a new tab)</span>
+</a>

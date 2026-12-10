@@ -45,13 +45,18 @@ export const cities = [
 export const services = [
   { name: 'Parking lot sealcoating', href: '/parking-lot-sealcoating/' },
   { name: 'Asphalt sealcoating', href: '/sealcoating/' },
+  { name: 'Driveway sealcoating', href: '/driveway-sealcoating/' },
   { name: 'Parking lot striping', href: '/line-striping/' },
   { name: 'Asphalt crack filling', href: '/crack-filling/' },
   { name: 'Asphalt repair & patching', href: '/asphalt-patching/' },
+  { name: 'Asphalt paving and overlays', href: '/asphalt-paving/' },
   { name: 'Bollards & parking blocks', href: '/bollards-parking-blocks-signage/' },
   { name: 'Rock hauling', href: '/rock-hauling/' },
   { name: 'Gravel driveway repair', href: '/gravel-driveway-repair/' },
 ] as const;
+
+// Enlaces del footer que no son un servicio: van al pie de la columna Services, tras la página de mantenimiento
+export const serviceGuides = [{ name: 'Sealcoating cost', href: '/sealcoating-cost/' }] as const;
 
 export const nav = [
   { label: 'Services', href: '/sealcoating/' },

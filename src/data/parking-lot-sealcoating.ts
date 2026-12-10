@@ -8,7 +8,7 @@ import { images } from './images';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Commercial Parking Lot Sealcoating | 4.9 on Google - Superior Striping',
+  title: 'Commercial Parking Lot Sealcoating | Superior Striping',
   description:
     'We seal most commercial lots in 1 to 2 days, in phases if yours has to stay open. Crack filling first, 2-year written warranty. Get a free estimate.',
   h1: 'Commercial Parking Lot Sealcoating',
@@ -117,15 +117,16 @@ export const sealer = {
 export const cost = {
   title: 'How much does parking lot sealcoating cost in Idaho?',
   intro:
-    'Parking lot sealcoating runs about $0.25 per square foot. That is a fraction of what an overlay or a repave costs, and regular sealing can roughly triple the life of the asphalt. These are ballpark figures. We walk every commercial parking lot and send a written quote before any work is scheduled.',
+    'Parking lot sealcoating runs from about $0.25 to $1.50 per square foot. Large, open lots in good shape sit at the low end, and lots that need more cleaning and crack filling run higher. Even the high end is a fraction of what an overlay or a repave costs, and regular sealing can roughly triple the life of the asphalt. These are ballpark figures. We walk every commercial parking lot and send a written quote before any work is scheduled.',
   columns: ['Option', 'Ballpark cost', 'When it is the right call'],
   rows: [
-    ['Sealcoating', 'About $0.25 per sq ft', 'The asphalt is structurally sound and needs protecting'],
-    ['Resurfacing (overlay)', 'About $3 per sq ft', 'The surface is worn but the base is still sound'],
+    ['Sealcoating', 'About $0.25 to $1.50 per sq ft, depending on prep', 'The asphalt is structurally sound and needs protecting'],
+    [a('/asphalt-paving/', 'Resurfacing (overlay)'), 'About $3 per sq ft', 'The surface is worn but the base is still sound'],
     ['Full repave', 'About $4 per sq ft', 'The lot is alligatored or cracked beyond what sealer can do'],
   ],
   note: 'Ballpark figures from our own jobs. Your written quote is the price.',
   after: [
+    'Our <a class="text-link" href="/sealcoating-cost/">sealcoating cost</a> guide shows what that per-square-foot figure comes to at different lot sizes.',
     'As a general reference, sealcoating in the U.S. typically runs from about $0.10 to $0.50 per square foot. Manufacturer guidance puts it at $0.10 to $0.30, and one maintenance guide written for commercial lot owners lists $0.25 to $0.50. Those are national figures, not our rates. Every lot is quoted on site.',
   ],
   factorsTitle: 'What moves a sealcoating quote',
@@ -207,7 +208,7 @@ export const areas = {
 export const faq = [
   {
     q: 'How much is sealcoating a parking lot?',
-    a: 'About $0.25 per square foot, as a ballpark. Every parking lot is quoted in writing after we see it, because a dirty or badly cracked surface takes more prep.',
+    a: 'From about $0.25 to $1.50 per square foot. Large, clean lots sit at the low end, and every parking lot is quoted in writing after we see it, because a dirty or badly cracked surface takes more prep.',
   },
   {
     q: 'How often should an asphalt parking lot be resealed?',

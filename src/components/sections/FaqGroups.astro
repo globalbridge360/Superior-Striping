@@ -134,7 +134,7 @@ const slug = (s: string) =>
                                   <tr>
                                     {row.map((cell, j) =>
                                       j === 0 ? (
-                                        <th scope="row" class="px-5 py-4 align-top font-semibold">{cell}</th>
+                                        <th scope="row" class="px-5 py-4 align-top font-semibold" set:html={cell} />
                                       ) : (
                                         <td data-label={f.table!.columns[j]} class:list={['px-5 py-4 align-top', j === 1 ? 'font-semibold md:whitespace-nowrap' : 'text-ink-soft']}>{cell}</td>
                                       ),

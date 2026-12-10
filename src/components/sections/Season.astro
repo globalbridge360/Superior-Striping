@@ -19,6 +19,8 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** Teléfono como enlace junto al botón */
   phone?: boolean;
+  /** Etiqueta del botón cuando el contenido trae una propia */
+  buttonLabel?: string;
 }
 const {
   headingLevel: Heading = 'h2',
@@ -28,6 +30,7 @@ const {
   text = 'Sealcoating season in Idaho runs from May 15 to October 15, and our calendar fills up by June. Lots that get walked and quoted over the winter go first.',
   image = images.seasonLot,
   showLogo = true,
+  buttonLabel = cta.label,
 } = Astro.props;
 ---
 
@@ -37,7 +40,7 @@ const {
       <Media
         image={image}
         class="absolute inset-0 -z-10"
-        sizes="(min-width: 1320px) 1260px, 100vw"
+        sizes="(min-width: 1424px) 1524px, (min-width: 768px) calc(112vw - 72px), calc(112vw - 45px)"
         widths={[640, 1024, 1600, 2160]}
         parallax
       />
@@ -48,7 +51,7 @@ const {
         <Heading id={`${id}-title`} class="h-card">{title}</Heading>
         {/* El slot sustituye a `text` cuando el párrafo lleva enlaces */}
         <p class="mt-4 text-ink-soft"><slot>{text}</slot></p>
-        <Button href={cta.href} label={cta.label} variant="dark" class="mt-7" />
+        <Button href={cta.href} label={buttonLabel} variant="dark" class="mt-7" />
         {
           phone && (
             <a href={site.phoneHref} class="mt-4 flex min-h-11 items-center gap-2 font-semibold">
@@ -66,6 +69,7 @@ const {
             src={logo}
             alt=""
             widths={[800, 1400]}
+            width={1400}
             sizes="(min-width: 1320px) 1180px, 90vw"
             formats={['avif', 'webp']}
             fallbackFormat="png"

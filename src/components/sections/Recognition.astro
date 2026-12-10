@@ -4,6 +4,7 @@ import Pattern from '../Pattern.astro';
 import { getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Badge from '../Badge.astro';
+import GoogleLogo from '../GoogleLogo.astro';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
 import { cta } from '../../data/site';
@@ -63,6 +64,8 @@ const {
                 </span>
                 {it.href ? (
                   <a class="link-arrow text-lg !font-normal" href={it.href} target="_blank" rel="noopener">
+                    {/* §14: toda mención de las reseñas de Google lleva la G */}
+                    {/google/i.test(it.text) && <GoogleLogo size={16} />}
                     <span>{it.text}<span class="sr-only"> (opens in a new tab)</span></span>
                   </a>
                 ) : (
@@ -93,7 +96,7 @@ const {
 
     <figure class="award relative mx-auto w-full max-w-[30rem]" data-reveal>
       <div class="award-medal" style={`--medal-mask:url(${mask.src})`}>
-        <Media image={medalImage} class="aspect-square w-full" imgClass="!object-contain" sizes="(min-width: 1024px) 480px, 80vw" widths={[480, 720, 960]} fallbackFormat="png" />
+        <Media image={medalImage} class="aspect-square w-full" imgClass="!object-contain" sizes="(min-width: 1024px) 480px, min(30rem, calc(100vw - 40px))" widths={[480, 720, 935]} fallbackFormat="png" />
       </div>
       <figcaption class="mt-6 text-center">
         <span class="block font-display text-[2rem] font-semibold leading-none tracking-[-0.02em] text-orange-deep">#1 Rated Contractor</span>

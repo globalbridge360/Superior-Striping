@@ -35,9 +35,10 @@ const card = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
           <Icon name="ph:arrow-right-bold" size={18} />
         </span>
       </div>
+      {/* La foto llena el alto del texto (picture absoluto): una foto vertical no estira la tarjeta a 600–970 px */}
       {
         image ? (
-          <Media image={image} class="aspect-[4/3] md:aspect-auto md:min-h-[22rem]" imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" sizes="(min-width: 768px) 42vw, 100vw" widths={[480, 800, 1000]} />
+          <Media image={image} class="relative aspect-[4/3] md:aspect-auto md:min-h-[22rem] md:[&_picture]:absolute md:[&_picture]:inset-0" imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" sizes="(min-width: 768px) 42vw, 100vw" widths={[480, 800, 1000]} />
         ) : (
           measure && (
             <p class="flex flex-col justify-end border-t border-line p-7 md:border-l md:border-t-0 md:p-10 lg:p-12">

@@ -67,6 +67,7 @@ const jsonLd = {
       mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
       author: { '@type': 'Person', '@id': `${site}/about-us/#scott-mitchell`, name: 'Scott Mitchell', jobTitle: 'Owner' },
       publisher: { '@id': BUSINESS_ID },
+      ...(c.published && { datePublished: c.published }),
       dateModified: c.lastmod,
       inLanguage: 'en-US',
       contentLocation: cityNode,
@@ -110,7 +111,7 @@ const nextCover = caseCover(next);
 
   {
     work.scope && (
-      <Compare id="work" badge="The work" title={work.title} intro={work.intro} columns={work.scope.columns} rows={work.scope.rows} after={work.outro} tone="dark" />
+      <Compare id="work" badge="The work" title={work.title} intro={work.intro} columns={work.scope.columns} rows={work.scope.rows} after={work.outro} tone="dark" html />
     )
   }
   {
@@ -128,7 +129,7 @@ const nextCover = caseCover(next);
     )
   }
 
-  <Story id="result" badge="Result" title={c.result.title} paragraphs={c.result.paragraphs} stat={stat} />
+  <Story id="result" badge="Result" title={c.result.title} paragraphs={c.result.paragraphs} stat={stat} html />
 
   {
     photos.items.length > 0 && (

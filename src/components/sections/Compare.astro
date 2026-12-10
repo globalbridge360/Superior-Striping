@@ -25,25 +25,29 @@ interface Props {
   outro?: string[];
   /** Ciclo en tarjetas numeradas a todo el ancho, bajo la tabla: `unit` es la etiqueta del número ("Year") */
   cycle?: { intro?: string; unit: string; items: string[] };
-  /** Las celdas (no la primera de cada fila) llevan HTML: enlaces con la clase `text-link` */
+  /** Las celdas y los párrafos `after` y `outro` llevan HTML: enlaces con la clase `text-link` */
   html?: boolean;
   /** Con 3 columnas o más la segunda va en negrita (una cifra). `false` cuando es una frase */
   emphasis?: boolean;
+  /** Superficie de la sección clara: `paper` (por defecto) o `concrete`, para alternar con la sección vecina */
+  surface?: 'paper' | 'concrete';
 }
-const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, factors = [], tone = 'light', after = [], outro = [], cycle, html = false, emphasis = true } = Astro.props;
+const { id, badge, title, intro, columns, rows, highlight, note, factorsTitle, factors = [], tone = 'light', after = [], outro = [], cycle, html = false, emphasis = true, surface = 'paper' } = Astro.props;
 const dark = tone === 'dark';
 const soft = dark ? 'text-paper/80' : 'text-ink-soft';
 ---
 
-<section class:list={['section-y', dark ? 'bg-asphalt' : 'bg-paper']} aria-labelledby={`${id}-title`}>
+<section class:list={['section-y', dark ? 'bg-asphalt' : surface === 'concrete' ? 'bg-concrete' : 'bg-paper']} aria-labelledby={`${id}-title`}>
   <div class="site-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
     <div>
       {badge && <Badge tone={tone}>{badge}</Badge>}
       <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
       {intro && <p class:list={['mt-6 max-w-md text-lg', soft]} data-reveal>{intro}</p>}
     </div>
-    <div>
-      <div class:list={['overflow-hidden rounded-[var(--radius-card)] border border-line', dark && 'bg-paper']} data-reveal>
+    {/* Si a la derecha solo va la tabla y la entrada es larga, la tabla acompaña al texto (sticky) en vez de dejar
+        medio bloque vacío debajo (§14, rejilla única) */}
+    <div class:list={[after.length === 0 && factors.length === 0 && outro.length === 0 && 'lg:sticky lg:top-32 lg:self-start']}>
+      <div class:list={['overflow-hidden rounded-[var(--radius-card)] border border-line', (dark || surface === 'concrete') && 'bg-paper']} data-reveal>
         <table class="compare w-full text-left">
           <thead>
             <tr>{columns.map((c) => <th scope="col" class="bg-concrete px-6 py-4 text-sm font-semibold text-ink-muted">{c}</th>)}</tr>
@@ -54,7 +58,7 @@ const soft = dark ? 'text-paper/80' : 'text-ink-soft';
                 <tr class:list={[i === highlight && 'bg-concrete']}>
                   {r.map((cell, j) =>
                     j === 0 ? (
-                      <th scope="row" class="px-6 py-5 align-top font-display text-[1.375rem] font-medium leading-tight">{cell}</th>
+                      <th scope="row" class="px-6 py-5 align-top font-display text-[1.375rem] font-medium leading-tight">{html ? <Fragment set:html={cell} /> : cell}</th>
                     ) : (
                       <td data-label={columns[j]} class:list={['px-6 py-5 align-top', j === 1 && columns.length > 2 && emphasis ? 'font-semibold' : 'text-ink-soft']}>{html ? <Fragment set:html={cell} /> : cell}</td>
                     ),
@@ -66,7 +70,7 @@ const soft = dark ? 'text-paper/80' : 'text-ink-soft';
         </table>
       </div>
       {note && <p class:list={['mt-4 text-sm', dark ? 'text-paper/60' : 'text-ink-muted']} data-reveal>{note}</p>}
-      {after.map((p) => <p class:list={['mt-6 max-w-[60ch] text-lg', soft]} data-reveal>{p}</p>)}
+      {after.map((p) => <p class:list={['mt-6 max-w-[60ch] text-lg', soft]} data-reveal>{html ? <Fragment set:html={p} /> : p}</p>)}
       {
         factors.length > 0 && (
           <div class="mt-12">
@@ -82,7 +86,7 @@ const soft = dark ? 'text-paper/80' : 'text-ink-soft';
           </div>
         )
       }
-      {outro.length > 0 && <div class="mt-10 space-y-4">{outro.map((p) => <p class:list={['max-w-[60ch]', soft]} data-reveal>{p}</p>)}</div>}
+      {outro.length > 0 && <div class="mt-10 space-y-4">{outro.map((p) => <p class:list={['max-w-[60ch]', soft]} data-reveal>{html ? <Fragment set:html={p} /> : p}</p>)}</div>}
     </div>
   </div>
   {

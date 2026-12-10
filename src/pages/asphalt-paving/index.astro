@@ -1,0 +1,100 @@
+---
+// Contenido: src/data/page-content/asphalt-paving.json (generado de contenido/06-fase-2/asphalt-paving.md).
+// El hero del md (rodillo en el driveway de Caldwell) mide 654 px de ancho y PageHero pide 1920: el hero usa la foto del lote pavimentado y las del driveway de Caldwell van en el proceso.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Steps from '../../components/sections/Steps.astro';
+import CaseIndex from '../../components/sections/CaseIndex.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Season from '../../components/sections/Season.astro';
+import Blocks from '../../components/Blocks.astro';
+import { images } from '../../data/images';
+import { caseItems, caseSectionTitle } from '../../data/service-cases';
+import { reader, strip } from '../../data/page-content';
+import content from '../../data/page-content/asphalt-paving.json';
+
+const R = reader(content as any);
+const { meta } = R;
+const hero = R.ps('hero');
+const tbl = (id: string) => {
+  const t = R.table(id)!;
+  return { columns: t.head.map(strip), rows: t.rows };
+};
+const when = tbl('cuando-si-cuando-no');
+const whenPs = R.ps('cuando-si-cuando-no');
+const opt = tbl('tabla-comparativa');
+const optPs = R.ps('tabla-comparativa');
+const process = R.ps('proceso');
+const how = R.ps('como-funciona');
+const cta = R.ps('cta');
+const caseSlugs = ['asphalt-driveway-paving-caldwell'];
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="asphalt-paving" jsonLd={R.schema}>
+  <PageHero
+    title={meta.h1}
+    lead={hero[0].text}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Asphalt Paving & Overlays' }]}
+    facts={R.ul('hero').map(strip)}
+    rating
+    image={images.heroPoster}
+    position="object-[50%_60%]"
+    estimate={{ service: 'Asphalt paving' }}
+  />
+
+  <Story id="what-is" title={R.title('respuesta-directa')} paragraphs={[]} image={images.galPaveCrew} surface="paper">
+    <Blocks blocks={R.body('respuesta-directa')} lead />
+  </Story>
+
+  <Compare id="right-call" surface="concrete" title={R.title('cuando-si-cuando-no')} intro={whenPs[0].text} columns={when.columns} rows={when.rows} after={[whenPs[1].html]} html emphasis={false} />
+
+  <Story id="audiences" title={R.title('por-audiencia')} paragraphs={[]} surface="paper">
+    <Blocks blocks={R.body('por-audiencia')} lead />
+  </Story>
+
+  <Compare id="options" surface="concrete" title={R.title('tabla-comparativa')} intro={optPs[0].text} columns={opt.columns} rows={opt.rows} after={[optPs[1].html]} html emphasis />
+
+  <Story id="overlay" title={R.title('overlay')} paragraphs={[]} image={images.galPaveTwinFallsReplaced} reverse surface="paper">
+    <Blocks blocks={R.body('overlay')} lead />
+  </Story>
+
+  <Story id="cost" badge="Pricing" title={R.title('precio')} paragraphs={[]} surface="concrete">
+    <Blocks blocks={R.body('precio')} lead />
+  </Story>
+
+  <Steps
+    id="process"
+    tone="dark"
+    badge="Process"
+    title={R.title('proceso')}
+    intro={process[0].text}
+    lead={process[1].text}
+    steps={R.ol('proceso').map((html) => ({ html }))}
+    image={images.galPaveCaldwellGrading}
+    more={[images.galPaveCaldwellLoading, images.galPaveCaldwellPlate]}
+  >
+    <p set:html={process[2].html} />
+  </Steps>
+
+  <Steps id="estimate" title={R.title('como-funciona')} intro={how[0].text} steps={R.ol('como-funciona').map((html) => ({ html }))} />
+
+  <Story id="after" title={R.title('despues')} paragraphs={[]} surface="concrete">
+    <Blocks blocks={R.body('despues')} lead />
+  </Story>
+
+  <Story id="areas" badge="Service areas" title={R.title('ciudades')} paragraphs={[]} surface="paper">
+    <Blocks blocks={R.body('ciudades')} grid lead />
+  </Story>
+
+  <CaseIndex id="cases" badge="Our work" title={caseSectionTitle} items={caseItems(caseSlugs)} tone="light" />
+
+  <Faq items={R.faq('faq')} title={R.title('faq')} intro="" link={null} />
+
+  <Season id="quote" title={R.title('cta')} image={images.galPaveMat} showLogo={false} phone>
+    <Fragment set:html={cta[0].html} />
+  </Season>
+
+  <p class="site-container pb-12 text-sm text-ink-muted">{R.updated('cta')}</p>
+</BaseLayout>

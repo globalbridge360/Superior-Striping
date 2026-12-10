@@ -7,7 +7,7 @@
 // salvo que sea apaisada 16:9); `size` en el dato lo fuerza. Rejilla de 2 columnas en móvil y 4 desde 768 px:
 // si las celdas de un grupo suman un múltiplo de 4, el mosaico cierra sin huecos en ambos anchos. Las superficies alternan papel y concreto.
 // Todas las fotos van en el HTML. Cada una enlaza a su versión grande (funciona sin JS; abre en pestaña nueva).
-import { getImage } from 'astro:assets';
+import { galleryFull } from '../../data/gallery';
 import Media from '../Media.astro';
 import Pattern from '../Pattern.astro';
 import type { SiteImage } from '../../data/images';
@@ -65,7 +65,7 @@ const view = await Promise.all(
     items: await Promise.all(
       g.items.map(async (it) => {
         const size = it.size ?? autoSize(it.image);
-        const full = await getImage({ src: it.image.src, width: Math.min(it.image.src.width, 1600), format: 'webp', quality: 72 });
+        const full = await galleryFull(it.image);
         return { ...it, size, full: full.src };
       })
     ),

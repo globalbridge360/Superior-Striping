@@ -4,6 +4,10 @@ import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
+// Fuentes del primer pintado (latín): se precargan para que el texto del hero nazca ya con su fuente
+// y no cambie de medida (CLS) al llegar la webfont
+import fontSans from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import fontDisplay from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -35,10 +39,13 @@ const path = Astro.url.pathname;
         document.documentElement.dataset.theme = t;
       })();
     </script>
+    <link rel="preload" href={fontSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     <Seo title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd} ogTitle={ogTitle} ogDescription={ogDescription} />
     <slot name="head" />

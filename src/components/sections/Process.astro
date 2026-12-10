@@ -58,9 +58,11 @@ const steps = [
             ]}
             data-reveal
           >
+            {/* La ilustración no pasa del ancho de la tarjeta (más su sangría de 0,75 rem): a 1080–1150 px las tres columnas
+                son estrechas y a 208 px fijos desbordaba la página */}
             <div class="relative">
               <span class="absolute left-0 top-0 text-sm font-semibold text-ink-muted">{s.n}</span>
-              <Media image={s.art} class="mx-auto h-56 w-56 md:-mr-3 md:-mt-3 md:ml-auto md:h-52 md:w-52" imgClass="!object-contain" sizes="(min-width: 768px) 208px, 224px" widths={[448]} fallbackFormat="png" />
+              <Media image={s.art} class="mx-auto h-56 w-56 md:-mr-3 md:-mt-3 md:ml-auto md:aspect-square md:h-auto md:w-52 md:max-w-[calc(100%+0.75rem)]" imgClass="!object-contain" sizes="(min-width: 768px) 208px, 224px" widths={[448]} fallbackFormat="png" />
             </div>
             <div class="mt-4 md:mt-6">
               <h3 class="h-card">{s.title}</h3>

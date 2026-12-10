@@ -22,6 +22,8 @@ export interface CaseStudy {
   description: string;
   ogDescription: string;
   lastmod: string;
+  /** Fecha de publicación del caso en el sitio anterior (datePublished del .md de contenido/04-casos) */
+  published?: string;
   /** Texto de entrada (resumen del caso) */
   summary: string;
   city: string;
@@ -64,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
       'Patching, hot rubber crack filling, two coats of sealer on about 66,413 sq ft and new lines at Vision Bioenergy Oilseeds in Nampa. Get a free estimate.',
     ogDescription: 'Four services on one industrial lot in Nampa: saw-cut patches, hot rubber crack filling, about 66,413 sq ft of sealcoating and a restripe.',
     lastmod: '2026-11-29',
+    published: '2026-11-06',
     summary:
       'Superior Striping patched, crack filled, sealcoated and restriped the parking lot at Vision Bioenergy Oilseeds in Nampa, Idaho. It was one asphalt maintenance project with four services on about 66,413 square feet, done in the order that makes each step last.',
     city: 'Nampa',
@@ -88,15 +91,17 @@ export const caseStudies: CaseStudy[] = [
       title: 'How we did the asphalt maintenance',
       intro: 'Structural repairs came first, then the sealer, then the paint.',
       scope: {
-        columns: ['Service', 'Scope'],
+        columns: ['Service', 'Scope', 'Price'],
         rows: [
-          ['Saw-cut asphalt patching', 'Two areas, 10 by 10 feet and 20 by 20 feet, 500 square feet in total, compacted with a double drum roller'],
-          ['Hot rubber crack filling', 'Cracks across the lot cleaned, prepped and filled'],
-          ['Asphalt sealcoating', 'About 66,413 square feet, two coats'],
-          ['Line striping', 'Restriped to match the existing layout'],
+          ['Saw-cut asphalt patching', 'Two areas, 10 by 10 feet and 20 by 20 feet, 500 square feet in total, compacted with a double drum roller', '$2,500'],
+          ['Hot rubber crack filling', 'Cracks across the lot cleaned, prepped and filled', '$3,320'],
+          ['Asphalt sealcoating', 'About 66,413 square feet, two coats', '$16,603'],
+          ['Line striping', 'Restriped to match the existing layout', '$995'],
+          ['Total', 'Four line items', '$23,418'],
         ],
       },
       outro: [
+        'These are the invoiced amounts for this lot. The sealcoating works out to about $0.25 per square foot, the low end of the typical <a class="text-link" href="/sealcoating-cost/">sealcoating cost</a> range, because this was a large lot. Another lot will price differently, because every job is quoted on site and the condition of the surface decides the prep.',
         'The two failed areas were saw cut, replaced and rolled. The crew then cleaned the cracks and sealed them with hot-pour rubber from a walk-behind melter, working across the lot and along the parking curbs.',
         'Before the sealer, a primer was squeegeed along the transition joints and the concrete aprons, where asphalt meets concrete. The sealcoat went on in two coats, with hand squeegee work along the curbs and the stalls. When the sealer had cured, the lot was striped again on the same layout.',
       ],
@@ -138,6 +143,7 @@ export const caseStudies: CaseStudy[] = [
       'How we repaired a sunken section of a Maverik gas station lot in Boise with a full-depth asphalt patch: saw cut, new base, hot mix. Get a free estimate.',
     ogDescription: 'A sunken section along the curb at a Boise gas station, cut out and rebuilt from the base up with hot-mix asphalt.',
     lastmod: '2026-11-29',
+    published: '2026-11-07',
     summary:
       'A section of the parking lot at a Maverik gas station in Boise had sunk along a concrete curb line. Superior Striping cut it out and rebuilt it from the base up with a full-depth asphalt patch. This is how the repair went.',
     city: 'Boise',
@@ -194,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
     related: {
       title: 'Asphalt patching for Boise parking lots',
       html: [
-        'A sunken spot, a pothole or a broken edge can usually be repaired without repaving the lot. Our <a href="/asphalt-patching/">asphalt patching</a> page explains when a patch is enough and when it is not. Cracks narrower than about half an inch are a different job: <a href="/crack-filling/">crack filling</a>.',
+        'A sunken spot, a pothole or a broken edge can usually be repaired without <a href="/asphalt-paving/">repaving the lot</a>. Our <a href="/asphalt-patching/">asphalt patching</a> page explains when a patch is enough and when it is not. Cracks narrower than about half an inch are a different job: <a href="/crack-filling/">crack filling</a>.',
         'We are based in Nampa and work in Boise as part of our regular service area. See everything we do there on our <a href="/boise-idaho/">asphalt contractor in Boise</a> page, including <a href="/boise-idaho/sealcoating/">parking lot sealcoating in Boise</a> once the repairs are done. More jobs are in our <a href="/case-studies/">case studies</a>.',
       ],
     },
@@ -202,11 +208,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'eagle-forest-products-sealcoating-striping',
-    title: 'Industrial Sealcoating & Striping in Eagle',
-    metaTitle: 'Industrial Sealcoating & Striping in Eagle | Superior Striping',
+    title: 'Commercial Sealcoating & Striping in Eagle',
+    metaTitle: 'Commercial Sealcoating & Striping in Eagle | Superior Striping',
     description: 'Crack filling, two coats of sealcoating on about 11,022 sq ft and a full restripe for Eagle Forest Products in Eagle, Idaho. Get a free estimate.',
     ogDescription: 'Eagle Forest Products: cracks filled with hot rubber, about 11,022 sq ft sealed with two coats and the lot restriped to its existing layout.',
     lastmod: '2026-11-29',
+    published: '2026-11-07',
     summary:
       'Superior Striping filled the cracks, sealcoated and restriped the parking lot at Eagle Forest Products in Eagle, Idaho. The job covered about 11,022 square feet of asphalt and went in three stages, in the order this kind of work has to go.',
     city: 'Eagle',
@@ -273,6 +280,7 @@ export const caseStudies: CaseStudy[] = [
     description: 'A full restripe of a church parking lot in Boise: stall lines, crosshatch aisles, accessible parking symbols and a yellow crosswalk. Get a free estimate.',
     ogDescription: 'Every line on a Boise church lot repainted to match the existing layout, from the stalls by the fence to the crosswalk at the entrance.',
     lastmod: '2026-11-29',
+    published: '2026-11-07',
     summary:
       'Superior Striping restriped the full parking lot of a church and community facility in Boise. Every marking was repainted to match the layout that was already there: stall lines, the accessible stalls with their access aisles, and the crosswalk to the entrance.',
     city: 'Boise',
@@ -348,6 +356,7 @@ export const caseStudies: CaseStudy[] = [
     description: 'An asphalt driveway in Caldwell, Idaho: about 2,500 sq ft graded, paved with a 2.5 to 3 inch hot-mix mat and compacted. Call us for a free estimate.',
     ogDescription: 'About 2,500 sq ft of driveway in Caldwell graded, paved with hot-mix asphalt and compacted with a roller and a plate compactor.',
     lastmod: '2026-11-29',
+    published: '2026-11-07',
     summary:
       'Superior Striping paved an asphalt driveway of about 2,500 square feet in Caldwell, Idaho, with our own crew and paving equipment. The crew graded the area, laid a hot-mix asphalt mat 2.5 to 3 inches thick and compacted it out to the fence line. This is how the job went.',
     city: 'Caldwell',
@@ -388,7 +397,7 @@ export const caseStudies: CaseStudy[] = [
       title: 'What was the result of the driveway paving?',
       paragraphs: [
         'The driveway has a graded base, a uniform asphalt mat and dense compaction from the middle out to the fence line. The roller handled the open area and the plate compactor finished the edges by the fence and the gate.',
-        'The asphalt tonnage and the price were not published for this job. New asphalt needs time to set. We tell every owner to wait 6 months to a year before the first sealcoat, and we offer to come back and seal it at a discount once that time has passed.',
+        'The asphalt tonnage and the price were not published for this job. New asphalt needs time to set. We tell every owner to wait 6 months to a year before <a class="text-link" href="/driveway-sealcoating/">the first sealcoat</a>, and we offer to come back and seal it at a discount once that time has passed.',
         'Paving is work we do ourselves. The skid steer, the paver and the roller on this job are ours, and none of it was subcontracted.',
       ],
     },
@@ -408,11 +417,11 @@ export const caseStudies: CaseStudy[] = [
     related: {
       title: 'Asphalt driveway work in Caldwell',
       html: [
-        'Not every worn driveway needs new asphalt. When the damage is in one area, <a href="/asphalt-patching/">asphalt patching</a> replaces that section and leaves the rest. When the surface is sound, <a href="/sealcoating/">asphalt sealcoating</a> protects it. If a driveway is past sealing, we will tell you so before you spend money on it.',
+        'Not every worn driveway needs <a href="/asphalt-paving/">new asphalt</a>. When the damage is in one area, <a href="/asphalt-patching/">asphalt patching</a> replaces that section and leaves the rest. When the surface is sound, <a href="/sealcoating/">asphalt sealcoating</a> protects it. If a driveway is past sealing, we will tell you so before you spend money on it.',
         'We are based in Nampa, next door to Caldwell. See our <a href="/caldwell-idaho/">asphalt contractor in Caldwell</a> page for the work we do there, and our other <a href="/case-studies/">case studies</a> for more jobs.',
       ],
     },
-    aboutServices: [],
+    aboutServices: ['/asphalt-paving/#service'],
   },
 ];
 
@@ -469,7 +478,7 @@ export const hub = {
     {
       slug: 'asphalt-driveway-paving-caldwell',
       text: 'A driveway of about 2,500 square feet, paved by our own crew with our own equipment. We graded the base with a track skid steer, laid a hot-mix asphalt mat 2.5 to 3 inches thick, leveled the transitions by hand and compacted the surface with a double-drum roller and a plate compactor along the fence.',
-      meta: 'Caldwell, Canyon County. Service: asphalt paving. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
+      meta: 'Caldwell, Canyon County. Service: <a href="/asphalt-paving/">asphalt paving</a>. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
     },
   ],
   compare: {

@@ -19,7 +19,6 @@ interface Props {
   }[];
 }
 const { surface = 'paper', items } = Astro.props;
-const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
 ---
 
 <div class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']}>
@@ -37,9 +36,9 @@ const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
               <h2 id={`${c.id}-title`} class="!mt-0 max-w-[16ch]" data-split>{c.title}</h2>
             </div>
             {(c.art || c.stat) && (
-              <div class:list={['mt-7 inline-flex max-w-md items-center gap-5 rounded-[var(--radius-card)] p-4', c.stat && 'pr-6', inner]} data-reveal>
-                {[c.art ?? []].flat().map((art) => (
-                  <Media image={art} class="aspect-square w-24 shrink-0 sm:w-28" imgClass="!object-contain" sizes="112px" widths={[160, 240]} fallbackFormat="png" caption="none" />
+              <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5" data-reveal>
+                {[c.art ?? []].flat().map((art, _i, all) => (
+                  <Media image={art} class={`-ml-3 aspect-square shrink-0 ${all.length > 1 ? 'w-40 sm:w-48 xl:w-56' : 'w-48 sm:w-60 xl:w-72'}`} imgClass="!object-contain" sizes={all.length > 1 ? '(min-width: 1280px) 224px, (min-width: 640px) 192px, 160px' : '(min-width: 1280px) 288px, (min-width: 640px) 240px, 192px'} widths={[320, 448, 576]} fallbackFormat="png" caption="none" />
                 ))}
                 {c.stat && (
                   <p>

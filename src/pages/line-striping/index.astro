@@ -99,7 +99,7 @@ const mark = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-
         ))
       }
     </ul>
-    <p class="pt-2 text-lg text-ink-soft" data-reveal>{when.outro}</p>
+    <p class="pt-2 text-lg text-ink-soft" data-reveal set:html={when.outro} />
   </Story>
 
   <Steps id="process" badge="Process" title={process.title} intro={process.intro} steps={process.steps}>

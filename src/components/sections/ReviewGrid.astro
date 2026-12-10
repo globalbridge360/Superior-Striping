@@ -1,0 +1,50 @@
+---
+// Lista de reseñas reales, todas en el HTML (sin carrusel): tarjeta con iniciales, estrellas, fecha y cita literal.
+// Para /reviews/. El texto de cada reseña entra tal como está publicada en Google.
+import Pattern from '../Pattern.astro';
+import GoogleLogo from '../GoogleLogo.astro';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  id?: string;
+  title: string;
+  reviews: { name: string; initials: string; dateLabel: string; quote: string }[];
+  /** Origen que se nombra bajo cada reseña */
+  source?: string;
+}
+const { id = 'reviews', title, reviews, source = 'Google' } = Astro.props;
+---
+
+<section class="section-y relative isolate bg-concrete" aria-labelledby={`${id}-title`}>
+  <Pattern kind="asphalt" fade="top-right" />
+  <div class="site-container">
+    <h2 id={`${id}-title`} class="h-section max-w-[16ch]" data-split>{title}</h2>
+    <ul class="mt-12 grid gap-5 md:grid-cols-2">
+      {
+        reviews.map((r) => (
+          <li class="flex" data-reveal>
+            <figure class="flex w-full flex-col rounded-[var(--radius-card)] border border-line bg-paper p-7 md:p-8">
+              <div class="flex items-center gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-paper" aria-hidden="true">{r.initials}</span>
+                <figcaption class="leading-tight">
+                  <span class="block font-semibold text-ink">{r.name}</span>
+                  <span class="mt-1 flex items-center gap-2 text-sm text-ink-soft">
+                    <span class="flex text-orange" aria-hidden="true">
+                      {Array.from({ length: 5 }).map(() => <Icon name="ph:star-fill" size={14} />)}
+                    </span>
+                    {source === 'Google' && <GoogleLogo size={14} />}
+                    <span>5 out of 5 stars on {source}, {r.dateLabel}</span>
+                  </span>
+                </figcaption>
+              </div>
+              <blockquote class="mt-6 font-display text-[1.25rem] font-medium leading-[1.3] tracking-[-0.01em] md:text-[1.375rem]">
+                <p>&ldquo;{r.quote}&rdquo;</p>
+              </blockquote>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-10 max-w-[40rem] text-lg text-ink-soft" data-reveal><slot /></div>
+  </div>
+</section>

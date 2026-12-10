@@ -118,7 +118,7 @@ const jsonLd = {
     <p class="text-lg text-ink-soft" data-reveal set:html={potholes.link} />
   </Story>
 
-  <Story id="cost" badge="Pricing" title={cost.title} paragraphs={cost.paragraphs} surface="concrete">
+  <Story id="cost" badge="Pricing" title={cost.title} paragraphs={cost.paragraphs} surface="concrete" html>
     <p class="text-lg text-ink-soft" data-reveal set:html={cost.link} />
     <div slot="below" class="grid gap-5 md:grid-cols-2">
       {
@@ -126,7 +126,7 @@ const jsonLd = {
           <article class="rounded-[var(--radius-card)] bg-paper p-7 md:p-9" aria-labelledby={`${d.id}-title`} data-reveal>
             <h2 id={`${d.id}-title`} class="h-card max-w-[18ch]">{d.title}</h2>
             <div class="mt-5 space-y-4 text-ink-soft">
-              {d.paragraphs.map((p) => <p>{p}</p>)}
+              {d.paragraphs.map((p) => <p set:html={p} />)}
             </div>
           </article>
         ))

@@ -1,5 +1,5 @@
 ---
-title: "How Long Does Parking Lot Striping Last in Treasure Valley? | Superior Striping"
+title: "How Long Does Parking Lot Striping Last? | Superior Striping"
 description: "Traffic, sun, plowing and surface prep decide how long parking lot striping lasts. Most busy lots restripe every 1 to 2 years. Get a free estimate."
 h1: "What Affects the Longevity of Parking Lot Line Striping in Treasure Valley, ID?"
 ogTitle: "What Affects the Longevity of Parking Lot Line Striping in Treasure Valley, ID?"

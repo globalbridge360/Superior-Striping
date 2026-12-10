@@ -38,6 +38,10 @@ export const illustrations = {
   crack: ill(optCrack, 'Illustration of hot crack filler poured into a crack in asphalt', 'Crack filling: hot rubberized filler poured into a clean crack.'),
   patching: ill(optPatch, 'Illustration of a pothole next to a fresh asphalt patch and a hand tamper', 'Asphalt repair: a pothole cut out and patched.'),
   bollards: ill(optBollard, 'Illustration of a yellow steel bollard and a concrete parking block', 'Bollards and parking blocks.'),
+  // Sin ilustración propia todavía: se reutilizan tres existentes (montón de roca, capa de asfalto negro, calendario) hasta que haya una por opción.
+  optRock: ill(sealerSlate, 'Illustration of a pile of crushed rock with a small orange scoop', 'Rock hauling and gravel.'),
+  optPaving: ill(sealerCoats, 'Illustration of fresh black asphalt laid on a tile with a spray wand', 'Asphalt paving and overlays.'),
+  optPlan: ill(timeMonth, 'Illustration of a desk calendar on an asphalt tile', 'A maintenance plan.'),
   unsure: ill(optUnsure, 'Illustration of a traffic cone and a clipboard on an asphalt tile', 'Not sure yet: we walk the lot and tell you what it needs.'),
   base: ill(mapBase, 'Illustration of the Superior Striping shop in Nampa with its black trailer parked beside it', 'Our home base in Nampa, Idaho.'),
   propRetail: ill(propRetail, 'Illustration of a small storefront with an orange striped awning and stall lines', 'Business or retail lot.'),

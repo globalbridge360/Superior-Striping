@@ -22,6 +22,8 @@
 //
 // Un [[PENDIENTE]] dentro del copy deja el post fuera (y borra su archivo si existía). En la tabla de
 // imágenes no: esa fila se ignora.
+// Excepción: los posts de OMIT_PENDING se publican sin los párrafos [[PENDIENTE]] (cada uno es un párrafo suelto, sin
+// dejar frases a medias). Lo omitido se imprime al importar y va al informe de la página.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +45,9 @@ const SERVICE_URLS = [
   '/gravel-driveway-repair/',
   '/parking-lot-maintenance/',
 ];
+
+// Posts que se publican sin sus párrafos [[PENDIENTE]] (decisión 2026-12-09): el dato que falta no se inventa.
+const OMIT_PENDING = new Set(['rain-after-driveway-sealcoating-idaho', 'driveway-gravel-delivery-idaho']);
 
 // Fotos elegidas a mano cuando la tabla "Imágenes" pide una que no está en el catálogo.
 // Solo fotos que muestran lo que el post explica; si no hay, el post va sin foto.
@@ -166,7 +171,18 @@ function importPost(file, hub, catalog) {
   const slug = basename(file, '.md');
   const { data: fm, rest } = parseFrontmatter(raw);
   if (!rest.includes('<!-- CONTENIDO:INICIO -->') || !rest.includes('<!-- CONTENIDO:FIN -->')) throw new Error('faltan los marcadores CONTENIDO');
-  const copy = rest.split('<!-- CONTENIDO:INICIO -->')[1].split('<!-- CONTENIDO:FIN -->')[0];
+  let copy = rest.split('<!-- CONTENIDO:INICIO -->')[1].split('<!-- CONTENIDO:FIN -->')[0];
+  const omitted = [];
+  if (OMIT_PENDING.has(slug)) {
+    copy = copy
+      .split(/\n{2,}/)
+      .filter((block) => {
+        if (!/\[\[PENDIENTE/.test(block)) return true;
+        omitted.push(block.trim().slice(0, 110));
+        return false;
+      })
+      .join('\n\n');
+  }
 
   const pending = copy.match(/\[\[PENDIENTE:?\s*([^\]]*)\]\]/);
   if (pending) return { slug, skipped: `[[PENDIENTE]] dentro del copy: "${pending[1].slice(0, 110)}…"` };
@@ -270,7 +286,7 @@ function importPost(file, hub, catalog) {
   for (const k of Object.keys(front)) if (front[k] == null) delete front[k];
   const yaml = Object.entries(front).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
   const out = `---\n${yaml}\n---\n\n${body.join('\n\n')}\n`;
-  return { slug, out, front, figures };
+  return { slug, out, front, figures, omitted };
 }
 
 // ---------- ejecución ----------
@@ -303,6 +319,7 @@ for (const file of files) {
 
 console.log(`Importados: ${done.length}`);
 for (const r of done) {
+  for (const o of r.omitted) console.log(`  (omitido en /${r.slug}/) ${o}…`);
   const figs = Object.entries(r.figures).map(([s, k]) => `${k}@${s}`).join(', ');
   console.log(`  /${r.slug}/  ${r.front.published} -> ${r.front.updated}  tema=${r.front.topic}  servicio=${r.front.service ?? '-'}  hero=${r.front.hero ?? '-'}  tarjeta=${r.front.image ?? '-'}${figs ? `  figuras=${figs}` : ''}  faq=${r.front.faq?.items.length ?? 0}${r.front.cta?.buttonLabel && r.front.cta.buttonLabel !== 'Get a free estimate' ? `  (etiqueta de botón distinta: "${r.front.cta.buttonLabel}")` : ''}`);
 }

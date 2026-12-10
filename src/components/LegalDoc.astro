@@ -108,7 +108,9 @@ const jsonLd = {
   </section>
 
   <div class="section-y bg-paper">
-    <div class="site-container grid gap-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,44rem)] lg:gap-20 xl:gap-28">
+    {/* Sin índice (una sola sección, p. ej. /unsubscribe/), el texto arranca en el borde del contenedor en vez de
+        dejar vacía la columna del índice */}
+    <div class:list={['site-container grid gap-10', toc.length > 1 && 'lg:grid-cols-[minmax(0,17rem)_minmax(0,44rem)] lg:gap-20 xl:gap-28']}>
       {
         toc.length > 1 && (
           <div>

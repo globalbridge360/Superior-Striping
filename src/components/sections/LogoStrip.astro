@@ -30,6 +30,7 @@ const { headingLevel: Label = 'h2' } = Astro.props;
               src={c.src}
               alt={i >= clients.length ? '' : `${c.name} logo`}
               widths={[...new Set([Math.min(dims(c).w, c.src.width), Math.min(dims(c).w * 2, c.src.width)])]}
+              width={Math.min(dims(c).w * 2, c.src.width)}
               sizes={`${dims(c).w}px`}
               style={`height:${dims(c).h}px;width:${dims(c).w}px`}
               formats={['avif', 'webp']}

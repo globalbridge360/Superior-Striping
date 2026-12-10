@@ -1,5 +1,5 @@
 ---
-title: "Why Asphalt Cracks Fast in Idaho: Sun, Water & Freeze-Thaw | Superior Striping"
+title: "Why Does Asphalt Crack So Fast in Idaho? | Superior Striping"
 description: "Asphalt cracks fast in Idaho because the sun dries out the binder, then water and freezing widen the cracks. See what slows it. Get a free estimate."
 h1: "Why Does Asphalt Crack So Fast in Idaho?"
 ogTitle: "Why Does Asphalt Crack So Fast in Idaho?"
@@ -77,7 +77,7 @@ Width and pattern decide it. Hairline stress cracks are too narrow to take rubbe
 | Single crack up to about 1/2 inch | Water has a path into the base | Crack filling with hot rubber |
 | Crack around 1/2 inch or wider | The area around it is failing | Patching |
 | Alligator cracking or a pothole | Structural failure | Patching |
-| Damage across the whole surface | The pavement is worn out | Overlay or repaving |
+| Damage across the whole surface | The pavement is worn out | [Overlay or repaving](/asphalt-paving/) |
 
 We go through the choice in more detail in [asphalt patching vs. crack filling](/asphalt-patching-vs-crack-filling-boise-id/).
 
@@ -85,7 +85,7 @@ We go through the choice in more detail in [asphalt patching vs. crack filling](
 
 ## How do you slow asphalt cracking in Idaho?
 
-You cannot change the weather, but you can keep sun and water off the binder. Fill cracks when they appear, sealcoat every 3 to 4 years and keep sprinklers off the pavement. Regular sealcoating can extend the life of asphalt by roughly three times compared with leaving it bare.
+You cannot change the weather, but you can keep sun and water off the binder. Fill cracks when they appear, [sealcoat every 3 to 4 years](/driveway-sealcoating/) and keep sprinklers off the pavement. Regular sealcoating can extend the life of asphalt by roughly three times compared with leaving it bare.
 
 We apply two coats on every [sealcoating](/sealcoating/) job, and crack filling is part of the same visit: cracks are cleaned out, blown clear and filled with hot rubber before the sealer goes on. Our season runs May 15 to October 15. New asphalt needs 6 to 12 months to set before its first coat.
 

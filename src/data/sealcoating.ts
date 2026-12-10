@@ -6,7 +6,7 @@
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Asphalt Sealcoating in the Treasure Valley, ID | Superior Striping',
+  title: 'Asphalt Sealcoating in the Treasure Valley | Superior Striping',
   description:
     'We seal gray, dried-out asphalt: most lots in 1 to 2 days, driveways in 3 to 6 hours. Two coats and a 2-year written warranty. Get a free estimate.',
   h1: 'Asphalt Sealcoating',
@@ -43,7 +43,7 @@ export const rightCall = {
   ],
   wrongLabel: 'It is the wrong call when:',
   wrong: [
-    `The asphalt is alligatored or broken up. That is a structural failure, and it needs ${a('/asphalt-patching/', 'asphalt patching')} or repaving first.`,
+    `The asphalt is alligatored or broken up. That is a structural failure, and it needs ${a('/asphalt-patching/', 'asphalt patching')} or ${a('/asphalt-paving/', 'repaving')} first.`,
     'The asphalt is brand new. It has to set for 6 months to a year before its first coat.',
     'The weather is cold or wet. Sealer put down outside the temperature window flakes and does not bond.',
   ],
@@ -147,22 +147,23 @@ export const often = {
 export const cost = {
   title: 'Is sealcoating cheaper than resurfacing or repaving?',
   intro:
-    'Yes, by a wide margin. Sealcoating runs about $0.25 per square foot. An overlay runs about $3 per square foot and a full repave about $4. Those are ballpark figures, and every job is quoted on site. Sealer only makes sense while the asphalt underneath is still sound.',
+    'Yes, by a wide margin. Sealcoating runs from about $0.25 to $1.50 per square foot, depending on prep. An overlay runs about $3 per square foot and a full repave about $4. Those are ballpark figures, and every job is quoted on site. Sealer only makes sense while the asphalt underneath is still sound.',
   columns: ['Option', 'Ballpark cost', 'When it is the right call'],
   rows: [
-    ['Sealcoating', 'About $0.25 per sq ft', 'The asphalt is structurally sound and needs protecting'],
-    ['Resurfacing (overlay)', 'About $3 per sq ft', 'The surface is worn but the base is still sound'],
+    ['Sealcoating', 'About $0.25 to $1.50 per sq ft, depending on prep', 'The asphalt is structurally sound and needs protecting'],
+    [a('/asphalt-paving/', 'Resurfacing (overlay)'), 'About $3 per sq ft', 'The surface is worn but the base is still sound'],
     ['Full repave', 'About $4 per sq ft', 'The pavement is alligatored or cracked beyond what sealer can do'],
   ],
   after: [
     'A dirty surface, a lot of deep cracks and overgrown edges all add prep time, and prep is most of what moves a quote. The quote comes in writing after we walk the site, before any work is scheduled. We accept most payment methods. Ask about financing when you request your estimate.',
+    'Our <a class="text-link" href="/sealcoating-cost/">sealcoating cost</a> guide breaks the numbers down for driveways and parking lots.',
   ],
 };
 
 export const audience = {
   title: 'Sealcoating for parking lots and driveways',
   paragraphs: ['The process is the same on a commercial lot and a home driveway. What changes is what surrounds the job.'],
-  house: 'At a house, three things help the crew: turn the sprinklers off, move every vehicle off the driveway, and keep people and pets inside until the sealer has set.',
+  house: 'For a home, our <a class="text-link" href="/driveway-sealcoating/">driveway sealcoating</a> page covers what to do before the crew arrives and how to keep the coating looking good.',
   // Leyenda de la foto del caso, de la tabla de imágenes del contenido
   card: { title: 'Eagle Forest Products', text: 'Eagle: two coats of sealer and a full restripe.' },
   review: {

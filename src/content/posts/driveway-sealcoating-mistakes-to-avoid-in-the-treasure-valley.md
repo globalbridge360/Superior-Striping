@@ -1,5 +1,5 @@
 ---
-title: "6 Costly Driveway Sealcoating Mistakes to Avoid in Idaho | Superior Striping"
+title: "6 Driveway Sealcoating Mistakes to Avoid | Superior Striping"
 description: "Dirty prep, one coat, cold weather, open cracks, tires too soon and sealing too often: six driveway sealcoating mistakes. Call for a free estimate."
 h1: "6 Costly Driveway Sealcoating Mistakes to Avoid in Treasure Valley"
 ogTitle: "6 Costly Driveway Sealcoating Mistakes to Avoid in Treasure Valley"
@@ -15,14 +15,14 @@ excerpt: "Six ways a driveway sealcoating job goes wrong, from sealing over dirt
 service: "/sealcoating/"
 image: "svcSealcoating"
 faq: {"title":"Driveway sealcoating mistakes FAQ","items":[{"q":"What happens if you sealcoat a driveway without cleaning it first?","a":"The sealcoat does not last. Sealer does not stick to dirt, so the surface has to be cleaned down to bare asphalt before any sealer goes on."},{"q":"Is one coat of driveway sealer enough?","a":"We do not think so. Many contractors apply one coat. We apply two on every driveway because two holds up better, and we do not go to three or four."},{"q":"Can you sealcoat a driveway too often?","a":"Yes. We recommend every 3 to 4 years, sooner only if the driveway takes heavy traffic. Sealing every year is money spent on a coat the asphalt does not need yet."},{"q":"Should you put sand in driveway sealer?","a":"We do not. Our sealer uses pulverized slate as the filler instead of sand, because slate lies flat and sand rolls. Scott has not run into a driveway that needed sand added."},{"q":"What should a homeowner do before the driveway sealcoating crew arrives?","a":"Turn the sprinklers off, move every vehicle off the driveway, and keep pets and people inside until the sealer has cured."}]}
-cta: {"title":"Have it done once, the right way","text":["<a href=\"/\">Superior Striping</a> is a family-owned, veteran-owned contractor based in Nampa. We seal driveways in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. Estimates are free."],"buttonLabel":"Get a free estimate","buttonHref":"/contact-us/"}
+cta: {"title":"Have it done once, the right way","text":["<a href=\"/\">Superior Striping</a> is a family-owned, veteran-owned contractor based in Nampa. <a href=\"/driveway-sealcoating/\">We seal driveways</a> in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. Estimates are free."],"buttonLabel":"Get a free estimate","buttonHref":"/contact-us/"}
 ---
 
 <div class="post-answer">
 
 The six driveway sealcoating mistakes we would warn any Treasure Valley homeowner about are sealing over dirt, putting down one coat instead of two, sealing in the wrong weather, sealing over open cracks, letting water or tires on it too soon, and sealing too often or too early. Each one makes the sealer flake or wear out before its time.
 
-Sealing a driveway looks simple: buy sealer, spread it, let it dry. We do [asphalt sealcoating](/sealcoating/) for a living, and when a do-it-yourself job shows up for us to fix, it is flaking badly. These are the mistakes to watch for, whether you do the work yourself or hire it out.
+[Sealing a driveway](/driveway-sealcoating/) looks simple: buy sealer, spread it, let it dry. We do [asphalt sealcoating](/sealcoating/) for a living, and when a do-it-yourself job shows up for us to fix, it is flaking badly. These are the mistakes to watch for, whether you do the work yourself or hire it out.
 
 </div>
 
@@ -78,7 +78,7 @@ We recommend resealing every 3 to 4 years, sooner only when the driveway takes h
 
 ## Is it a mistake to sealcoat your own driveway?
 
-In our experience, yes. Hardware-store sealer runs $50 to $70 for a 5-gallon bucket and a typical driveway takes about 50 gallons, so the cost ends up about the same as hiring it out. Bucket jobs tend to flake, and they come with no warranty. Ours is mixed at the batch plant and carries a 2-year written warranty.
+In our experience, yes. Hardware-store sealer runs $50 to $70 for a 5-gallon bucket and a typical driveway takes about 50 gallons, so [the cost ends up about the same as hiring it out](/sealcoating-cost/). Bucket jobs tend to flake, and they come with no warranty. Ours is mixed at the batch plant and carries a 2-year written warranty.
 
 ## How do you avoid hiring the wrong sealcoating contractor?
 
