@@ -4,8 +4,20 @@ Antes de crear o modificar una página, lee `DESIGN.md` completo. Es la fuente d
 tokens, catálogo de secciones, tratamientos, receta de página y reglas del cliente (sección 14, "Reglas del cliente").
 No uses valores sueltos donde hay token, no inventes contenido y no añadas librerías de animación.
 El texto visible del sitio va en inglés.
-La home es la referencia visual de todo el sitio: un patrón nuevo se resuelve como lo resuelve la home y cada página se compara lado a lado con ella a 1440, 1920 y 2560 antes de darla por buena.
-Cada indicación nueva del cliente o de William se anota como regla en `DESIGN.md` §14 en el mismo cambio que la corrige.
+La home es la referencia visual de todo el sitio: un patrón nuevo se resuelve como lo resuelve la home y cada página se compara lado a lado con ella a 1440, 1920 y 2560 antes de darla por buena (§14, D1).
+
+Antes de entregar una página nueva o una sección cambiada, pasa la lista "Antes de dar una página por terminada" del principio de `DESIGN.md` §14. Las reglas que más se rompen sin darse cuenta:
+
+- **No inventes datos:** ni trabajos, cifras, fechas, reseñas ni licencias; un `[[PENDIENTE]]` nunca se publica y los hechos confirmados (misionero, BBB A+, McCall, #1) no se tocan (T1, T2).
+- **Precios:** nunca un precio único como tarifa; siempre rango, la condición que lo mueve y "quoted on site" (T3).
+- **No envíes el formulario de presupuesto real** en pruebas, ni en local ni en producción: le llega a Scott como presupuesto de verdad (R2).
+- **Copy:** todo texto publicable, microcopy incluido, pasa por `marketing-skills:copywriting` y después por `humanizer:humanizer`; revisar a mano no cuenta (T5).
+- **Revisión en pantalla ancha:** capturas a 1920×1080, 2560×1440, 1440×900 y 390×844, miradas a ojo; medir no basta (R1).
+- **Lo aprobado no se cambia sin preguntar:** antes de rehacer una sección que William ya vio y aprobó, pregunta (P1).
+- **Publicar solo con permiso:** commit a `main`, push, deploy o Search Console, solo con el visto bueno de William para ese cambio (P3).
+- **Analítica:** no añadas scripts de GA ni de GTM a ninguna página; todo va por el contenedor de GTM (A1).
+
+Cada indicación nueva del cliente o de William se anota como regla en `DESIGN.md` §14 en el mismo cambio que la corrige, en su grupo y con código propio (P2).
 
 ## Development
 
