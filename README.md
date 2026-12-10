@@ -39,6 +39,22 @@ Cada push a `main` despliega solo con Workers Builds (Git conectado en el panel 
 
 Las ramas que no son `main` generan una versión de vista previa con su propia URL. Cabeceras en `public/_headers`; redirecciones en `public/_redirects` (ambos los lee Workers Static Assets).
 
+## Tests
+
+```bash
+npm run check          # astro build + todas las comprobaciones estáticas sobre dist/ + test del Worker (exit ≠ 0 si algo falla)
+npm run check:static   # lo mismo sin compilar (usa el dist/ que haya)
+npm run test:browser   # Playwright sobre dist/ (astro preview) en 1920×1080, 1440×900 y 390×844
+npm run test:worker    # solo el test unitario de worker/index.ts (node:test, sin red)
+npm run check:sync-refs  # copia sitemap-final.csv, inventario-urls.csv y manifest.json a scripts/checks/ref/
+```
+
+- Comprobaciones (`scripts/checks/`, las orquesta `run-all.mjs`): `pages` (un H1, title ≤ 65 y description ≤ 160 únicos, canonical, robots, lang, Open Graph, restos de borrador), `coverage` (URLs de `sitemap-final.csv` y title/H1 de `manifest.json`), `sitemaps` (XML, llms.txt, robots.txt), `images` (alt/width/height y ≤ 500 KB por archivo; las excepciones están escritas en `check-images.mjs` con su motivo), `form`, `links`, `graph`, `schema`, `redirects`, `refs` y `worker`.
+- Los archivos de referencia viven fuera de `sitio/`. En local se leen de `../rediseno` y `../contenido`; en CI, de la copia en `scripts/checks/ref/`. Si cambias el original, corre `npm run check:sync-refs` (el check `refs` falla mientras la copia esté atrasada).
+- Los tests de navegador nunca envían el formulario: interceptan `/api/estimate` y fallan si sale una petición. Cortan las peticiones a terceros (Turnstile, Maps, BBB).
+- En local usan el Google Chrome instalado; en CI, el Chromium de Playwright (`npx playwright install --with-deps chromium`). `PW_CHANNEL=chromium` fuerza el de Playwright.
+- CI: `.github/workflows/check.yml` corre `npm run check` en cada push y PR, y los tests de navegador en un job aparte sobre el mismo `dist/`.
+
 ## Reglas que cumple cada página
 
 Ver `../rediseno/reglas-seo-geo.md`. En corto: indexable por defecto, canonical autorreferente, URLs con barra final, un H1, imágenes en `<picture>` con alt y descripción, schema sin duplicados, y la página registrada en `src/data/pages.ts`.

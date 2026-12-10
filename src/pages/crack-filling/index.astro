@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import GoogleLogo from '../../components/GoogleLogo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
@@ -114,7 +115,7 @@ const jsonLd = {
     <p class="text-lg text-ink-soft" data-reveal>{includes.claim}</p>
   </Story>
 
-  <Compare id="compare" badge="Options" title={compare.title} columns={compare.columns} rows={compare.rows} highlight={0} note={compare.note} />
+  <Compare id="compare" badge="Options" title={compare.title} columns={compare.columns} rows={compare.rows} highlight={0} note={compare.note} html />
 
   <Chapters items={planning} surface="concrete" />
 
@@ -126,6 +127,7 @@ const jsonLd = {
       </blockquote>
       <figcaption class="mt-4 flex items-center gap-2 text-sm text-ink-muted">
         <Icon name="ph:star-fill" size={16} class="text-orange" aria-hidden="true" />
+        <GoogleLogo size={14} />
         {jobs.quoteBy}
       </figcaption>
     </figure>

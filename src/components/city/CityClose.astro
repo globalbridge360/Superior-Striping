@@ -1,0 +1,56 @@
+---
+// Cierre de una página de ciudad: el H2 del contenido, su párrafo, los 3 pasos (lista numerada del contenido,
+// con el mismo trato que las tarjetas de Steps: número naranja grande), el botón con la etiqueta del archivo
+// y, si lo hay, el párrafo final. Tarjeta clara sobre concreto, título a la izquierda con el sello BBB.
+import Badge from '../Badge.astro';
+import Pattern from '../Pattern.astro';
+import Media from '../Media.astro';
+import Blocks from './Blocks.astro';
+import BbbSeal from './BbbSeal.astro';
+import { illustrations as ill } from '../../data/illustrations';
+import type { Block } from '../../data/city-pages';
+
+interface Props {
+  id: string;
+  blocks: Block[];
+}
+const { id, blocks } = Astro.props;
+const h2 = blocks.find((b) => b.type === 'h2') as Extract<Block, { type: 'h2' }>;
+const rest = blocks.filter((b) => b.type !== 'h2');
+const olAt = rest.findIndex((b) => b.type === 'ol');
+const before = olAt > -1 ? rest.slice(0, olAt) : rest;
+const steps = olAt > -1 ? (rest[olAt] as Extract<Block, { type: 'ol' }>).items : [];
+const after = olAt > -1 ? rest.slice(olAt + 1) : [];
+---
+
+<section id={id} class="section-y relative isolate scroll-mt-24 bg-concrete" aria-labelledby={`${id}-title`}>
+  <Pattern kind="asphalt" fade="bottom-left" />
+  <div class="site-container">
+    <div class="relative grid gap-10 overflow-hidden rounded-[2rem] border border-line bg-paper p-6 sm:p-10 lg:grid-cols-2 lg:gap-x-16 lg:p-14">
+      <div class="min-w-0">
+        <Badge>Free estimate</Badge>
+        <h2 id={`${id}-title`} class="h-section mt-5 max-w-[14ch]" data-split>{h2.text}</h2>
+        <BbbSeal class="mt-8" />
+        <Media image={ill.striper} class="-ml-4 mt-8 hidden aspect-square w-64 lg:block" imgClass="!object-contain" sizes="256px" widths={[512]} fallbackFormat="png" caption="none" />
+      </div>
+      <div class="min-w-0">
+        <Blocks blocks={before} lead />
+        {
+          steps.length > 0 && (
+            <ol class="mt-6 grid gap-3">
+              {steps.map((s, i) => (
+                <li class="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 rounded-[var(--radius-card)] bg-concrete p-5 md:p-6" data-reveal>
+                  <span class="font-display text-[1.75rem] font-medium leading-none text-orange-deep" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-2" set:html={s} />
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        {after.length > 0 && <div class="mt-8"><Blocks blocks={after} /></div>}
+      </div>
+    </div>
+  </div>
+</section>

@@ -28,8 +28,10 @@ interface Props {
   cutout?: boolean;
   /** Tarjeta clara montada sobre la foto lateral */
   card?: { title: string; text: string };
+  /** Los párrafos llevan enlaces en línea (clase `text-link`): se pintan como HTML */
+  html?: boolean;
 }
-const { id, badge, title, paragraphs, surface = 'paper', stat, image, layout = 'side', reverse = false, position = '', cutout = false, card } = Astro.props;
+const { id, badge, title, paragraphs, surface = 'paper', stat, image, layout = 'side', reverse = false, position = '', cutout = false, card, html = false } = Astro.props;
 const side = image && layout === 'side';
 const wide = image && layout === 'wide';
 const inner = surface === 'paper' ? 'bg-concrete' : 'bg-paper';
@@ -39,15 +41,15 @@ const [first, ...rest] = paragraphs;
 <section class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
   <Pattern kind="topo" fade={reverse ? 'top-left' : 'top-right'} />
   <div class="site-container">
-    <div class:list={['grid gap-10', side ? 'items-center lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-[1fr_1.4fr] lg:gap-16']}>
+    <div class:list={['grid grid-cols-1 gap-10', side ? 'items-center lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-[1fr_1.4fr] lg:gap-16']}>
       {
         !side && (
-          <div class:list={[!wide && 'lg:sticky lg:top-32 lg:self-start']}>
+          <div class:list={['min-w-0', !wide && 'lg:sticky lg:top-32 lg:self-start']}>
             {badge && <Badge>{badge}</Badge>}
             <h2 id={`${id}-title`} class:list={['h-section max-w-[13ch]', badge && 'mt-5']} data-split>{title}</h2>
             {
               stat && (
-                <p class:list={['mt-8 inline-flex max-w-sm items-center gap-5 rounded-[var(--radius-card)] p-5 pr-7', inner]} data-reveal>
+                <p class:list={['mt-8 inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-[var(--radius-card)] p-5 pr-7 sm:max-w-sm', inner]} data-reveal>
                   <span class="font-display text-[4rem] font-medium leading-none tracking-[-0.03em]">{stat.value}</span>
                   <span class="text-ink-soft">{stat.label}</span>
                 </p>
@@ -57,7 +59,7 @@ const [first, ...rest] = paragraphs;
         )
       }
 
-      <div class:list={[side && reverse && 'lg:order-2']}>
+      <div class:list={['min-w-0', side && reverse && 'lg:order-2']}>
         {
           side && (
             <>
@@ -67,8 +69,8 @@ const [first, ...rest] = paragraphs;
           )
         }
         <div class:list={['max-w-[40rem] space-y-5', side && 'mt-6']}>
-          {first && <p class="lead" data-reveal>{first}</p>}
-          {rest.map((p) => <p class="text-lg text-ink-soft" data-reveal>{p}</p>)}
+          {first && (html ? <p class="lead" data-reveal set:html={first} /> : <p class="lead" data-reveal>{first}</p>)}
+          {rest.map((p) => (html ? <p class="text-lg text-ink-soft" data-reveal set:html={p} /> : <p class="text-lg text-ink-soft" data-reveal>{p}</p>))}
           <slot />
         </div>
       </div>

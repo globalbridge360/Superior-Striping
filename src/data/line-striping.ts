@@ -61,7 +61,7 @@ export const when = {
     `The surface is gray and dried out and due for ${a('/sealcoating/', 'asphalt sealcoating')}. Striping now means paying to stripe again after the sealer goes down.`,
   ],
   outro:
-    'If you are sealing and striping in the same visit, plan around the sealcoating season. We seal from May 15 to October 15, and the striping follows at least 24 hours after the final coat, or 36 to 48 hours after it when the weather is cool, cloudy or humid or the lot is shaded. And if we look at a lot and the pavement is past sealing, we will tell you and point you to repaving before you spend money on paint.',
+    `If you are sealing and striping in the same visit, plan around the sealcoating season. We seal from May 15 to October 15, and the striping follows at least 24 hours after the final coat, or 36 to 48 hours after it when the weather is cool, cloudy or humid or the lot is shaded. And if we look at a lot and the pavement is past sealing, we will tell you and point you to ${a('/asphalt-paving/', 'repaving')} before you spend money on paint.`,
 };
 
 export const process = {

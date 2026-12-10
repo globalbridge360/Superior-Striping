@@ -1,5 +1,5 @@
 ---
-title: "How to Maintain a Gravel Driveway in Idaho: 5 Essential Tips | Superior Striping"
+title: "How to Maintain a Gravel Driveway in Idaho | Superior Striping"
 description: "Keep a crown, rebuild potholes from the bottom, grade out washboard and add crushed rock when it thins. Five gravel driveway tips. Get a free estimate."
 h1: "How Do You Maintain a Gravel Driveway in Idaho? 5 Essential Tips"
 ogTitle: "How to Maintain a Gravel Driveway in Idaho: 5 Essential Tips"
@@ -87,6 +87,6 @@ Tell us what the driveway is doing and we will look at it. The estimate says wha
 
 ## What if part of the driveway is asphalt?
 
-Many properties in the Treasure Valley have an asphalt apron or parking pad at the house and gravel for the rest of the lane. The asphalt part needs different care: cracks filled while they are narrow and a sealcoat every 3 to 4 years. Our guide to [repairing cracks in an asphalt driveway](/asphalt-crack-repair-idaho-driveways/) covers that side.
+Many properties in the Treasure Valley have an asphalt apron or parking pad at the house and gravel for the rest of the lane. The asphalt part needs different care: cracks filled while they are narrow and [a sealcoat every 3 to 4 years](/driveway-sealcoating/). Our guide to [repairing cracks in an asphalt driveway](/asphalt-crack-repair-idaho-driveways/) covers that side.
 
 We work in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. The full list is on our [areas we serve](/areas-we-serve/) page.

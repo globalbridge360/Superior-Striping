@@ -13,6 +13,9 @@ const services = [
   { value: 'Crack filling', label: 'Crack filling', image: ill.crack },
   { value: 'Asphalt repair', label: 'Repair or patching', image: ill.patching },
   { value: 'Bollards and blocks', label: 'Bollards or blocks', image: ill.bollards },
+  { value: 'Rock hauling and gravel', label: 'Rock or gravel', image: ill.optRock },
+  { value: 'Asphalt paving', label: 'Paving or overlay', image: ill.optPaving },
+  { value: 'Maintenance plan', label: 'Maintenance plan', image: ill.optPlan },
   { value: 'Not sure', label: 'Not sure yet', image: ill.unsure },
 ];
 const properties = [
@@ -239,6 +242,22 @@ const tileGrid = compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-3 sm
   .estimate-form.is-stepper .step:not(.is-current) {
     display: none;
   }
+  /* Con JS, antes de que el script arme el paso a paso ya se pinta solo la primera pregunta: si no, el formulario
+     nace con las seis abiertas (~2400 px) y al plegarse mueve el hero (CLS ~0,28 en las páginas con formulario arriba) */
+  :global(html.js) .estimate-form:not(.is-stepper) .step + .step {
+    display: none;
+  }
+  /* Y con el mismo marco que el paso a paso armado (barra de progreso, "Continue" en vez de "Send"): el formulario
+     del hero se ve desde el primer pintado y no debe cambiar de alto cuando llega el script */
+  :global(html.js) .estimate-form:not(.is-stepper) [data-progress] {
+    display: block;
+  }
+  :global(html.js) .estimate-form:not(.is-stepper) button[data-next] {
+    display: inline-flex;
+  }
+  :global(html.js) .estimate-form:not(.is-stepper) button[data-submit] {
+    display: none;
+  }
   .tile {
     position: relative;
     display: block;
@@ -350,6 +369,7 @@ const tileGrid = compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-3 sm
     font-weight: 600;
     color: var(--color-ink-soft);
     padding: 0.6rem 0.2rem;
+    min-height: 44px; /* zona táctil mínima en móvil */
   }
   .nav-back:hover {
     color: var(--color-ink);

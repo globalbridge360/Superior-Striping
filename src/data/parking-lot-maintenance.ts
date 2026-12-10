@@ -119,15 +119,15 @@ export const calendar = {
 export const cost = {
   title: 'What does parking lot maintenance cost compared with repaving?',
   intro:
-    'As a ballpark, sealcoating runs around $0.25 per square foot, an overlay around $3 and a full repave around $4. Every job is quoted in writing after we walk the lot, and the price moves with how dirty the surface is and how many cracks it has. Maintenance is the low number and it puts off the high one.',
+    'As a ballpark, sealcoating runs from about $0.25 to $1.50 per square foot depending on prep, an overlay around $3 and a full repave around $4. Every job is quoted in writing after we walk the lot, and the price moves with how dirty the surface is and how many cracks it has. Maintenance is the low number and it puts off the high one.',
   columns: ['Option', 'Ballpark per square foot', 'When it is the right call'],
   rows: [
-    ['Sealcoating', 'Around $0.25', 'The pavement is structurally sound and needs protecting'],
-    ['Overlay', 'Around $3', 'The surface is worn but the base is sound'],
+    ['Sealcoating', 'Around $0.25 to $1.50, depending on prep', 'The pavement is structurally sound and needs protecting'],
+    [a('/asphalt-paving/', 'Overlay'), 'Around $3', 'The surface is worn but the base is sound'],
     ['Full repave', 'Around $4', 'Alligator cracking and failure across the whole lot'],
   ],
   after: [
-    'At those ballparks, sealing a 20,000 square foot lot is in the range of $5,000 and repaving it is in the range of $80,000. Those are arithmetic on the figures above and not a quote for your lot. In our experience, asphalt that is sealed on schedule lasts roughly three times as long as asphalt that is left alone.',
+    `At those ballparks, ${a('/sealcoating-cost/', 'sealing a 20,000 square foot lot')} is in the range of $5,000 and repaving it is in the range of $80,000. Those are arithmetic on the figures above and not a quote for your lot. In our experience, asphalt that is sealed on schedule lasts roughly three times as long as asphalt that is left alone.`,
   ],
   factorsTitle: 'What moves a maintenance quote',
   factors: [

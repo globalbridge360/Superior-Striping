@@ -4,6 +4,8 @@ Antes de crear o modificar una página, lee `DESIGN.md` completo. Es la fuente d
 tokens, catálogo de secciones, tratamientos, receta de página y reglas del cliente (sección 14, "Reglas del cliente").
 No uses valores sueltos donde hay token, no inventes contenido y no añadas librerías de animación.
 El texto visible del sitio va en inglés.
+La home es la referencia visual de todo el sitio: un patrón nuevo se resuelve como lo resuelve la home y cada página se compara lado a lado con ella a 1440, 1920 y 2560 antes de darla por buena.
+Cada indicación nueva del cliente o de William se anota como regla en `DESIGN.md` §14 en el mismo cambio que la corrige.
 
 ## Development
 

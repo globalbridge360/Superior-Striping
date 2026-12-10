@@ -1,5 +1,6 @@
 ---
 import Pattern from '../Pattern.astro';
+import GoogleLogo from '../GoogleLogo.astro';
 import { Icon } from 'astro-icon/components';
 import Badge from '../Badge.astro';
 import { site, platforms } from '../../data/site';
@@ -93,17 +94,19 @@ const {
     <div class="review-stack mt-10 max-w-[52rem]" aria-live="off">
       {
         reviews.map((r, i) => (
-          <figure role="tabpanel" id={`review-${i}`} aria-labelledby={`review-tab-${i}`} class="review-panel" data-active={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'}>
-            <blockquote class="font-display text-[1.6rem] font-medium leading-[1.2] tracking-[-0.01em] md:text-[2.4rem]">
-              <p>&ldquo;{r.quote}&rdquo;</p>
-            </blockquote>
-            <figcaption class="mt-6 flex items-center justify-center gap-2 text-ink-soft">
-              <span class="font-semibold text-ink">{r.name}</span>
-              <span aria-hidden="true">·</span>
-              {source.icon && <Icon name={source.icon} size={14} aria-hidden="true" />}
-              <span class="text-sm">{source.label}</span>
-            </figcaption>
-          </figure>
+          <div role="tabpanel" id={`review-${i}`} aria-labelledby={`review-tab-${i}`} class="review-panel" data-active={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'}>
+            <figure>
+              <blockquote class="font-display text-[1.6rem] font-medium leading-[1.2] tracking-[-0.01em] md:text-[2.4rem]">
+                <p>&ldquo;{r.quote}&rdquo;</p>
+              </blockquote>
+              <figcaption class="mt-6 flex items-center justify-center gap-2 text-ink-soft">
+                <span class="font-semibold text-ink">{r.name}</span>
+                <span aria-hidden="true">·</span>
+                {source.icon && <Icon name={source.icon} size={14} aria-hidden="true" />}
+                <span class="text-sm">{source.label}</span>
+              </figcaption>
+            </figure>
+          </div>
         ))
       }
     </div>
@@ -167,6 +170,7 @@ const {
           </p>
         </div>
         <a href={site.googleReviewUrl} target="_blank" rel="noopener" class="btn-pill w-full justify-between sm:w-auto sm:self-start md:self-auto" data-variant="dark">
+          <GoogleLogo size={18} />
           <span class="btn-pill__text"><span>Leave a Google review</span><span aria-hidden="true">Leave a Google review</span></span>
           <span class="btn-pill__dot"><Icon name="ph:star-fill" size={16} aria-hidden="true" /></span>
         </a>
@@ -202,14 +206,16 @@ const {
     border-radius: 999px;
     padding: 3px;
     border: 2px solid transparent;
-    opacity: 0.55;
+    /* 0.78 como mínimo: las iniciales (papel sobre tinta) pasan 4.5:1 también con el cálculo de axe/Lighthouse,
+       que aplica la opacidad dos veces (al texto y al fondo); con 0.55 daba 3.5:1 */
+    opacity: 0.78;
     transition:
       opacity 0.3s,
       border-color 0.3s,
       transform 0.3s var(--ease-out-quart);
   }
   .review-tab:hover {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   .review-tab[aria-selected='true'] {
     opacity: 1;

@@ -42,7 +42,7 @@ const fmt = (iso: string) =>
         </CardHeading>
         <p class="mt-5 max-w-[34rem] text-ink-soft md:text-lg">{lead.excerpt}</p>
         <p class="mt-7 flex items-center gap-3 font-semibold">
-          <Picture src={images.owner.src} alt="" widths={[80]} sizes="40px" formats={['avif', 'webp']} class="h-10 w-10 rounded-full object-cover" />
+          <Picture src={images.owner.src} alt="" widths={[80]} width={80} sizes="40px" formats={['avif', 'webp']} fallbackFormat="jpg" class="h-10 w-10 rounded-full object-cover" />
           {lead.author}
         </p>
       </div>

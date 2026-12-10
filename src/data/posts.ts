@@ -31,14 +31,13 @@ export const featuredPosts: PostCard[] = [
     image: images.blogCrack,
   },
   {
-    // Sustituye a /rain-after-driveway-sealcoating-idaho/, que no se publicó (pendiente en el copy).
     // Título (H1), fecha, extracto e imagen son los del post en src/content/posts/.
-    title: 'Is It Too Cold to Sealcoat Your Driveway in October in Boise?',
-    href: '/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/',
-    date: '2026-02-14',
+    title: 'What Happens If It Rains After Sealcoating Your Driveway in Idaho?',
+    href: '/rain-after-driveway-sealcoating-idaho/',
+    date: '2026-06-13',
     author: 'Scott Mitchell',
-    excerpt: 'Our season ends October 15, because sealer needs highs near 70°F and nights of 40°F or more.',
-    image: images.sealcoatEdge,
+    excerpt: 'Rain in the first couple of hours can wash fresh sealer off, and after 24 hours it does no harm.',
+    image: images.sealcoatCrew,
   },
   {
     title: 'What affects how long parking lot striping lasts?',
@@ -64,7 +63,7 @@ export const postTopics: { id: PostTopicId; title: string; intro: string }[] = [
   {
     id: 'sealcoating',
     title: 'Sealcoating',
-    intro: 'Timing, weather and mistakes to avoid. For the service itself, see <a class="text-link" href="/sealcoating/">asphalt sealcoating</a>.',
+    intro: 'Timing, weather and mistakes to avoid. For the service itself, see <a class="text-link" href="/sealcoating/">asphalt sealcoating</a> or <a class="text-link" href="/driveway-sealcoating/">driveway sealcoating</a>.',
   },
   {
     id: 'repair',

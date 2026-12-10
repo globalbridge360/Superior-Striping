@@ -1,0 +1,83 @@
+---
+// Bloques de texto importados de contenido/03-ciudades (scripts/import-cities.mjs): párrafos con enlaces,
+// listas, subtítulos, tablas, citas de reseñas y botones, en el orden del archivo.
+// Cada bloque es un elemento con `data-reveal`. El texto va en .rich-text; los botones fuera, para que
+// los estilos de enlace de .rich-text no los toquen.
+import Button from '../Button.astro';
+import GoogleLogo from '../GoogleLogo.astro';
+import type { Block } from '../../data/city-pages';
+
+interface Props {
+  blocks: Block[];
+  /** El primer párrafo va como entrada (.lead) */
+  lead?: boolean;
+}
+const { blocks, lead = false } = Astro.props;
+const firstP = blocks.findIndex((b) => b.type === 'p');
+---
+
+<div class="space-y-5">
+  {
+    blocks.map((b, i) => {
+      if (b.type === 'p')
+        return lead && i === firstP ? (
+          <p class="lead text-ink-soft" data-reveal set:html={b.html.replaceAll('<a ', '<a class="text-link" ')} />
+        ) : (
+          <div class="rich-text" data-reveal>
+            <p set:html={b.html} />
+          </div>
+        );
+      if (b.type === 'h3')
+        return (
+          <div class="rich-text pt-2" data-reveal>
+            <h3>{b.text}</h3>
+          </div>
+        );
+      if (b.type === 'ul' || b.type === 'ol') {
+        const Tag = b.type;
+        return (
+          <div class="rich-text" data-reveal>
+            <Tag>{b.items.map((it) => <li set:html={it} />)}</Tag>
+          </div>
+        );
+      }
+      if (b.type === 'table')
+        return (
+          <div class="overflow-x-auto rounded-[var(--radius-card)] border border-line bg-paper" data-reveal>
+            <table class="w-full min-w-[30rem] text-left">
+              <thead>
+                <tr class="border-b border-line">
+                  {b.head.map((h) => <th scope="col" class="px-5 py-4 text-sm font-semibold text-ink" set:html={h} />)}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {b.rows.map((r) => (
+                  <tr>
+                    {r.map((c, j) => (j === 0 ? <th scope="row" class="px-5 py-4 align-top font-semibold text-ink" set:html={c} /> : <td class="px-5 py-4 align-top text-ink-soft" set:html={c} />))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      if (b.type === 'quote')
+        return (
+          <figure class="rounded-[var(--radius-card)] bg-white p-6" data-reveal>
+            <blockquote class="font-display text-[1.375rem] font-medium leading-tight text-ink">"{b.quote}"</blockquote>
+            <figcaption class="mt-4 flex items-center gap-2 text-sm text-ink-muted">
+              <GoogleLogo size={16} />
+              {b.cite}
+            </figcaption>
+          </figure>
+        );
+      if (b.type === 'btn')
+        return (
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-3" data-reveal>
+            <Button href={b.href} label={b.label} />
+            {b.after && <p class="text-ink-soft [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:font-semibold [&_a]:text-ink" set:html={b.after} />}
+          </div>
+        );
+      return null;
+    })
+  }
+</div>

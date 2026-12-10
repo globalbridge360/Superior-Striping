@@ -1,5 +1,5 @@
 ---
-title: "How Much Does Asphalt Patching Cost in Nampa, ID? | Superior Striping"
+title: "How Much Does Asphalt Patching Cost in Nampa? | Superior Striping"
 description: "Asphalt patching in Nampa is quoted on site. See the four things that move the price and how it compares with repaving, then get a free estimate."
 h1: "How Much Does Asphalt Patching Cost in Nampa, ID?"
 ogTitle: "How Much Does Asphalt Patching Cost in Nampa, ID?"
@@ -14,7 +14,7 @@ order: 5
 excerpt: "Patching is quoted on site, and this post lists what moves the price and how it compares with repaving."
 service: "/asphalt-patching/"
 image: "svcPatching"
-faq: {"title":"Asphalt patching cost in Nampa FAQ","items":[{"q":"How much does it cost to patch an asphalt driveway in Nampa?","a":"It depends on the driveway. We quote patching after seeing the damage, because the area, the surface condition, the prep and the type of repair all change the price. For comparison, an overlay runs about $3 per square foot and a full repave about $4."},{"q":"Is there a minimum charge for a small asphalt patching job?","a":"Yes. A crew and equipment have to be loaded and driven to the job, so small jobs have a $500 minimum charge."},{"q":"Is it cheaper to patch asphalt or replace the whole driveway?","a":"Patching, when only a few spots have failed. Replacing a driveway typically runs $10,000 to $15,000 and can reach $30,000. If the whole surface is alligatored, patching is the wrong repair and we will tell you to look at repaving."},{"q":"Are asphalt patching estimates free in Nampa?","a":"Yes. Estimates are free in Nampa and across the Treasure Valley. Call (208) 249-2183 or use the contact form."},{"q":"Does asphalt patching come with a warranty?","a":"Yes. Every job we do, patching included, carries a 2-year written workmanship warranty."},{"q":"Should a patched area be sealcoated afterward?","a":"Sealcoating and crack filling the pavement around a repair protect it. Sealcoating runs about $0.25 per square foot as a ballpark. New asphalt needs time to set before it is sealed, so ask us about timing when we quote the patch."}]}
+faq: {"title":"Asphalt patching cost in Nampa FAQ","items":[{"q":"How much does it cost to patch an asphalt driveway in Nampa?","a":"It depends on the driveway. We quote patching after seeing the damage, because the area, the surface condition, the prep and the type of repair all change the price. For comparison, an overlay runs about $3 per square foot and a full repave about $4."},{"q":"Is there a minimum charge for a small asphalt patching job?","a":"Yes. A crew and equipment have to be loaded and driven to the job, so small jobs have a $500 minimum charge."},{"q":"Is it cheaper to patch asphalt or replace the whole driveway?","a":"Patching, when only a few spots have failed. Replacing a driveway typically runs $10,000 to $15,000 and can reach $30,000. If the whole surface is alligatored, patching is the wrong repair and we will tell you to look at repaving."},{"q":"Are asphalt patching estimates free in Nampa?","a":"Yes. Estimates are free in Nampa and across the Treasure Valley. Call (208) 249-2183 or use the contact form."},{"q":"Does asphalt patching come with a warranty?","a":"Yes. Every job we do, patching included, carries a 2-year written workmanship warranty."},{"q":"Should a patched area be sealcoated afterward?","a":"Sealcoating and crack filling the pavement around a repair protect it. Sealcoating runs from about $0.25 to $1.50 per square foot, depending on prep. New asphalt needs time to set before it is sealed, so ask us about timing when we quote the patch."}]}
 cta: {"title":"Get a real number for your driveway or lot","text":["The only accurate price is one based on your pavement. Superior Striping is family-owned and veteran-owned, licensed and insured, and has worked in Nampa and the Treasure Valley for more than nine years. We will look at the damage, tell you whether it needs a patch, crack filling or something bigger, and put the price in writing."],"buttonLabel":"Get a free estimate","buttonHref":"/contact-us/"}
 ---
 
@@ -59,13 +59,13 @@ There is also a floor. A crew and a full set of equipment have to be loaded and 
 
 ## Is asphalt patching cheaper than repaving?
 
-Yes, when the damage is localized. Our ballpark for an overlay is about $3 per square foot and for a full repave about $4, and those rates apply to the whole driveway or lot. A patch repairs only the failed section. When the cracking is spread across the surface, patching stops making sense, and we will tell you so.
+Yes, when the damage is localized. Our ballpark for an overlay is about $3 per square foot and for [a full repave](/asphalt-paving/) about $4, and those rates apply to the whole driveway or lot. A patch repairs only the failed section. When the cracking is spread across the surface, patching stops making sense, and we will tell you so.
 
 | Work | Ballpark cost | When it fits |
 |---|---|---|
-| Sealcoating | About $0.25 per square foot | Sound asphalt that needs protection |
+| Sealcoating | [About $0.25 to $1.50 per square foot](/sealcoating-cost/), depending on prep | Sound asphalt that needs protection |
 | Asphalt patching | Quoted on site | Potholes, broken edges and failed spots |
-| Overlay | About $3 per square foot | Worn surface on a sound base |
+| [Overlay](/asphalt-paving/) | About $3 per square foot | Worn surface on a sound base |
 | Full repave | About $4 per square foot | Asphalt alligatored or cracked beyond maintenance |
 | Driveway replacement | $10,000 to $15,000, sometimes up to $30,000 | A driveway that is past saving |
 

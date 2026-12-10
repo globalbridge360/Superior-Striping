@@ -15,10 +15,13 @@ interface Props {
   /** Hub de áreas: cabecera a todo el ancho, mapa más grande y, a su lado, lo que entre por el slot `aside`.
       Sin la rejilla de ciudades ni el aviso de llamada (la página ya trae sus tarjetas de ciudad). */
   featured?: boolean;
+  /** `text` lleva enlaces en línea (clase `text-link`): se pinta como HTML */
+  html?: boolean;
 }
 // Los valores por defecto son los de la home. Un párrafo extra (con enlaces) entra por el slot, bajo `text`.
 const {
   featured = false,
+  html = false,
   title = 'Where we work in the Treasure Valley',
   text = 'Our base is in Nampa. We seal, stripe and repair parking lots and driveways across Canyon and Ada counties, from Caldwell to Boise.',
 } = Astro.props;
@@ -33,7 +36,7 @@ const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
         <Badge>Service areas</Badge>
         <h2 id="areas-title" class:list={['h-section mt-6', featured ? 'max-w-[17ch]' : 'max-w-[13ch]']} data-split>{title}</h2>
       </div>
-      <p class:list={['lead max-w-[34rem] text-ink-soft', !featured && 'mt-6']} data-reveal>{text}</p>
+      {html ? <p class:list={['lead max-w-[34rem] text-ink-soft', !featured && 'mt-6']} data-reveal set:html={text} /> : <p class:list={['lead max-w-[34rem] text-ink-soft', !featured && 'mt-6']} data-reveal>{text}</p>}
       {Astro.slots.has('default') && <p class="mt-5 max-w-[34rem] text-lg text-ink-soft" data-reveal><slot /></p>}
 
       {!featured && (

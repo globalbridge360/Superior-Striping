@@ -1,5 +1,5 @@
 ---
-title: "When to Do Asphalt Patching Before Winter, Treasure Valley | Superior Striping"
+title: "When to Do Asphalt Patching Before Winter | Superior Striping"
 description: "Book asphalt patching as soon as you see a pothole. Sealcoating ends October 15, but patching gets a job-specific date. Ask us for a free estimate."
 h1: "When to Do Asphalt Patching Before Winter in Treasure Valley?"
 ogTitle: "When to Do Asphalt Patching Before Winter in Treasure Valley?"
@@ -64,7 +64,7 @@ It depends on the width and the condition of the asphalt. A single crack up to a
 
 Our comparison of [asphalt patching and crack filling](/asphalt-patching-vs-crack-filling-boise-id/) goes through each type of damage. For narrow cracks, start with the [crack filling](/crack-filling/) service page.
 
-If the failure is spread across the whole surface, we will say so. A lot in that condition needs a conversation about an overlay or repaving, and a dozen small patches will not hold it together.
+If the failure is spread across the whole surface, we will say so. A lot in that condition needs a conversation about [an overlay or repaving](/asphalt-paving/), and a dozen small patches will not hold it together.
 
 ## Why patch a pothole before winter instead of waiting for spring?
 

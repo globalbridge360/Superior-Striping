@@ -3,6 +3,7 @@
 // mega menús de fotos (Services, Areas, Projects) y menú móvil a pantalla completa con niveles.
 // Vive fuera del contenedor de Barba: persiste entre páginas. Lógica en app.ts → initHeader / initMegaMenu / initMenu.
 import { Icon } from 'astro-icon/components';
+import GoogleLogo from './GoogleLogo.astro';
 import { Picture } from 'astro:assets';
 import Logo from './Logo.astro';
 import { site, cta } from '../data/site';
@@ -49,6 +50,7 @@ const half = Math.ceil(cityRows.length / 2);
           <span class="flex gap-[1.5px] text-orange" aria-hidden="true">
             {[0, 1, 2, 3, 4].map(() => <Icon name="ph:star-fill" size={11} />)}
           </span>
+          <GoogleLogo size={12} />
           {site.rating.value} from {site.rating.count} Google reviews
           <span class="sr-only">(opens in a new tab)</span>
         </a>
@@ -120,7 +122,7 @@ const half = Math.ceil(cityRows.length / 2);
           serviceTiles.map((t) => (
             <a href={t.href} class="ddproduct">
               <span class="ddphoto">
-                <Picture src={t.image.src} alt="" widths={[320, 520]} sizes="260px" formats={['avif', 'webp']} loading="lazy" class={t.position} />
+                <Picture src={t.image.src} alt="" widths={[320, 520]} width={520} sizes="260px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" class={t.position} />
               </span>
               <span class="ddcaption"><b>{t.label}</b></span>
             </a>
@@ -130,7 +132,7 @@ const half = Math.ceil(cityRows.length / 2);
       <div class="ddfoot">
         <a href={maintenanceCard.href} class="ddwide">
           <span class="ddthumb">
-            <Picture src={maintenanceCard.image.src} alt="" widths={[200, 320]} sizes="128px" formats={['avif', 'webp']} loading="lazy" />
+            <Picture src={maintenanceCard.image.src} alt="" widths={[200, 320]} width={320} sizes="128px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
           </span>
           <span class="min-w-0 flex-1">
             <b>{maintenanceCard.label}</b>
@@ -152,7 +154,7 @@ const half = Math.ceil(cityRows.length / 2);
       <div class="ddgrid">
         <a href={areasCard.href} class="ddhero">
           <span class="ddhero-photo">
-            <Picture src={areasCard.image.src} alt="" widths={[400, 640]} sizes="340px" formats={['avif', 'webp']} loading="lazy" />
+            <Picture src={areasCard.image.src} alt="" widths={[400, 640]} width={640} sizes="340px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
           </span>
           <span class="c">
             <span><b>{areasCard.label}</b><span>{areasCard.text}</span></span>
@@ -169,7 +171,7 @@ const half = Math.ceil(cityRows.length / 2);
                 <a href={r.href} class="ddrow ddrow--sm">
                   <span class:list={['ddthumb', r.art && 'ddthumb--art']}>
                     {(r.image || r.art) && (
-                      <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} sizes="72px" formats={['avif', 'webp']} loading="lazy" fallbackFormat="png" />
+                      <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} width={144} sizes="72px" formats={['avif', 'webp']} loading="lazy" fallbackFormat={r.image ? 'jpg' : 'png'} />
                     )}
                   </span>
                   <span>
@@ -189,7 +191,7 @@ const half = Math.ceil(cityRows.length / 2);
       <div class="ddgrid">
         <a href={projectsCard.href} class="ddhero">
           <span class="ddhero-photo">
-            <Picture src={projectsCard.image.src} alt="" widths={[400, 640]} sizes="340px" formats={['avif', 'webp']} loading="lazy" />
+            <Picture src={projectsCard.image.src} alt="" widths={[400, 640]} width={640} sizes="340px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
           </span>
           <span class="c">
             <span><b>{projectsCard.label}</b><span>{projectsCard.text}</span></span>
@@ -207,7 +209,7 @@ const half = Math.ceil(cityRows.length / 2);
                 <a href={r.href} class="ddrow" {...ext(r.href)}>
                   <span class:list={['ddthumb', r.icon && 'ddthumb--icon']}>
                     {r.image ? (
-                      <Picture src={r.image.src} alt="" widths={[192]} sizes="96px" formats={['avif', 'webp']} loading="lazy" />
+                      <Picture src={r.image.src} alt="" widths={[192]} width={192} sizes="96px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
                     ) : (
                       r.icon && <Icon name={r.icon} size={30} aria-hidden="true" />
                     )}
@@ -270,7 +272,7 @@ const half = Math.ceil(cityRows.length / 2);
       </span>
     </div>
     <a href={cta.href} class="mcard mrow" data-menu-close>
-      <Picture src={maintenanceCard.image.src} alt="" widths={[480, 800]} sizes="100vw" formats={['avif', 'webp']} loading="lazy" />
+      <Picture src={maintenanceCard.image.src} alt="" widths={[480, 800]} width={800} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
       <span class="v" aria-hidden="true"></span>
       <span class="c">
         <b>{cta.label}<span>Free in all seven cities we serve</span></b>
@@ -289,7 +291,7 @@ const half = Math.ceil(cityRows.length / 2);
         serviceTiles.map((t) => (
           <a href={t.href} class="ddproduct" data-menu-close>
             <span class="ddphoto">
-              <Picture src={t.image.src} alt="" widths={[320, 520]} sizes="45vw" formats={['avif', 'webp']} loading="lazy" />
+              <Picture src={t.image.src} alt="" widths={[320, 520]} width={520} sizes="45vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
             </span>
             <span class="ddcaption"><b>{t.label}</b></span>
           </a>
@@ -297,7 +299,7 @@ const half = Math.ceil(cityRows.length / 2);
       }
     </div>
     <a href={maintenanceCard.href} class="ddrow" data-menu-close>
-      <span class="ddthumb"><Picture src={maintenanceCard.image.src} alt="" widths={[192]} sizes="76px" formats={['avif', 'webp']} loading="lazy" /></span>
+      <span class="ddthumb"><Picture src={maintenanceCard.image.src} alt="" widths={[192]} width={192} sizes="76px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" /></span>
       <span><b>{maintenanceCard.label}</b><span>{maintenanceCard.text}</span></span>
       <i aria-hidden="true"><Icon name="ph:arrow-up-right-bold" size={14} /></i>
     </a>
@@ -314,7 +316,7 @@ const half = Math.ceil(cityRows.length / 2);
         <a href={r.href} class="ddrow" data-menu-close>
           <span class:list={['ddthumb', r.art && 'ddthumb--art']}>
             {(r.image || r.art) && (
-              <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} sizes="64px" formats={['avif', 'webp']} loading="lazy" fallbackFormat="png" />
+              <Picture src={(r.image ?? r.art)!.src} alt="" widths={[144]} width={144} sizes="64px" formats={['avif', 'webp']} loading="lazy" fallbackFormat={r.image ? 'jpg' : 'png'} />
             )}
           </span>
           <span><b>{r.label}</b><span>{r.text}</span></span>
@@ -335,7 +337,7 @@ const half = Math.ceil(cityRows.length / 2);
         <a href={r.href} class="ddrow" data-menu-close {...ext(r.href)}>
           <span class:list={['ddthumb', r.icon && 'ddthumb--icon']}>
             {r.image ? (
-              <Picture src={r.image.src} alt="" widths={[192]} sizes="64px" formats={['avif', 'webp']} loading="lazy" />
+              <Picture src={r.image.src} alt="" widths={[192]} width={192} sizes="64px" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
             ) : (
               r.icon && <Icon name={r.icon} size={26} aria-hidden="true" />
             )}
@@ -486,6 +488,10 @@ const half = Math.ceil(cityRows.length / 2);
   }
   .hdr[data-state='top'] .hdr__row {
     color: var(--color-paper);
+  }
+  /* Página que abre con un bloque claro (data-header-light): arriba, texto de tinta */
+  .hdr[data-state='top'][data-tone='light'] .hdr__row {
+    color: var(--color-ink);
   }
   body.mopen .hdr__row {
     color: var(--color-ink);
@@ -764,6 +770,11 @@ const half = Math.ceil(cityRows.length / 2);
     .ddpanel {
       display: none;
     }
+  }
+  /* Hasta que el cursor o el foco llegan al header, las hojas no se pintan: así sus miniaturas (lazy) no se
+     descargan al cargar la página. initMegaMenu pone data-primed antes de abrir. */
+  .ddpanel:not([data-primed]) .ddstage {
+    display: none;
   }
   .ddstage {
     position: relative;

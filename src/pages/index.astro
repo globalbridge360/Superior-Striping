@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
-import Services from '../components/sections/Services.astro';
+import ServicesRoad from '../components/sections/ServicesRoad.astro';
 import Process from '../components/sections/Process.astro';
 import Season from '../components/sections/Season.astro';
+import Story from '../components/sections/Story.astro';
+import Button from '../components/Button.astro';
 import Segments from '../components/sections/Segments.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import Work from '../components/sections/Work.astro';
@@ -20,6 +22,7 @@ import { getImage } from 'astro:assets';
 import { businessNode, websiteNode, faqNode, BUSINESS_ID } from '../data/schema';
 import { homeFaq } from '../data/faq-home';
 import { images } from '../data/images';
+import { getHeroPoster } from '../data/hero-poster';
 import { pages } from '../data/pages';
 import logo from '../assets/img/logo-superior-striping.png';
 
@@ -27,8 +30,10 @@ const site = 'https://superior-striping.com';
 const pageUrl = `${site}/`;
 const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
 const heroImg = await getImage({ src: images.heroPoster.src, width: 1600, format: 'jpg' });
+// LCP de la home: el póster del video del hero
+const heroPoster = await getHeroPoster();
 
-const title = 'Asphalt Sealcoating & Striping in Nampa & the Treasure Valley | Superior Striping';
+const title = 'Asphalt Sealcoating & Striping in Nampa, ID | Superior Striping';
 const description =
   'Business Rate named us the #1 asphalt and sealcoating contractor in Nampa. Most lots sealed in 1 to 2 days, 2-year warranty. Get a free estimate.';
 const ogTitle = 'Asphalt Sealcoating & Parking Lot Striping in Nampa, Idaho | Superior Striping';
@@ -88,15 +93,22 @@ const jsonLd = {
 ---
 
 <BaseLayout title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} namespace="home" jsonLd={jsonLd}>
+  <link slot="head" rel="preload" as="image" type="image/webp" href={heroPoster.src} fetchpriority="high" />
   <Hero />
   <LogoStrip headingLevel="p" />
   <About />
   <Recognition
     text="Business Rate named Superior Striping the #1 asphalt and sealcoating contractor in Nampa. We think it comes down to habits that take longer: commercial-grade sealer, cracks filled before anything else goes down, and lines laid out straight. A home driveway gets the same care as a large commercial parking lot. We are a BBB Accredited Business with an A+ rating."
   />
-  <Services />
+  <ServicesRoad />
   <Process />
-  <Work />
+  <Work tone="light" />
+  <Story id="asphalt-paving" title="Asphalt paving in Nampa and the Treasure Valley" paragraphs={[]} image={images.galPaveCaldwellRoller} position="object-[50%_35%]" surface="concrete">
+    <p class="lead" data-reveal>
+      Superior Striping does asphalt paving with our own crew and our own equipment, for driveways and parking lots that are past patching and sealing. We put down new asphalt over a prepared base, overlay worn pavement that still has a sound base, or tear out and replace what has failed. On a driveway in Caldwell, our crew graded about 2,500 square feet of base and laid hot-mix asphalt 2.5 to 3 inches thick:{' '}<a class="text-link" href="/case-studies/asphalt-driveway-paving-caldwell/">Asphalt Driveway Paving in Caldwell</a>.
+    </p>
+    <p data-reveal><Button href="/asphalt-paving/" label="See asphalt paving and overlay options" /></p>
+  </Story>
   <Season title="When is sealcoating season in Nampa and the Treasure Valley?">
     Sealcoating season in Idaho runs from May 15 to October 15. Sealer needs daytime highs around 70°F and nights that stay at 40°F or above, or it
     flakes and does not bond. Our calendar usually fills up in June, and the wait then runs 2 to 3 weeks.

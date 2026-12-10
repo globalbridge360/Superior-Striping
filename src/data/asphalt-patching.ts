@@ -47,7 +47,7 @@ export const when = {
     ['Alligator cracking in one area', 'Patching: the section is cut out and replaced'],
     ['A sunken spot or a utility cut', 'Patching, with the base rebuilt where it has settled'],
     ['Sound asphalt that has gone gray', `${a('/sealcoating/', 'Sealcoating')}, not a patch`],
-    ['Alligator cracking and failure across the whole surface', 'Repaving. We will tell you, and the decision is yours'],
+    ['Alligator cracking and failure across the whole surface', `${a('/asphalt-paving/', 'Repaving')}. We will tell you, and the decision is yours`],
   ],
 };
 
@@ -120,7 +120,7 @@ export const cost = {
   title: 'How much does asphalt repair cost?',
   paragraphs: [
     'We look at the damage on site, and the estimate is free. The asphalt repair quote comes in writing after the visit, before any work is scheduled. The price depends on how many patches there are, how big and how deep they are, and whether the base under them has to be rebuilt. Patching a failed section costs less than repaving, which runs about $4 per square foot as a ballpark.',
-    'For comparison, an overlay runs about $3 per square foot and sealcoating about $0.25. Those are ballpark figures; every job is quoted on site.',
+    `For comparison, ${a('/asphalt-paving/', 'an overlay')} runs about $3 per square foot and sealcoating about $0.25 to $1.50, depending on prep. Those are ballpark figures; every job is quoted on site.`,
     'As a general reference, U.S. home-cost guides put asphalt driveway repairs at about $2 to $5 per square foot, and a single pothole or saw-cut patch at roughly $150 to $400. Those are national figures for small residential repairs, not our rates. A full-depth patch with a rebuilt base costs more per square foot than a surface patch.',
     'We accept most payment methods. Ask about financing when you request your estimate.',
   ],
@@ -133,7 +133,7 @@ export const decisions = [
     id: 'patch-or-repave',
     title: 'Should you patch or repave?',
     paragraphs: [
-      'Patch when the damage is in a few places and the rest of the pavement is sound. Repave when the surface is alligatored or cracked all over, because each patch will sit next to asphalt that is about to fail. Our rule of thumb: once alligator cracking covers 25 to 35 percent of the surface, repaving makes more sense. We tell you which one we are looking at, and the decision is yours.',
+      `Patch when the damage is in a few places and the rest of the pavement is sound. Repave when the surface is alligatored or cracked all over, because each patch will sit next to asphalt that is about to fail. Our rule of thumb: once alligator cracking covers 25 to 35 percent of the surface, ${a('/asphalt-paving/', 'repaving makes more sense')}. We tell you which one we are looking at, and the decision is yours.`,
       'Some owners patch the worst spots to get a few more years out of a lot before replacing it. That can be a reasonable call. We will tell you it is a stopgap and not a fix.',
     ],
   },
@@ -159,7 +159,7 @@ export const audiences = {
     {
       art: ill.propDriveway,
       title: 'Driveways',
-      html: 'On a driveway, patching is usually one or two spots: a broken edge where a tire drops off the pavement, or a low spot that holds water. We look at the rest of the driveway at the same visit and tell you if anything else is close to failing.',
+      html: 'On a driveway, patching is usually one or two spots: a broken edge where a tire drops off the pavement, or a low spot that holds water. We look at the rest of the driveway at the same visit and tell you if anything else is close to failing. Once the patch has set, our <a class="text-link" href="/driveway-sealcoating/">driveway sealcoating</a> page explains how sealer protects it and the asphalt around it.',
     },
   ],
 };

@@ -1,5 +1,5 @@
 ---
-title: "How Long Does an Asphalt Patch Last? Lifespan & Repair Guide | Superior Striping"
+title: "How Long Does an Asphalt Patch Last? | Superior Striping"
 description: "How long an asphalt patch lasts depends on the method, the base and water. See which patches hold up in the Treasure Valley and get a free estimate."
 h1: "How Long Will an Asphalt Patch Last in the Treasure Valley?"
 ogTitle: "How Long Will an Asphalt Patch Last in the Treasure Valley?"
@@ -85,6 +85,6 @@ Keep water out of the pavement around it. Have new cracks filled while they are 
 
 ## When is it time to stop patching and repave?
 
-Stop patching when the failure is spread across most of the surface. Patching is for localized damage. If we see alligator cracking from edge to edge, we say so and point you to an overlay or repaving. As a ballpark, an overlay runs about $3 per square foot and repaving about $4. Every job is quoted on site.
+Stop patching when the failure is spread across most of the surface. Patching is for localized damage. If we see alligator cracking from edge to edge, we say so and point you to [an overlay or repaving](/asphalt-paving/). As a ballpark, an overlay runs about $3 per square foot and repaving about $4. Every job is quoted on site.
 
 For the cost side of a patch, read [how much asphalt patching costs in Nampa](/asphalt-patching-cost-nampa-id/). If the repair needs to happen this fall, [when to patch asphalt before winter](/when-to-do-asphalt-patching-before-winter-treasure-valley/) covers timing.

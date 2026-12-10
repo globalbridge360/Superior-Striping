@@ -8,6 +8,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro build && node scripts/checks/run-all.mjs",
+    "check:static": "node scripts/checks/run-all.mjs",
+    "check:sync-refs": "node scripts/checks/sync-refs.mjs",
+    "test:worker": "node --test tests/worker/",
+    "test:browser": "playwright test",
+    "test": "npm run check && npm run test:browser",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
@@ -26,6 +32,7 @@
   },
   "devDependencies": {
     "@iconify-json/ph": "^1.2.2",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro-icon": "^1.2.0",
     "sharp": "^0.35.5",

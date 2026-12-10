@@ -7,7 +7,7 @@ import { illustrations as ill } from './illustrations';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Asphalt Crack Filling & Sealing | 4.9 on Google - Superior Striping',
+  title: 'Asphalt Crack Filling & Sealing | Superior Striping',
   description:
     'Hot rubber crack filling that keeps water out of the base, for Treasure Valley lots and driveways. 2-year written warranty. Get a free estimate.',
   h1: 'Asphalt Crack Filling & Crack Sealing',
@@ -56,7 +56,7 @@ export const threshold = {
     ['Single cracks up to about 1/2 inch wide', 'Crack filling with hot rubber'],
     ['Cracks about 1/2 inch and wider, or with broken edges', a('/asphalt-patching/', 'Asphalt patching')],
     ['Alligator (spiderweb) cracking, potholes, sunken spots', 'Patching: the section is cut out and replaced'],
-    ['Cracking and failure across the whole surface', 'Repaving. We will tell you, and the decision is yours'],
+    ['Cracking and failure across the whole surface', `${a('/asphalt-paving/', 'Repaving')}. We will tell you, and the decision is yours`],
   ],
   highlight: 1,
   after: [
@@ -96,7 +96,7 @@ export const material = [
     art: ill.sealerCoats,
     stat: { value: 'May 15 to October 15', label: 'Our sealcoating season' },
     paragraphs: [
-      'Yes. Crack filling is part of every sealcoating job we do. The cracks are cleaned, blown out and filled with hot rubber before the first of two coats of sealer goes on. On residential jobs we sometimes include the crack filling as part of the deal. We also fill cracks on their own, without sealcoating, and we do that regularly.',
+      'Usually, yes. Crack filling is part of every sealcoating job we do. The cracks are cleaned, blown out and filled with hot rubber before the first of two coats of sealer goes on, and the filling is normally in the sealcoating quote. When it is not, for example on a surface with a lot of cracking, we tell you before the job and quote it as its own line. We also fill cracks on their own, without sealcoating, and we do that regularly.',
       'The order matters. Sealer is a coating, and it is too thin to bridge an open crack. If a lot is sealed over unfilled cracks, they show back through the new surface. Sealer does cover the fine stress cracks that are too narrow to take rubber, which is why the two jobs work together: rubber for the cracks you can see, sealer for the ones that are starting.',
       'Our sealcoating season runs from May 15 to October 15.',
     ],
@@ -124,9 +124,9 @@ export const compare = {
   columns: ['Repair', 'What it does', 'When it fits', 'Ballpark'],
   rows: [
     ['Crack filling', 'Seals single cracks with hot rubber', 'Cracks up to about 1/2 inch', 'Quoted on site'],
-    ['Sealcoating', 'Coats the whole surface, two coats', 'Sound asphalt, every 3 to 4 years', 'About $0.25 per sq ft'],
+    ['Sealcoating', 'Coats the whole surface, two coats', 'Sound asphalt, every 3 to 4 years', 'About $0.25 to $1.50 per sq ft, depending on prep'],
     ['Asphalt patching', 'Replaces a failed section', 'Potholes, alligator cracking, wide cracks', 'Quoted on site'],
-    ['Overlay', 'New layer over a sound base', 'Worn surface, good base', 'About $3 per sq ft'],
+    [a('/asphalt-paving/', 'Overlay'), 'New layer over a sound base', 'Worn surface, good base', 'About $3 per sq ft'],
     ['Repaving', 'Tears out and replaces the pavement', 'Failure across the surface', 'About $4 per sq ft'],
   ],
   note: 'These are ballpark figures. Every job is quoted on site.',
@@ -141,7 +141,7 @@ export const planning = [
     paragraphs: [
       'We look at the cracks on site, and the estimate is free. The quote for asphalt crack filling comes in writing after the visit, before any work is scheduled. The price depends on how many feet of crack there are, how wide and deep they run, and how much cleaning they need before the rubber goes in. Filling cracks costs far less than patching or repaving the same pavement later.',
       'As a general reference, crack filling in the U.S. typically runs from about $0.35 to $3.00 per linear foot. Manufacturer guidance puts typical crack sealing at $0.35 to $1.00 per linear foot, and home-cost guides list $1 to $3 for driveway work. Those are national figures, not our rates. Every job is quoted on site.',
-      'For a sense of scale, sealcoating runs about $0.25 per square foot, an overlay about $3 and a full repave about $4.',
+      `For a sense of scale, ${a('/sealcoating-cost/', 'sealcoating runs about $0.25 to $1.50 per square foot')} depending on prep, an overlay about $3 and a full repave about $4.`,
       'We accept most payment methods. Ask about financing when you request your estimate.',
     ],
   },
@@ -163,7 +163,7 @@ export const planning = [
     art: [ill.propRetail, ill.propDriveway],
     paragraphs: [
       `On a commercial lot, crack filling is one of the smallest lines in the maintenance budget, and it protects the rest of it. Property managers usually schedule it with sealcoating and ${a('/line-striping/', 'parking lot striping')}, in that order: cracks, sealer, then paint. Our ${a('/parking-lot-maintenance/', 'parking lot maintenance')} page explains how the pieces fit into a yearly plan.`,
-      `On a driveway, the cracks usually come up when a homeowner calls about sealcoating. We look at them during the estimate and tell you which ones take rubber and which ones are too wide. If you want to understand the repair before you call, read ${a('/asphalt-crack-repair-idaho-driveways/', 'how to repair cracks in an asphalt driveway')}.`,
+      `On a driveway, the cracks usually come up when a homeowner calls about ${a('/driveway-sealcoating/', 'sealcoating')}. We look at them during the estimate and tell you which ones take rubber and which ones are too wide. If you want to understand the repair before you call, read ${a('/asphalt-crack-repair-idaho-driveways/', 'how to repair cracks in an asphalt driveway')}.`,
     ],
   },
 ];

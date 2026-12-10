@@ -170,6 +170,7 @@ const dot = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-con
     factorsTitle={cost.factorsTitle}
     factors={cost.factors}
     outro={cost.outro}
+    html
   />
 
   {/* Momento propio: cuándo toca resellar y cuándo no conviene sellar, lado a lado */}
@@ -179,7 +180,7 @@ const dot = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-con
       <div class="rounded-[var(--radius-card)] bg-paper p-7 md:p-10" data-reveal>
         <div class="flex items-start justify-between gap-4">
           <Badge>Resealing</Badge>
-          <Media image={ill.timeSeason} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-40 md:w-40" imgClass="!object-contain" sizes="160px" widths={[320]} fallbackFormat="png" />
+          <Media image={ill.timeSeason} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-48 md:w-48" imgClass="!object-contain" sizes="(min-width: 768px) 192px, 112px" widths={[384]} fallbackFormat="png" />
         </div>
         <h2 id="interval-title" class="h-section max-w-[14ch]" data-split>{interval.title}</h2>
         <p class="lead mt-6 text-ink-soft">{interval.intro}</p>
@@ -200,7 +201,7 @@ const dot = 'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-con
       <div id="not-right" class="rounded-[var(--radius-card)] bg-paper p-7 md:p-10 lg:mt-14" role="group" aria-labelledby="not-right-title" data-reveal>
         <div class="flex items-start justify-between gap-4">
           <Badge>Straight talk</Badge>
-          <Media image={ill.patching} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-40 md:w-40" imgClass="!object-contain" sizes="160px" widths={[320]} fallbackFormat="png" />
+          <Media image={ill.patching} class="-mr-3 -mt-12 h-28 w-28 shrink-0 md:-mr-5 md:-mt-16 md:h-48 md:w-48" imgClass="!object-contain" sizes="(min-width: 768px) 192px, 112px" widths={[384]} fallbackFormat="png" />
         </div>
         <h2 id="not-right-title" class="h-section max-w-[14ch]" data-split>{notRight.title}</h2>
         <p class="lead mt-6 text-ink-soft">{notRight.intro}</p>

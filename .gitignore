@@ -16,3 +16,7 @@ dist/
 .DS_Store
 *.log
 npm-debug.log*
+
+# Tests de navegador (Playwright)
+test-results/
+playwright-report/

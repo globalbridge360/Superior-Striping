@@ -6,7 +6,6 @@ import type { ImageMetadata } from 'astro';
 
 import heroPoster from '../assets/img/hero-poster-new-striped-lot.jpg';
 import owner from '../assets/img/owner-scott-mitchell.webp';
-import crewTrailer from '../assets/img/crew-trailer-nampa.png';
 import crewTeam from '../assets/img/crew-team-trailer.webp';
 import blogAda from '../assets/img/blog-ada-stencil-striping.webp';
 import blogCrack from '../assets/img/blog-crack-filler-pour.webp';
@@ -145,12 +144,6 @@ export const images = {
     src: crewTeam,
     alt: 'Five Superior Striping crew members and their dog in front of the black company trailer',
     description: 'The Superior Striping crew in orange and yellow shirts with the trailer they bring to every job.',
-    location: 'Nampa, Idaho',
-  },
-  crewTrailer: {
-    src: crewTrailer,
-    alt: 'Superior Striping crew and their dog in front of the company trailer',
-    description: 'The Superior Striping crew with the service trailer they bring to every job.',
     location: 'Nampa, Idaho',
   },
   sealcoatCrew: {

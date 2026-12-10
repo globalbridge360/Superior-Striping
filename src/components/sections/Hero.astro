@@ -1,9 +1,9 @@
 ---
-import { getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
 import { images } from '../../data/images';
+import { getHeroPoster } from '../../data/hero-poster';
 import { site, cta, platforms } from '../../data/site';
 import medal from '../../assets/img/award-gold.png';
 
@@ -16,7 +16,7 @@ const awardImage = {
   alt: 'Gold medal with a trophy and #1',
   description: 'Superior Striping was named the #1 asphalt and sealcoating contractor in Nampa by Business Rate.',
 };
-const poster = await getImage({ src: images.heroPoster.src, width: 1600, format: 'webp', quality: 72 });
+const poster = await getHeroPoster();
 ---
 
 <section data-hero class="relative isolate flex min-h-[calc(100dvh-var(--strip-h))] overflow-hidden bg-asphalt text-paper">
@@ -41,8 +41,10 @@ const poster = await getImage({ src: images.heroPoster.src, width: 1600, format:
       Video of the Superior Striping crew at work: loading asphalt, paving and rolling a new lot, sealing cracks, and painting stall lines, arrows and ADA symbols.
     </p>
   </div>
+  {/* Velo: degradado vertical más una sombra arriba a la izquierda, donde la entrada y la nota de Google caen sobre
+      grava clara en algunos fotogramas del video (medido ~2:1 sin ella) */}
   <div
-    class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(17_24_29/0.55)_0%,rgb(17_24_29/0.15)_35%,rgb(17_24_29/0.35)_60%,rgb(17_24_29/0.92)_100%)]"
+    class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_40%_at_22%_20%,rgb(17_24_29/0.5),transparent_75%),linear-gradient(180deg,rgb(17_24_29/0.55)_0%,rgb(17_24_29/0.15)_35%,rgb(17_24_29/0.35)_60%,rgb(17_24_29/0.92)_100%)]"
     aria-hidden="true"
   >
   </div>

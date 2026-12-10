@@ -1,0 +1,577 @@
+{
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "WebPage",
+    "@id": "https://superior-striping.com/asphalt-paving/#webpage",
+    "url": "https://superior-striping.com/asphalt-paving/",
+    "name": "Asphalt Paving & Overlays | 4.9 on Google - Superior Striping",
+    "description": "Asphalt paving, overlays and new driveways from our own crew in the Treasure Valley. Callback in one business day, 2-year warranty. Get an estimate.",
+    "isPartOf": {
+     "@id": "https://superior-striping.com/#website"
+    },
+    "about": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "breadcrumb": {
+     "@id": "https://superior-striping.com/asphalt-paving/#breadcrumb"
+    },
+    "inLanguage": "en-US",
+    "dateModified": "2026-12-09"
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://superior-striping.com/asphalt-paving/#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://superior-striping.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Asphalt Paving & Overlays",
+      "item": "https://superior-striping.com/asphalt-paving/"
+     }
+    ]
+   },
+   {
+    "@type": "Service",
+    "@id": "https://superior-striping.com/asphalt-paving/#service",
+    "name": "Asphalt paving and overlays",
+    "serviceType": "Asphalt paving and overlays",
+    "description": "Asphalt paving, overlays and driveway replacement for pavement that is past patching and sealing.",
+    "provider": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "areaServed": [
+     {
+      "@type": "City",
+      "name": "Nampa",
+      "sameAs": "https://en.wikipedia.org/wiki/Nampa,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Boise",
+      "sameAs": "https://en.wikipedia.org/wiki/Boise,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Meridian",
+      "sameAs": "https://en.wikipedia.org/wiki/Meridian,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Caldwell",
+      "sameAs": "https://en.wikipedia.org/wiki/Caldwell,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Eagle",
+      "sameAs": "https://en.wikipedia.org/wiki/Eagle,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Kuna",
+      "sameAs": "https://en.wikipedia.org/wiki/Kuna,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Star",
+      "sameAs": "https://en.wikipedia.org/wiki/Star,_Idaho"
+     }
+    ],
+    "url": "https://superior-striping.com/asphalt-paving/"
+   },
+   {
+    "@type": "FAQPage",
+    "@id": "https://superior-striping.com/asphalt-paving/#faq",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How much does it cost to replace an asphalt driveway?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "As a ballpark, replacing a typical asphalt driveway runs $10,000 to $15,000 and can reach $30,000. Per square foot, a full repave is about $4 and an overlay about $3, and every job is quoted on site."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is an asphalt overlay cheaper than a full repave?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. An overlay runs about $3 per square foot against about $4 for a full repave, but it only works over a sound base; over a failed base the cheaper option cracks again and costs more in the end."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Should new asphalt paving be sealed right away?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. New asphalt needs 6 months to a year to set before the first sealcoat, and we come back to sealcoat for our paving customers at a 10% discount once that time has passed."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you sealcoat a driveway that really needs asphalt paving?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, for curb appeal, and we will tell you plainly that it is cosmetic: sealer and crack fill will not fix alligatored pavement. Some owners choose it to buy time before replacing the driveway."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How thick is the asphalt on a new paved driveway?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "We lay hot-mix asphalt 2.5 to 3 inches thick. On the Caldwell driveway in the case study, it went down over a graded, leveled base."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does asphalt paving come with a warranty?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Our paving work carries a 2-year written workmanship warranty."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is Superior Striping licensed and insured for asphalt paving?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Superior Striping is licensed and insured."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "url": "/asphalt-paving/",
+  "title": "Asphalt Paving & Overlays | 4.9 on Google - Superior Striping",
+  "description": "Asphalt paving, overlays and new driveways from our own crew in the Treasure Valley. Callback in one business day, 2-year warranty. Get an estimate.",
+  "h1": "Asphalt Paving & Overlays",
+  "ogTitle": "Asphalt Paving & Overlays | Superior Striping",
+  "ogDescription": "When asphalt is past patching and sealing: overlays at about $3 per square foot, repaving at about $4, and what to expect before and after.",
+  "robots": "index, follow",
+  "updated": "2026-12-09",
+  "fase": "L"
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "blocks": [
+    {
+     "t": "rating"
+    },
+    {
+     "t": "p",
+     "html": "When a driveway or parking lot is past patching and sealing, our own crew overlays it, repaves it or puts in new asphalt. We call back within one business day, the estimate is free, and the work has a 2-year written warranty. Superior Striping does asphalt paving across the Treasure Valley with our own crew and our own equipment. If we think patching and sealer will still do the job, we tell you that before we price a repave. You get a written quote before any work is scheduled. We are family-owned and veteran-owned, licensed and insured.",
+     "text": "When a driveway or parking lot is past patching and sealing, our own crew overlays it, repaves it or puts in new asphalt. We call back within one business day, the estimate is free, and the work has a 2-year written warranty. Superior Striping does asphalt paving across the Treasure Valley with our own crew and our own equipment. If we think patching and sealer will still do the job, we tell you that before we price a repave. You get a written quote before any work is scheduled. We are family-owned and veteran-owned, licensed and insured."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Free estimates",
+      "2-year written warranty",
+      "We tell you if patching will do"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respuesta-directa",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What is asphalt paving?"
+    },
+    {
+     "t": "p",
+     "html": "Asphalt paving is putting down new hot-mix asphalt. It can be a new driveway or lot over a prepared gravel base, a full replacement of pavement that has failed, or an overlay, which is a new layer over old asphalt that is still structurally sound. It is the most expensive asphalt job and the one that lasts longest.",
+     "text": "Asphalt paving is putting down new hot-mix asphalt. It can be a new driveway or lot over a prepared gravel base, a full replacement of pavement that has failed, or an overlay, which is a new layer over old asphalt that is still structurally sound. It is the most expensive asphalt job and the one that lasts longest."
+    },
+    {
+     "t": "p",
+     "html": "Everything else we do is maintenance on pavement that already exists. Paving is for when there is no pavement yet, or when what is there cannot be saved.",
+     "text": "Everything else we do is maintenance on pavement that already exists. Paving is for when there is no pavement yet, or when what is there cannot be saved."
+    }
+   ]
+  },
+  {
+   "id": "cuando-si-cuando-no",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "When is asphalt paving the right call?"
+    },
+    {
+     "t": "p",
+     "html": "Repaving is the right call when the pavement is alligatored or cracked beyond what sealcoat and crack filling can fix. If the damage is in a few spots, patching costs less. If the surface is sound and only gray, it needs sealcoating. We tell you which one we see, and the decision is yours.",
+     "text": "Repaving is the right call when the pavement is alligatored or cracked beyond what sealcoat and crack filling can fix. If the damage is in a few spots, patching costs less. If the surface is sound and only gray, it needs sealcoating. We tell you which one we see, and the decision is yours."
+    },
+    {
+     "t": "table",
+     "head": [
+      "What you see",
+      "What it needs"
+     ],
+     "rows": [
+      [
+       "Gray, dried-out asphalt with no structural damage",
+       "<a class=\"text-link\" href=\"/sealcoating/\">Sealcoating</a>"
+      ],
+      [
+       "Single cracks up to about 1/2 inch wide",
+       "<a class=\"text-link\" href=\"/crack-filling/\">Crack filling</a>"
+      ],
+      [
+       "Potholes or alligator cracking in a few places",
+       "<a class=\"text-link\" href=\"/asphalt-patching/\">Asphalt patching</a>"
+      ],
+      [
+       "A worn surface over a base that is still sound",
+       "An overlay"
+      ],
+      [
+       "Alligator cracking across the surface, or a base that has failed",
+       "Full repave or replacement"
+      ],
+      [
+       "No pavement yet",
+       "New asphalt over a prepared base"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Some owners are not ready to replace a driveway that needs it. We can still seal it for curb appeal. We call that a lipstick job, and we are clear that it improves the look and repairs nothing: crack fill will not fix everything on a surface like that.",
+     "text": "Some owners are not ready to replace a driveway that needs it. We can still seal it for curb appeal. We call that a lipstick job, and we are clear that it improves the look and repairs nothing: crack fill will not fix everything on a surface like that."
+    }
+   ]
+  },
+  {
+   "id": "por-audiencia",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Asphalt paving for driveways and parking lots"
+    },
+    {
+     "t": "p",
+     "html": "For a homeowner, driveway paving is a large purchase, and most people first want a straight answer on whether it is needed at all. We give that answer before we give a price. If the driveway can be saved with patching and sealer, that is what we quote. Once a paved driveway is ready for its first coat, our <a class=\"text-link\" href=\"/driveway-sealcoating/\">driveway sealcoating</a> page explains what comes next.",
+     "text": "For a homeowner, driveway paving is a large purchase, and most people first want a straight answer on whether it is needed at all. We give that answer before we give a price. If the driveway can be saved with patching and sealer, that is what we quote. Once a paved driveway is ready for its first coat, our driveway sealcoating page explains what comes next."
+    },
+    {
+     "t": "p",
+     "html": "For a commercial owner, paving a parking lot usually means planning around tenants and customers, then sealing and striping after the cure.",
+     "text": "For a commercial owner, paving a parking lot usually means planning around tenants and customers, then sealing and striping after the cure."
+    },
+    {
+     "t": "p",
+     "html": "We pave both residential driveways and commercial parking lots, and we have no maximum job size.",
+     "text": "We pave both residential driveways and commercial parking lots, and we have no maximum job size."
+    }
+   ]
+  },
+  {
+   "id": "tabla-comparativa",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Should you overlay, repave or replace your asphalt?"
+    },
+    {
+     "t": "p",
+     "html": "An overlay fits when the surface is worn but the base underneath is sound. A full repave or a replacement fits when the base has failed. We do all three kinds of work: new asphalt over a prepared base, overlays, and full reconstruction. The written quote lists what is included for your job.",
+     "text": "An overlay fits when the surface is worn but the base underneath is sound. A full repave or a replacement fits when the base has failed. We do all three kinds of work: new asphalt over a prepared base, overlays, and full reconstruction. The written quote lists what is included for your job."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Option",
+      "What it is",
+      "Ballpark"
+     ],
+     "rows": [
+      [
+       "Overlay (resurfacing)",
+       "A new layer of asphalt over existing pavement with a sound base",
+       "About $3 per sq ft"
+      ],
+      [
+       "Full repave",
+       "The old asphalt comes out and new asphalt goes down",
+       "About $4 per sq ft"
+      ],
+      [
+       "Driveway replacement",
+       "A typical residential driveway, torn out and replaced",
+       "$10,000 to $15,000, sometimes up to $30,000"
+      ],
+      [
+       "For comparison: sealcoating",
+       "Two coats of sealer on sound asphalt",
+       "About $0.25 to $1.50 per sq ft, depending on prep"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "These are ballpark figures. Every job is quoted on site.",
+     "text": "These are ballpark figures. Every job is quoted on site."
+    }
+   ]
+  },
+  {
+   "id": "overlay",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Can an asphalt overlay go over old pavement?"
+    },
+    {
+     "t": "p",
+     "html": "Yes, if the base under the old pavement is sound. An overlay puts a new wearing surface on top and resets the look and the ride. It does not fix a failed base: if the old asphalt is alligatored because the ground under it gave way, the new layer will crack in the same places.",
+     "text": "Yes, if the base under the old pavement is sound. An overlay puts a new wearing surface on top and resets the look and the ride. It does not fix a failed base: if the old asphalt is alligatored because the ground under it gave way, the new layer will crack in the same places."
+    },
+    {
+     "t": "p",
+     "html": "That is the question we answer at the estimate: is the problem in the top of the pavement or under it. Worn, weathered asphalt on a solid base is a good candidate for an overlay. Soft spots, sunken areas and alligator cracking point to the base, and those areas have to be dug out and rebuilt first, or the whole surface replaced.",
+     "text": "That is the question we answer at the estimate: is the problem in the top of the pavement or under it. Worn, weathered asphalt on a solid base is a good candidate for an overlay. Soft spots, sunken areas and alligator cracking point to the base, and those areas have to be dug out and rebuilt first, or the whole surface replaced."
+    }
+   ]
+  },
+  {
+   "id": "precio",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How much does asphalt paving cost?"
+    },
+    {
+     "t": "p",
+     "html": "As a ballpark, an asphalt overlay runs about $3 per square foot and a full repave about $4. Replacing a typical driveway costs $10,000 to $15,000 and can reach $30,000. Sealcoating, by comparison, runs about $0.25 to $1.50 per square foot, depending on prep. Every paving job is quoted on site.",
+     "text": "As a ballpark, an asphalt overlay runs about $3 per square foot and a full repave about $4. Replacing a typical driveway costs $10,000 to $15,000 and can reach $30,000. Sealcoating, by comparison, runs about $0.25 to $1.50 per square foot, depending on prep. Every paving job is quoted on site."
+    },
+    {
+     "t": "p",
+     "html": "That gap is why maintenance pays. Sealcoating every 3 to 4 years can extend the life of asphalt by roughly three times, for a small part of the cost of replacing it. Our <a class=\"text-link\" href=\"/sealcoating-cost/\">sealcoating cost</a> guide breaks that side down. Once the pavement is past that point, more sealer only improves the look.",
+     "text": "That gap is why maintenance pays. Sealcoating every 3 to 4 years can extend the life of asphalt by roughly three times, for a small part of the cost of replacing it. Our sealcoating cost guide breaks that side down. Once the pavement is past that point, more sealer only improves the look."
+    },
+    {
+     "t": "p",
+     "html": "What moves a paving price, in general: the square footage, how much old asphalt has to come out, the condition of the base, drainage and grading work, and how easy the site is to reach with trucks and a paver. The quote comes in writing after the visit, before any work is scheduled.",
+     "text": "What moves a paving price, in general: the square footage, how much old asphalt has to come out, the condition of the base, drainage and grading work, and how easy the site is to reach with trucks and a paver. The quote comes in writing after the visit, before any work is scheduled."
+    },
+    {
+     "t": "p",
+     "html": "We accept most payment methods. Ask about financing when you request your estimate.",
+     "text": "We accept most payment methods. Ask about financing when you request your estimate."
+    }
+   ]
+  },
+  {
+   "id": "proceso",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How is asphalt paving done?"
+    },
+    {
+     "t": "p",
+     "html": "Paving starts with the base. The area is graded and compacted, or the old surface is prepared for an overlay. Then hot-mix asphalt goes down through a paver, gets raked by hand at the edges and transitions, and is compacted with rollers. The new surface has to cure before it is sealed or striped.",
+     "text": "Paving starts with the base. The area is graded and compacted, or the old surface is prepared for an overlay. Then hot-mix asphalt goes down through a paver, gets raked by hand at the edges and transitions, and is compacted with rollers. The new surface has to cure before it is sealed or striped."
+    },
+    {
+     "t": "p",
+     "html": "The standard sequence in the trade:",
+     "text": "The standard sequence in the trade:"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Grade and prepare the base, or mill the existing surface for an overlay.",
+      "Compact the aggregate base.",
+      "Apply a tack coat when new asphalt goes over old.",
+      "Lay hot-mix asphalt with a paver.",
+      "Compact with rollers, and with a plate compactor at the edges.",
+      "Let it cure before sealing or striping."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "A driveway we paved in Caldwell shows the sequence on a real job. Our crew graded and leveled about 2,500 square feet of base with a track skid steer. We laid hot-mix asphalt 2.5 to 3 inches thick through a paver, raked the transitions by hand, and compacted the mat with a double drum roller and a plate compactor along the fence line. The photos are in the case study: <a class=\"text-link\" href=\"/case-studies/asphalt-driveway-paving-caldwell/\">Asphalt Driveway Paving in Caldwell</a>. Other jobs are in the <a class=\"text-link\" href=\"/case-studies/\">case studies</a>.",
+     "text": "A driveway we paved in Caldwell shows the sequence on a real job. Our crew graded and leveled about 2,500 square feet of base with a track skid steer. We laid hot-mix asphalt 2.5 to 3 inches thick through a paver, raked the transitions by hand, and compacted the mat with a double drum roller and a plate compactor along the fence line. The photos are in the case study: Asphalt Driveway Paving in Caldwell. Other jobs are in the case studies."
+    }
+   ]
+  },
+  {
+   "id": "como-funciona",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How does an asphalt paving estimate work?"
+    },
+    {
+     "t": "p",
+     "html": "You call or send the form, we call back within one business day, and we come out to look at the surface and the base. The estimate is free, and the written quote comes after the visit.",
+     "text": "You call or send the form, we call back within one business day, and we come out to look at the surface and the base. The estimate is free, and the written quote comes after the visit."
+    },
+    {
+     "t": "ol",
+     "items": [
+      "You send the form or call (208) 249-2183. We call back within one business day, Monday to Friday, 8 am to 8 pm.",
+      "We set a time to look at the surface and the base. The estimate is free.",
+      "You get a written quote after the visit, before any work is scheduled.",
+      "We put the job on the schedule."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "despues",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What happens after new asphalt goes down?"
+    },
+    {
+     "t": "p",
+     "html": "New asphalt needs time to set. Wait 6 months to a year before the first sealcoat, because sealing it right away is a mistake. We tell our paving customers this up front, and we come back to sealcoat at a 10% discount once that window has passed.",
+     "text": "New asphalt needs time to set. Wait 6 months to a year before the first sealcoat, because sealing it right away is a mistake. We tell our paving customers this up front, and we come back to sealcoat at a 10% discount once that window has passed."
+    },
+    {
+     "t": "p",
+     "html": "After that first seal, the pavement goes on the normal schedule: cracks filled as they appear, and two coats of sealer every 3 to 4 years, sooner with heavy traffic. On a commercial lot, <a class=\"text-link\" href=\"/line-striping/\">parking lot striping</a> follows the paving, and the whole plan is laid out on our <a class=\"text-link\" href=\"/parking-lot-maintenance/\">parking lot maintenance</a> page.",
+     "text": "After that first seal, the pavement goes on the normal schedule: cracks filled as they appear, and two coats of sealer every 3 to 4 years, sooner with heavy traffic. On a commercial lot, parking lot striping follows the paving, and the whole plan is laid out on our parking lot maintenance page."
+    },
+    {
+     "t": "p",
+     "html": "Paving carries the same 2-year written workmanship warranty as the rest of our work. To make a warranty claim, contact Scott Mitchell by phone, text or email with photos of the area, and we will tell you when we can come back out.",
+     "text": "Paving carries the same 2-year written workmanship warranty as the rest of our work. To make a warranty claim, contact Scott Mitchell by phone, text or email with photos of the area, and we will tell you when we can come back out."
+    }
+   ]
+  },
+  {
+   "id": "ciudades",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Where do we do asphalt paving?"
+    },
+    {
+     "t": "p",
+     "html": "Superior Striping is based in Nampa and does asphalt paving in seven Treasure Valley cities in Ada and Canyon counties. For large jobs we travel outside the valley, including McCall.",
+     "text": "Superior Striping is based in Nampa and does asphalt paving in seven Treasure Valley cities in Ada and Canyon counties. For large jobs we travel outside the valley, including McCall."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "<a class=\"text-link\" href=\"/\">Nampa</a>, our home base",
+      "<a class=\"text-link\" href=\"/boise-idaho/\">Boise</a>",
+      "<a class=\"text-link\" href=\"/meridian-idaho/\">Meridian</a>",
+      "<a class=\"text-link\" href=\"/caldwell-idaho/\">Caldwell</a>",
+      "<a class=\"text-link\" href=\"/eagle-idaho/\">Eagle</a>",
+      "<a class=\"text-link\" href=\"/kuna-idaho/\">Kuna</a>",
+      "<a class=\"text-link\" href=\"/star-idaho/\">Star</a>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Asphalt paving questions"
+    },
+    {
+     "t": "h3",
+     "text": "How much does it cost to replace an asphalt driveway?"
+    },
+    {
+     "t": "p",
+     "html": "As a ballpark, replacing a typical asphalt driveway runs $10,000 to $15,000 and can reach $30,000. Per square foot, a full repave is about $4 and an overlay about $3, and every job is quoted on site.",
+     "text": "As a ballpark, replacing a typical asphalt driveway runs $10,000 to $15,000 and can reach $30,000. Per square foot, a full repave is about $4 and an overlay about $3, and every job is quoted on site."
+    },
+    {
+     "t": "h3",
+     "text": "Is an asphalt overlay cheaper than a full repave?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. An overlay runs about $3 per square foot against about $4 for a full repave, but it only works over a sound base; over a failed base the cheaper option cracks again and costs more in the end.",
+     "text": "Yes. An overlay runs about $3 per square foot against about $4 for a full repave, but it only works over a sound base; over a failed base the cheaper option cracks again and costs more in the end."
+    },
+    {
+     "t": "h3",
+     "text": "Should new asphalt paving be sealed right away?"
+    },
+    {
+     "t": "p",
+     "html": "No. New asphalt needs 6 months to a year to set before the first sealcoat, and we come back to sealcoat for our paving customers at a 10% discount once that time has passed.",
+     "text": "No. New asphalt needs 6 months to a year to set before the first sealcoat, and we come back to sealcoat for our paving customers at a 10% discount once that time has passed."
+    },
+    {
+     "t": "h3",
+     "text": "Can you sealcoat a driveway that really needs asphalt paving?"
+    },
+    {
+     "t": "p",
+     "html": "Yes, for curb appeal, and we will tell you plainly that it is cosmetic: sealer and crack fill will not fix alligatored pavement. Some owners choose it to buy time before replacing the driveway.",
+     "text": "Yes, for curb appeal, and we will tell you plainly that it is cosmetic: sealer and crack fill will not fix alligatored pavement. Some owners choose it to buy time before replacing the driveway."
+    },
+    {
+     "t": "h3",
+     "text": "How thick is the asphalt on a new paved driveway?"
+    },
+    {
+     "t": "p",
+     "html": "We lay hot-mix asphalt 2.5 to 3 inches thick. On the Caldwell driveway in the case study, it went down over a graded, leveled base.",
+     "text": "We lay hot-mix asphalt 2.5 to 3 inches thick. On the Caldwell driveway in the case study, it went down over a graded, leveled base."
+    },
+    {
+     "t": "h3",
+     "text": "Does asphalt paving come with a warranty?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Our paving work carries a 2-year written workmanship warranty.",
+     "text": "Yes. Our paving work carries a 2-year written workmanship warranty."
+    },
+    {
+     "t": "h3",
+     "text": "Is Superior Striping licensed and insured for asphalt paving?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Superior Striping is licensed and insured.",
+     "text": "Yes. Superior Striping is licensed and insured."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Get an asphalt paving estimate"
+    },
+    {
+     "t": "p",
+     "html": "Send the form, call or text (208) 249-2183, or email <a class=\"text-link\" href=\"mailto:estimates@superior-striping.com\">estimates@superior-striping.com</a>. A few photos help. Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm. We come out, look at the surface and the base, and tell you whether it needs paving or whether patching and sealer will do. The written quote comes after the visit.",
+     "text": "Send the form, call or text (208) 249-2183, or email estimates@superior-striping.com. A few photos help. Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm. We come out, look at the surface and the base, and tell you whether it needs paving or whether patching and sealer will do. The written quote comes after the visit."
+    },
+    {
+     "t": "updated",
+     "text": "Updated December 2026."
+    }
+   ]
+  }
+ ]
+}

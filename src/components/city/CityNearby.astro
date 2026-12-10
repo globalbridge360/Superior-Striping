@@ -1,0 +1,73 @@
+---
+// Ciudades vecinas: el H2 y el párrafo del contenido, y cada enlace de su lista como tarjeta con la foto
+// de esa ciudad (city-photos.ts). El enlace al hub de áreas lleva la ilustración de conos.
+// El texto de cada tarjeta es el anchor del contenido, tal cual. Si la sección no trae lista (Eagle, Kuna, Star:
+// los enlaces van en el párrafo), las tarjetas salen de los enlaces del párrafo y el párrafo se queda como texto.
+// Las tarjetas están aprobadas por William (DESIGN.md §14, 2026-12-09): no se cambian por una banda con ilustración.
+import { Icon } from 'astro-icon/components';
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import { cities } from '../../data/site';
+import { cityPhotos } from '../../data/city-photos';
+import { illustrations as ill } from '../../data/illustrations';
+import type { Block } from '../../data/city-pages';
+
+interface Props {
+  id: string;
+  blocks: Block[];
+}
+const { id, blocks } = Astro.props;
+const h2 = blocks.find((b) => b.type === 'h2') as Extract<Block, { type: 'h2' }>;
+const paras = blocks.filter((b) => b.type === 'p') as Extract<Block, { type: 'p' }>[];
+const list = blocks.find((b) => b.type === 'ul') as Extract<Block, { type: 'ul' }> | undefined;
+const anchors = list ? list.items : paras.flatMap((p) => p.html.match(/<a href="[^"]+">[^<]+<\/a>/g) ?? []);
+const links = anchors.map((html) => {
+  const m = html.match(/<a href="([^"]+)">([^<]+)<\/a>/);
+  const href = m?.[1] ?? '/';
+  const city = cities.find((c) => c.href === href);
+  const label = m?.[2] ?? '';
+  return { href, label: label.charAt(0).toUpperCase() + label.slice(1), photo: city ? cityPhotos[city.name] : undefined };
+});
+---
+
+<section id={id} class="section-y relative isolate scroll-mt-24 bg-paper" aria-labelledby={`${id}-title`}>
+  <Pattern kind="topo" fade="top-left" />
+  <div class="site-container">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-x-16">
+      <div class="min-w-0">
+        <Badge>Cities</Badge>
+        <h2 id={`${id}-title`} class="h-section mt-5 max-w-[14ch]" data-split>{h2.text}</h2>
+      </div>
+      <div class="min-w-0">
+        {paras.map((p, i) => <p class:list={[i === 0 ? 'lead text-ink-soft' : 'mt-4 text-lg text-ink-soft', 'max-w-[34rem]']} data-reveal set:html={p.html.replaceAll('<a ', '<a class="text-link" ')} />)}
+      </div>
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-3 lg:mt-14">
+      {
+        links.map((l) => (
+          <li class="group relative isolate flex flex-row overflow-hidden rounded-[var(--radius-card)] bg-concrete sm:flex-col" data-reveal>
+            {l.photo ? (
+              <div class="relative w-[34%] shrink-0 sm:aspect-[4/3] sm:w-auto">
+                <Media image={l.photo.image} class="absolute inset-0" sizes="(min-width: 640px) 30vw, 34vw" widths={[400, 700, 1000]} />
+              </div>
+            ) : (
+              <div class="grid w-[34%] shrink-0 place-items-center sm:aspect-[4/3] sm:w-auto">
+                <Media image={ill.cones} class="h-24 w-24 sm:h-40 sm:w-40" imgClass="!object-contain" sizes="160px" widths={[320]} fallbackFormat="png" caption="none" />
+              </div>
+            )}
+            <div class="flex flex-1 items-center justify-between gap-3 p-5 sm:p-7">
+              <h3 class="h-card">
+                <a href={l.href} class="after:absolute after:inset-0">{l.label}</a>
+              </h3>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-asphalt transition-transform duration-500 group-hover:-rotate-45">
+                <Icon name="ph:arrow-right-bold" size={16} aria-hidden="true" />
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

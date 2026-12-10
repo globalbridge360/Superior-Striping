@@ -1,0 +1,7 @@
+---
+// Texto en src/data/city-pages/, composición en src/data/city-pages.ts, plantilla en src/components/city/CityPage.astro
+import CityPage from '../../../components/city/CityPage.astro';
+import { cityPageByUrl } from '../../../data/city-pages';
+---
+
+<CityPage page={cityPageByUrl('/boise-idaho/sealcoating/')} />

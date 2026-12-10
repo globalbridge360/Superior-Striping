@@ -1,4 +1,5 @@
 ---
+import { site as siteData } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import Story from '../../components/sections/Story.astro';
@@ -15,10 +16,10 @@ import { getImage } from 'astro:assets';
 const site = 'https://superior-striping.com';
 const pageUrl = `${site}/about-us/`;
 const personId = `${pageUrl}#scott-mitchell`;
-const ownerImg = await getImage({ src: images.owner.src, width: 1080, format: 'png' });
+const ownerImg = await getImage({ src: images.owner.src, width: 1080, format: 'jpg' });
 // Enlace dentro de un párrafo: en línea, mismo subrayado fino que .link-arrow
 const link = 'font-semibold underline decoration-1 underline-offset-[0.3em] hover:decoration-orange';
-const title = 'About Superior Striping | Veteran-Owned Asphalt Contractor Since 2017';
+const title = 'About Superior Striping | Veteran-Owned Asphalt Contractor';
 const description =
   'Veteran-owned, family-owned asphalt contractor in Nampa since 2017, rated 4.9 on Google. We call back in one business day. Request a free estimate.';
 const ogTitle = 'About Superior Striping | Veteran-Owned Asphalt Contractor in Nampa';
@@ -51,7 +52,7 @@ const jsonLd = {
       url: `${site}/`,
       foundingDate: '2017',
       founder: { '@id': personId },
-      sameAs: ['https://www.facebook.com/superiorstriping208', 'https://www.instagram.com/superiorstriping_/'],
+      sameAs: siteData.sameAs,
     },
     {
       '@type': 'Person',
@@ -87,7 +88,7 @@ const jsonLd = {
     position="object-[30%_center]"
   />
 
-  <Story id="who-we-are" badge="Who we are" title="Who is Superior Striping?" paragraphs={whoWeAre} image={images.crewTeam} layout="wide" position="object-[center_55%]" />
+  <Story id="who-we-are" badge="Who we are" title="Who is Superior Striping?" paragraphs={whoWeAre} image={images.crewTeam} layout="wide" position="object-[center_55%]" html />
 
   <Story
     id="owner"
@@ -146,7 +147,8 @@ const jsonLd = {
 
   <ServiceAreas
     title="Where does Superior Striping work?"
-    text="We work out of Nampa and cover seven cities in the Treasure Valley: Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. That is Canyon County and Ada County. We work on commercial parking lots and home driveways in all seven. We also travel for larger jobs outside the valley, including McCall."
+    html
+    text={`We work out of Nampa and cover seven cities in the Treasure Valley: Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. That is Canyon County and Ada County. We work on commercial parking lots and <a class="text-link" href="/driveway-sealcoating/">home driveways</a> in all seven. We also travel for larger jobs outside the valley, including McCall.`}
   >
     See the full list of <a class={link} href="/areas-we-serve/">areas we serve</a>, or go back to the <a class={link} href="/">Superior Striping</a> home page for services in Nampa.
   </ServiceAreas>

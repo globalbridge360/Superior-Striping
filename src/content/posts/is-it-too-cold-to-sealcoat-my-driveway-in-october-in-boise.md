@@ -1,5 +1,5 @@
 ---
-title: "Is It Too Cold to Sealcoat in October in Boise? | Superior Striping"
+title: "Is October Too Cold to Sealcoat in Boise? | Superior Striping"
 description: "Our sealcoating season in Boise ends October 15. Sealer needs highs near 70°F and nights of 40°F or more. Check your date and call for a free estimate."
 h1: "Is It Too Cold to Sealcoat Your Driveway in October in Boise?"
 ogTitle: "Is It Too Cold to Sealcoat Your Driveway in October in Boise?"
@@ -22,7 +22,7 @@ cta: {"title":"Ask us about your date","text":["Tell us where the driveway is an
 
 After the middle of the month, yes. Our sealcoating season in Boise and the rest of the Treasure Valley ends October 15. Sealer needs a daytime high around 70°F and an overnight low of 40°F or more, and by mid-October Boise nights often drop below that even when the afternoons are pleasant.
 
-We do [asphalt sealcoating](/sealcoating/) from May 15 to October 15. Every fall we get calls from homeowners who look at a dry, gray driveway and want it sealed before winter. Early October is often fine. Late October almost never is. The number that decides it is the overnight low, not the afternoon high.
+We do [asphalt sealcoating](/sealcoating/) from May 15 to October 15. Every fall we get calls from homeowners who look at [a dry, gray driveway and want it sealed](/driveway-sealcoating/) before winter. Early October is often fine. Late October almost never is. The number that decides it is the overnight low, not the afternoon high.
 
 </div>
 

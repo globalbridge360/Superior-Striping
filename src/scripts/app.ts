@@ -6,8 +6,11 @@ import barba from '@barba/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+import { initServicesRoad } from './services-road';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -35,6 +38,7 @@ function initHeader() {
   const update = () => {
     const y = window.scrollY;
     header.dataset.state = y > FLIP ? 'solid' : 'top';
+    syncHeaderTone();
     const body = document.body.classList;
     if (y <= heroH() || body.contains('mopen') || body.contains('ddon')) {
       header.dataset.hidden = 'false';
@@ -45,6 +49,17 @@ function initHeader() {
   };
   window.addEventListener('scroll', update, { passive: true });
   update();
+}
+
+/** La fila del header es clara (texto papel) arriba porque casi toda página abre con un bloque oscuro. Si el primer
+ *  bloque es claro (lo marca con data-header-light, p. ej. /contact-us/), arriba se pinta con texto de tinta. */
+function syncHeaderTone() {
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (!header) return;
+  // Durante una transición de Barba conviven los dos contenedores: manda el último (la página nueva)
+  const containers = document.querySelectorAll('[data-barba="container"]');
+  const first = containers[containers.length - 1]?.firstElementChild;
+  header.dataset.tone = first?.hasAttribute('data-header-light') ? 'light' : 'dark';
 }
 
 /* ---------------- Mega menú (escritorio) ---------------- */
@@ -71,8 +86,13 @@ function initMegaMenu() {
     bar.style.setProperty('--dx', b.left - a.left + 'px');
     bar.style.setProperty('--dw', String(b.width - 18));
   };
+  // Las miniaturas del panel empiezan a bajar cuando el cursor entra en el header (antes de llegar a la pestaña)
+  const prime = () => { if (!panel.hasAttribute('data-primed')) panel.setAttribute('data-primed', ''); };
+  header.addEventListener('pointerenter', prime);
+  dd.addEventListener('focusin', prime);
   const set = (name: string | null) => {
     if (name === cur) return;
+    if (name) prime();
     cur = name;
     const open = !!cur;
     let hit: HTMLElement | null = null;
@@ -198,9 +218,21 @@ function initMenu() {
     target?.querySelector<HTMLElement>(name === 'root' ? 'a, button' : '[data-back]')?.focus({ preventScroll: true });
   };
 
+  // Con el menú abierto, el resto de la página queda inerte: Tab no sale de la cabecera y la hoja (trampa de foco)
+  // (solo los que no estaban ya inertes, como el panel del megamenú, y al cerrar se devuelven esos mismos)
+  let inerted: HTMLElement[] = [];
   const setOpen = (v: boolean) => {
     if (v === open) return;
     open = v;
+    if (v) {
+      inerted = [...document.body.children].filter(
+        (el): el is HTMLElement => el instanceof HTMLElement && !el.inert && !el.contains(toggle) && !el.contains(sheet),
+      );
+      inerted.forEach((el) => (el.inert = true));
+    } else {
+      inerted.forEach((el) => (el.inert = false));
+      inerted = [];
+    }
     clearTimeout(hideT);
     toggle.setAttribute('aria-expanded', String(v));
     toggle.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
@@ -241,17 +273,29 @@ let closeMobileMenu = () => {};
 /* ---------------- Animaciones por página ---------------- */
 let pageCtx: gsap.Context | null = null;
 
-function heroIntro(scope: Element) {
+/* Entrada del hero. En la primera carga la hace el CSS (global.css, keyframes hero-*): el texto se pinta
+   visible en el primer render, sin esperar a este script, y aquí solo se monta el parallax de la foto.
+   Al navegar con Barba (`isNav`) la página nueva se prepara tapada por la cortina, así que la entrada
+   completa (líneas con máscara, raya y fundidos) no retrasa ningún pintado que el visitante vea. */
+function heroIntro(scope: Element, isNav: boolean) {
   const hero = scope.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
   const title = hero.querySelector<HTMLElement>('[data-hero-title]');
   const stripe = hero.querySelector<HTMLElement>('[data-hero-stripe]');
   const media = hero.querySelector<HTMLElement>('[data-hero-media]');
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
+  if (media) {
+    gsap.to(media, {
+      yPercent: 12,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
+  if (!isNav) return;
+
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   if (media) tl.fromTo(media, { scale: 1.12 }, { scale: 1, duration: 2.2 }, 0);
   if (title) {
-    gsap.set(title, { visibility: 'visible' });
     SplitText.create(title, {
       type: 'lines',
       mask: 'lines',
@@ -264,16 +308,8 @@ function heroIntro(scope: Element) {
   }
   // La pasada de la máquina de striping: la raya se pinta de izquierda a derecha
   if (stripe) tl.fromTo(stripe, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power3.inOut' }, 0.7);
-  tl.to(hero.querySelectorAll('[data-hero-fade]'), { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.9);
+  tl.fromTo(hero.querySelectorAll('[data-hero-fade]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.9);
   tl.from(hero.querySelectorAll('[data-hero-card]'), { y: 40, opacity: 0, duration: 1.2 }, 1.1);
-
-  if (media) {
-    gsap.to(media, {
-      yPercent: 12,
-      ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
-  }
 }
 
 function splitHeadings(scope: Element) {
@@ -424,8 +460,18 @@ function patterns(scope: Element) {
 /* Texto que se "escribe" con el scroll (Canopy): cada letra pasa de tenue a sólida */
 function scrollWrite(scope: Element) {
   scope.querySelectorAll<HTMLElement>('[data-scroll-write]').forEach((el) => {
+    // Accesibilidad: un <p> no admite aria-label (lo que pondría SplitText por defecto). El párrafo partido
+    // queda oculto al lector de pantalla y una copia sr-only, justo detrás, conserva el texto de corrido.
+    if (!el.nextElementSibling?.hasAttribute('data-scroll-write-text')) {
+      const copy = document.createElement('p');
+      copy.className = 'sr-only';
+      copy.setAttribute('data-scroll-write-text', '');
+      copy.textContent = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+      el.after(copy);
+    }
     SplitText.create(el, {
       type: 'words,chars',
+      aria: 'hidden',
       autoSplit: true,
       onSplit(self) {
         // Opacidad en vez de color: funciona igual en tema claro y oscuro
@@ -621,7 +667,8 @@ function estimateForm(scope: Element) {
       submit.classList.toggle('hidden', !last);
       nextBtn.disabled = !valid(i);
       err.classList.add('hidden');
-      if (!reduceMotion) gsap.fromTo(steps[i], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: 'expo.out' });
+      // La primera pregunta ya está pintada desde el HTML: solo se animan los cambios de paso (sin parpadeo al cargar)
+      if (!reduceMotion && focus) gsap.fromTo(steps[i], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: 'expo.out' });
       if (focus) {
         const target = steps[i].querySelector<HTMLInputElement>('input:checked') ?? steps[i].querySelector<HTMLInputElement>('input, textarea');
         target?.focus({ preventScroll: true });
@@ -740,7 +787,7 @@ function heroVideo(container: Element) {
   });
 }
 
-function initPage(container: Element) {
+function initPage(container: Element, isNav = false) {
   heroVideo(container);
   mobileBar(container);
   pageCtx?.revert();
@@ -748,10 +795,14 @@ function initPage(container: Element) {
   if (reduceMotion) {
     reviews(container);
     workCarousel(container);
+    // Carretera de Services: con movimiento reducido queda dibujada y estática (no hay Barba que limpiar)
+    initServicesRoad(container, () => lenis);
     return;
   }
   pageCtx = gsap.context(() => {
-    heroIntro(container);
+    // Primero la sección fijada (pin) de Services, para que los ScrollTrigger de debajo midan con su espacio
+    const stopRoad = initServicesRoad(container, () => lenis);
+    heroIntro(container, isNav);
     scrollWrite(container);
     patterns(container);
     areasMap(container);
@@ -761,7 +812,10 @@ function initPage(container: Element) {
     parallaxImages(container);
     serviceStack(container);
     marquee(container);
-    return () => stopWork();
+    return () => {
+      stopWork();
+      stopRoad();
+    };
   }, container);
   reviews(container);
   faq(container);
@@ -826,6 +880,8 @@ function initBarba() {
       {
         name: 'stripe-pass',
         async leave() {
+          // Desde aquí las entradas del hero las hace GSAP (tapadas por la cortina), no el CSS de primera carga
+          document.documentElement.classList.add('is-nav');
           closeMegaMenu();
           closeMobileMenu();
           lenis?.stop();
@@ -848,8 +904,9 @@ function initBarba() {
           await syncHead(next.html);
           lenis?.scrollTo(0, { immediate: true, force: true });
           window.scrollTo(0, 0);
-          initPage(next.container);
+          initPage(next.container, true);
           markCurrentNav();
+          syncHeaderTone();
           if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]);
           await nextFrame();
           await nextFrame();

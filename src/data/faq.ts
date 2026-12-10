@@ -34,7 +34,7 @@ export const hero = {
   title: 'Asphalt Sealcoating & Parking Lot Striping FAQ',
   lead: 'These are the questions we hear most about asphalt sealcoating, parking lot striping, crack filling and patching in the Treasure Valley. The answers come from how we do the work at Superior Striping, with our own numbers for season, cure time, coats and cost.',
   // Datos cortos sacados de las respuestas de esta página
-  facts: ['Season: May 15 to October 15', 'Walk on it in 2 hours, drive in 24', 'Two coats on every job', 'About $0.25 per square foot'],
+  facts: ['Season: May 15 to October 15', 'Walk on it in 2 hours, drive in 24', 'Two coats on every job', 'About $0.25 to $1.50 per sq ft'],
 };
 
 export const groups: FaqGroup[] = [
@@ -64,7 +64,7 @@ export const groups: FaqGroup[] = [
       },
       {
         q: 'What should I do to get a driveway ready for sealcoating?',
-        html: '<p>Three things. Turn the sprinklers and any other water off, move every vehicle off the asphalt, and keep people and pets inside until the surface has cured. We handle the cleaning. Sealcoat does not stick to dirt, so the <a href="/sealcoating/">sealcoating crew</a> brooms and blows the surface down to bare asphalt before any sealer goes on.</p>',
+        html: '<p>Three things. Turn the sprinklers and any other water off, move every vehicle off the asphalt, and keep people and pets inside until the surface has cured. We handle the cleaning. Sealcoat does not stick to dirt, so the <a href="/driveway-sealcoating/">sealcoating crew</a> brooms and blows the surface down to bare asphalt before any sealer goes on.</p>',
       },
       {
         q: 'Does sealcoating keep potholes from forming?',
@@ -109,7 +109,7 @@ export const groups: FaqGroup[] = [
     items: [
       {
         q: 'Is crack filling included when you sealcoat?',
-        html: '<p>Crack filling is a step in every sealcoating job we do. The cracks are cleaned, blown out and filled with hot rubber before the first coat of sealer goes down. On some residential jobs we include it in the price. You can also book <a href="/crack-filling/">crack filling on its own</a> between sealcoats, as new cracks open.</p>',
+        html: '<p>Crack filling is a step in every sealcoating job we do. The cracks are cleaned, blown out and filled with hot rubber before the first coat of sealer goes down. It is normally in the sealcoating quote. When it is not, for example when there is a lot of cracking, we tell you before the job and quote it as its own line. You can also book <a href="/crack-filling/">crack filling on its own</a> between sealcoats, as new cracks open.</p>',
       },
       {
         q: 'What do you use for asphalt crack filling?',
@@ -121,7 +121,7 @@ export const groups: FaqGroup[] = [
       },
       {
         q: 'Should I patch my asphalt or repave it?',
-        html: '<p>Patch it when the damage is in a few places: a pothole, a broken edge, a sunken spot. Once alligator cracking covers 25 to 35 percent of the surface, repaving makes more sense than patching. When a surface is past sealing we will tell you, and we pave with our own equipment. If only parts of it have failed, <a href="/asphalt-patching/">pothole repair and patching</a> is the cheaper way to keep it in service.</p>',
+        html: '<p>Patch it when the damage is in a few places: a pothole, a broken edge, a sunken spot. Once alligator cracking covers 25 to 35 percent of the surface, repaving makes more sense than patching. When a surface is past sealing we will tell you, and <a href="/asphalt-paving/">we pave with our own equipment</a>. If only parts of it have failed, <a href="/asphalt-patching/">pothole repair and patching</a> is the cheaper way to keep it in service.</p>',
       },
       {
         q: 'How long does an asphalt patch last, and when can I drive on it?',
@@ -136,20 +136,20 @@ export const groups: FaqGroup[] = [
     items: [
       {
         q: 'How much does sealcoating cost per square foot?',
-        html: '<p>About $0.25 per square foot, as a ballpark. Every job is quoted on site, because the condition of the asphalt changes the prep. Small jobs have a $500 minimum charge. <a href="/sealcoating/">A sealcoating estimate</a> is free. Call (208) 249-2183 or send the form on our contact page.</p>',
+        html: '<p><a href="/sealcoating-cost/">About $0.25 to $1.50 per square foot</a>. Every job is quoted on site, because the condition of the asphalt decides how much cleaning and prep it needs, and prep is most of the price. Small jobs have a $500 minimum charge. <a href="/sealcoating/">A sealcoating estimate</a> is free. Call (208) 249-2183 or send the form on our contact page.</p>',
       },
       {
         q: 'What makes a sealcoating quote go up or down?',
-        html: '<p>Prep, mostly. A dirty surface takes longer to clean, and so does one where grass has grown over the edges. The number and depth of the cracks matter, and so does a surface left pitted by years without sealer. Slope and oil stains are not big factors. Asphalt that still shows some sealer from 3 or 4 years ago is in better shape, which is a reason to keep <a href="/sealcoating/">sealcoating on schedule</a>.</p>',
+        html: '<p>Prep, mostly. A dirty surface takes longer to clean, and so does one where grass has grown over the edges. The number and depth of the cracks matter, and so does a surface left pitted by years without sealer. Slope is not a big factor, and light oil stains are part of normal prep. We quote heavy, soaked-in stains separately. Asphalt that still shows some sealer from 3 or 4 years ago is in better shape, which is a reason to keep <a href="/sealcoating/">sealcoating on schedule</a>.</p>',
       },
       {
         q: 'Is sealcoating cheaper than resurfacing or repaving?',
-        html: '<p>By a wide margin. As ballparks, <a href="/sealcoating/">sealcoating</a> runs about $0.25 per square foot, an overlay about $3 and a full repave about $4. Replacing a driveway costs $10,000 to $30,000. Sealing every few years can make asphalt last roughly three times as long, but only on a surface that is still sound.</p>',
+        html: '<p>By a wide margin. As ballparks, <a href="/sealcoating/">sealcoating</a> runs from about $0.25 to $1.50 per square foot depending on prep, an overlay about $3 and a full repave about $4. Replacing a driveway costs $10,000 to $30,000. Sealing every few years can make asphalt last roughly three times as long, but only on a surface that is still sound.</p>',
         table: {
           columns: ['Option', 'Ballpark cost', 'When it fits'],
           rows: [
-            ['Sealcoating', 'About $0.25 per sq ft', 'The asphalt is sound and needs protection'],
-            ['Overlay (resurfacing)', 'About $3 per sq ft', 'The surface is worn but the base is sound'],
+            ['Sealcoating', 'About $0.25 to $1.50 per sq ft, depending on prep', 'The asphalt is sound and needs protection'],
+            ['<a href="/asphalt-paving/">Overlay (resurfacing)</a>', 'About $3 per sq ft', 'The surface is worn but the base is sound'],
             ['Full repave', 'About $4 per sq ft', 'The asphalt is alligatored or cracked past what sealer can do'],
           ],
           note: 'These are ballpark figures. Every job is quoted on site.',

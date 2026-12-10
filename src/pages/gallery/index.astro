@@ -7,13 +7,13 @@ import Button from '../../components/Button.astro';
 import { businessNode, BUSINESS_ID } from '../../data/schema';
 import { cta } from '../../data/site';
 import { images } from '../../data/images';
-import { hero, groups, where, cases } from '../../data/gallery';
+import { hero, groups, where, cases, galleryFull } from '../../data/gallery';
 import { getImage } from 'astro:assets';
 import logo from '../../assets/img/logo-superior-striping.png';
 
 const site = 'https://superior-striping.com';
 const pageUrl = `${site}/gallery/`;
-const title = 'Project Gallery: Sealcoating & Striping Photos | Superior Striping';
+const title = 'Sealcoating & Striping Project Photos | Superior Striping';
 const description =
   'Photos of real Superior Striping jobs in the Treasure Valley: sealcoating, parking lot striping, crack filling and patching. Get a free estimate.';
 const ogTitle = 'Asphalt Project Gallery | Superior Striping';
@@ -28,7 +28,7 @@ const photos = await Promise.all(
   groups
     .flatMap((g) => g.items)
     .map(async ({ image }) => {
-      const img = await getImage({ src: image.src, width: Math.min(image.src.width, 1600), format: 'jpg' });
+      const img = await galleryFull(image);
       const [city, region] = (image.location ?? '').split(', ');
       return {
         '@type': 'ImageObject',

@@ -80,7 +80,7 @@ const long = title.length > 55;
     <h1 id="page-title" class:list={['mt-6', long ? 'post-hero__title--long max-w-[24ch]' : 'h-section max-w-[20ch]']} data-hero-title data-split>{title}</h1>
     <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
     <p class="mt-8 flex items-center gap-3.5" data-hero-fade>
-      <Picture src={images.owner.src} alt="" widths={[96]} sizes="44px" formats={['avif', 'webp']} class="h-11 w-11 shrink-0 rounded-full object-cover" />
+      <Picture src={images.owner.src} alt="" widths={[96]} width={96} sizes="44px" formats={['avif', 'webp']} fallbackFormat="jpg" class="h-11 w-11 shrink-0 rounded-full object-cover" />
       <span class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
         <span class="font-semibold text-paper">{author}</span>
         {

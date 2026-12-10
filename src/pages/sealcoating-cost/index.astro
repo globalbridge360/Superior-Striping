@@ -1,0 +1,75 @@
+---
+// Contenido: src/data/page-content/sealcoating-cost.json (generado de contenido/06-fase-2/sealcoating-cost.md). Precios tal cual.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Story from '../../components/sections/Story.astro';
+import Compare from '../../components/sections/Compare.astro';
+import Duo from '../../components/sections/Duo.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Season from '../../components/sections/Season.astro';
+import Blocks from '../../components/Blocks.astro';
+import { images } from '../../data/images';
+import { reader, strip } from '../../data/page-content';
+import content from '../../data/page-content/sealcoating-cost.json';
+
+const R = reader(content as any);
+const { meta } = R;
+const hero = R.ps('hero');
+const tbl = (id: string) => {
+  const t = R.table(id)!;
+  return { columns: t.head.map(strip), rows: t.rows };
+};
+const per = tbl('respuesta-directa');
+const cmp = tbl('comparativa');
+const fac = tbl('factores');
+const answer = R.ps('respuesta-directa');
+const cmpPs = R.ps('comparativa');
+const facPs = R.ps('factores');
+const diy = { id: 'diy', title: R.title('diy'), paragraphs: R.ps('diy').map((p) => p.html) };
+const varPs = R.ps('variacion');
+const variation = { id: 'variation', title: R.title('variacion'), paragraphs: [varPs[0].html, varPs[1].html], list: R.ul('variacion').map(strip), outro: [varPs[2].html] };
+const cta = R.ps('cta');
+// El Article del contenido no trae image (Google la pide): se añade la imagen Open Graph del sitio
+const schema = {
+  ...R.schema,
+  '@graph': (R.schema as any)['@graph'].map((n: any) =>
+    n['@type'] === 'Article' && !n.image ? { ...n, image: { '@type': 'ImageObject', url: 'https://superior-striping.com/og/superior-striping-og.jpg' } } : n,
+  ),
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} namespace="sealcoating-cost" jsonLd={schema}>
+  <PageHero
+    title={meta.h1}
+    lead={hero[1].text}
+    aside={hero[0].text}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Sealcoating Cost' }]}
+    facts={R.ul('hero').map(strip)}
+    rating
+    image={images.svcSealcoating}
+    position="object-[50%_45%]"
+    estimate={{ service: 'Sealcoating' }}
+  />
+
+  <Compare id="per-square-foot" title={R.title('respuesta-directa')} intro={`${answer[0].text} ${answer[1].text}`} columns={per.columns} rows={per.rows} html emphasis />
+
+  <Compare id="compared" tone="dark" title={R.title('comparativa')} intro={cmpPs[0].text} columns={cmp.columns} rows={cmp.rows} after={[cmpPs[1].html, cmpPs[2].html]} html emphasis={false} />
+
+  <Story id="driveway" title={R.title('driveway')} paragraphs={[]} image={images.galSealDriveway} surface="paper">
+    <Blocks blocks={R.body('driveway')} lead />
+  </Story>
+
+  <Story id="parking-lot" title={R.title('parking-lot')} paragraphs={[]} surface="concrete">
+    <Blocks blocks={R.body('parking-lot')} lead />
+  </Story>
+
+  <Compare id="factors" title={R.title('factores')} intro={facPs[0].text} columns={fac.columns} rows={fac.rows} after={[facPs[1].html]} html emphasis={false} />
+
+  <Duo blocks={[diy, variation]} surface="concrete" />
+
+  <Faq items={R.faq('faq')} title={R.title('faq')} intro="" link={null} />
+
+  <Season id="quote" title={R.title('cta')} image={images.sealcoatCrew} showLogo={false} phone>
+    <Fragment set:html={`${cta[0].html}<br><br>${cta[1].html}`} />
+  </Season>
+</BaseLayout>

@@ -2,6 +2,7 @@
 // Hero de página interior: foto a sangre con velo asfalto, más bajo que el de la home, mismo H1, raya naranja y CTA.
 // Reutiliza los ganchos de entrada del hero (data-hero-*), así la barra móvil se esconde mientras se ve.
 import { Icon } from 'astro-icon/components';
+import GoogleLogo from '../GoogleLogo.astro';
 import Button from '../Button.astro';
 import Media from '../Media.astro';
 import EstimateForm from '../EstimateForm.astro';
@@ -15,13 +16,16 @@ interface Props {
   /** Migas: la última es la página actual y no lleva enlace */
   crumbs?: { label: string; href?: string }[];
   /** Datos cortos bajo el CTA (2 a 4) */
-  facts?: string[];
+  /** Un dato puede llevar enlace (p. ej. la acreditación BBB a su perfil) */
+  facts?: (string | { label: string; href: string })[];
   /** Foto de fondo a sangre. Original de 1920 px de ancho o más: se ve a pantalla completa. */
   image?: SiteImage;
   /** Encuadre de la foto (clase object-position) */
   position?: string;
   /** Nota de Google enlazada al perfil, como primer dato bajo el CTA */
   rating?: boolean;
+  /** La nota de Google va encima del H1 en vez de en la fila de datos (páginas de ciudad: es la primera línea de su contenido) */
+  ratingFirst?: boolean;
   /** Segundo párrafo en tarjeta de cristal (como la del hero de la home): a la derecha en escritorio, bajo los datos en móvil */
   aside?: string;
   /** Formulario configurador compacto en el hero (páginas de servicio, área × servicio y hub de áreas).
@@ -32,7 +36,7 @@ interface Props {
   /** Atribución de la foto cuando su licencia la pide (p. ej. "Photo: Autor, CC BY 4.0") */
   credit?: string;
 }
-const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, aside, estimate, scenic = false, credit } = Astro.props;
+const { title, lead, crumbs = [], facts = [], image, position = 'object-center', rating = false, ratingFirst = false, aside, estimate, scenic = false, credit } = Astro.props;
 
 const MIN_WIDTH = 1920;
 if (image && image.src.width < MIN_WIDTH) {
@@ -52,7 +56,9 @@ if (image && image.src.width < MIN_WIDTH) {
     image && (
       <>
         <div class="absolute inset-0 -z-20" data-hero-media>
-          <Media image={image} class="h-full w-full" imgClass={position} sizes="100vw" widths={[640, 1024, 1600, 2160]} priority />
+          {/* Calidad 50 y paso de 828 px: en móvil la foto va tras un velo denso y es lo que más pesa antes del primer
+              pintado (medido: ~107 KB → ~41 KB en Kuna); con 64 y sin 828 el LCP móvil de Lighthouse subía ~0,3 s */}
+          <Media image={image} class="h-full w-full" imgClass={position} sizes="100vw" widths={[640, 828, 1024, 1600, 2160]} quality={50} priority />
         </div>
         <div class:list={['hero-shade absolute inset-0 -z-10', scenic && 'hero-shade--scenic']} aria-hidden="true" />
         {credit && <p class="absolute bottom-2 right-3 z-10 text-[0.68rem] text-paper/60">{credit}</p>}
@@ -80,6 +86,16 @@ if (image && image.src.width < MIN_WIDTH) {
           </nav>
         )
       }
+      {
+        rating && ratingFirst && (
+          <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-paper/90 underline decoration-paper/40 underline-offset-4 hover:decoration-orange" data-hero-fade>
+            <Icon name="ph:star-fill" size={18} class="text-orange" aria-hidden="true" />
+            <GoogleLogo size={15} />
+            {site.rating.value} stars from {site.rating.count} reviews on Google
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        )
+      }
       <h1 id="page-title" class="h-page mt-3 max-w-[15ch]" data-hero-title data-split>{title}</h1>
       <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
       {
@@ -92,7 +108,7 @@ if (image && image.src.width < MIN_WIDTH) {
       <p class:list={['lead max-w-[36rem] text-paper/90', estimate ? 'mt-6 lg:mt-8' : 'mt-8']} data-hero-fade><slot name="lead">{lead}</slot></p>
       {estimate && aside && <p class="mt-4 max-w-[36rem] text-paper/80" data-hero-fade>{aside}</p>}
       <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
-        {!estimate && <Button href={cta.href} label={cta.label} />}
+        {!estimate && <slot name="cta"><Button href={cta.href} label={cta.label} /></slot>}
         <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
           <Icon name="ph:phone-fill" size={20} class="text-orange" aria-hidden="true" />
           {estimate ? `Or call ${site.phone}` : site.phone}
@@ -115,12 +131,13 @@ if (image && image.src.width < MIN_WIDTH) {
       )
     }
     {
-      (facts.length > 0 || rating) && (
+      (facts.length > 0 || (rating && !ratingFirst)) && (
         <ul class:list={['flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/90', estimate ? 'lg:col-start-1 lg:row-start-2' : 'mt-10', aside && !estimate && 'lg:mr-[26rem]']} data-hero-fade>
-          {rating && (
+          {rating && !ratingFirst && (
             <li class="w-full sm:w-auto">
               <a href={site.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex min-h-10 items-center gap-2 font-semibold underline decoration-paper/40 underline-offset-4 hover:decoration-orange">
                 <Icon name="ph:star-fill" size={18} class="text-orange" aria-hidden="true" />
+                <GoogleLogo size={15} />
                 {site.rating.value} stars from {site.rating.count} reviews on Google
                 <span class="sr-only">(opens in a new tab)</span>
               </a>
@@ -129,7 +146,11 @@ if (image && image.src.width < MIN_WIDTH) {
           {facts.map((f) => (
             <li class="flex items-center gap-2">
               <Icon name="ph:check-circle-fill" size={18} class="text-orange" aria-hidden="true" />
-              {f}
+              {typeof f === 'string' ? f : (
+                <a href={f.href} target="_blank" rel="nofollow noopener" class="underline decoration-paper/40 underline-offset-4 hover:decoration-orange">
+                  {f.label}<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -157,9 +178,11 @@ if (image && image.src.width < MIN_WIDTH) {
       linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 70%, transparent) 0%, transparent 28%);
   }
   /* Paisaje: velo suave, solo lo justo para leer el texto a la izquierda y abajo */
+  /* El tramo más denso empieza donde empieza el texto (borde del contenedor de 1424 px), no en el borde de la
+     pantalla: en monitores de 1920 y 2560 px las migas y la nota seguían sobre cielo claro con el velo a medias. */
   .hero-shade--scenic {
     background:
-      linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 62%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 30%, transparent) 50%, transparent 100%),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 62%, transparent) max(0px, calc(50% - 712px)), color-mix(in srgb, var(--color-asphalt) 30%, transparent) 50%, transparent 100%),
       linear-gradient(0deg, color-mix(in srgb, var(--color-asphalt) 55%, transparent) 0%, transparent 40%),
       linear-gradient(180deg, color-mix(in srgb, var(--color-asphalt) 50%, transparent) 0%, transparent 22%);
   }

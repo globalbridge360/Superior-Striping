@@ -5,7 +5,7 @@ import { illustrations as ill } from './illustrations';
 import { site, platforms } from './site';
 
 export const whoWeAre = [
-  'Superior Striping is a local asphalt maintenance company in Nampa, owned by Scott Mitchell. We are veteran-owned, family-owned, licensed and insured. Our work is sealcoating, parking lot striping, crack filling, asphalt patching, and bollards, parking blocks and signs, for businesses and homeowners in the Treasure Valley. We also pave with our own equipment, haul rock and repair gravel driveways. Every job has a 2-year written workmanship warranty.',
+  'Superior Striping is a local asphalt maintenance company in Nampa, owned by Scott Mitchell. We are veteran-owned, family-owned, licensed and insured. Our work is sealcoating, parking lot striping, crack filling, asphalt patching, and bollards, parking blocks and signs, for businesses and homeowners in the Treasure Valley. We also <a class="text-link" href="/asphalt-paving/">pave with our own equipment</a>, haul rock and repair gravel driveways. Every job has a 2-year written workmanship warranty.',
   'We are not a franchise and we are not a crew that follows the season from state to state. We are local to the Treasure Valley and have been for a long time.',
 ];
 
@@ -41,7 +41,7 @@ export const howWeWork = [
   {
     art: ill.unsure,
     title: 'We tell you when sealing is the wrong call',
-    text: "If the asphalt is badly alligatored or broken up, sealcoat won't fix it. We say that before you pay for it, and we point you to patching or repaving.",
+    html: "If the asphalt is badly alligatored or broken up, sealcoat won't fix it. We say that before you pay for it, and we point you to patching or <a class=\"text-link\" href=\"/asphalt-paving/\">repaving</a>.",
   },
 ];
 

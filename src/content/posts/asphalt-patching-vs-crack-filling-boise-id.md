@@ -1,5 +1,5 @@
 ---
-title: "Asphalt Patching vs. Crack Filling in Boise, ID | Superior Striping"
+title: "Asphalt Patching vs. Crack Filling in Boise | Superior Striping"
 description: "Cracks up to about 1/2 inch get hot rubber. Potholes, broken edges and alligator cracking get a patch. See which your Boise lot needs. Free estimate."
 h1: "Does my Boise parking lot need asphalt patching or crack filling?"
 ogTitle: "Asphalt Patching vs. Crack Filling in Boise, ID"
@@ -55,7 +55,7 @@ A parking lot needs asphalt patching when a section has failed and no longer hol
 
 Alligator cracking is the one owners most often hope to fill. The webbed pattern means the pavement has broken under load, and filling the lines leaves the failure in place.
 
-If the same damage runs across most of the lot, patching stops making sense. When we see that, we say so and point you toward an overlay or repaving. You can see what a patch job looks like in our case study on [asphalt patching at a Maverik gas station in Boise](/case-studies/maverik-gas-station-asphalt-patching-boise/).
+If the same damage runs across most of the lot, patching stops making sense. When we see that, we say so and point you toward [an overlay or repaving](/asphalt-paving/). You can see what a patch job looks like in our case study on [asphalt patching at a Maverik gas station in Boise](/case-studies/maverik-gas-station-asphalt-patching-boise/).
 
 ## Asphalt patching vs. crack filling at a glance
 
