@@ -923,7 +923,14 @@ function initBarba() {
   });
 
   // Ya sin el contenedor anterior, se vuelven a medir las posiciones por si algo cambió de alto
-  barba.hooks.after(() => {
+  barba.hooks.after((data) => {
+    // Tag Manager vive fuera del contenedor de Barba y no se vuelve a ejecutar: cada navegación avisa a mano.
+    // La primera carga ya la cuenta GTM; aquí solo entran las transiciones (hay contenedor anterior).
+    if (data?.current?.container) {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: 'virtual_pageview', page_path: location.pathname, page_title: document.title });
+    }
     ScrollTrigger.refresh();
     // Enlace con ancla (p. ej. /areas-we-serve/#cities): tras revelar la página, baja a esa sección
     const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;

@@ -12,6 +12,8 @@ export const site = {
   // Clave pública del widget Cloudflare Turnstile del formulario (vacía = sin widget).
   // La clave secreta va como secreto del Worker (TURNSTILE_SECRET_KEY), nunca aquí.
   turnstileSiteKey: '0x4AAAAAAGksXgSisXDCTSk2',
+  // Contenedor de Google Tag Manager. Solo se carga en el build de producción (ver BaseLayout)
+  gtmId: 'GTM-KT2VM76R',
   street: '2710 S Banner Ct',
   city: 'Nampa',
   region: 'ID',
