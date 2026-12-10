@@ -628,6 +628,13 @@ function loadTurnstile(): Promise<Turnstile> {
   return turnstileReady;
 }
 
+/* Aviso a Tag Manager: Barba no recarga el <head>, así que el dataLayer se alimenta a mano. Nunca datos personales */
+function pushDataLayer(event: Record<string, unknown>) {
+  const w = window as unknown as { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push(event);
+}
+
 /* Formulario de presupuesto: una pregunta a la vez */
 function estimateForm(scope: Element) {
   scope.querySelectorAll<HTMLFormElement>('[data-estimate]').forEach((form) => {
@@ -734,6 +741,9 @@ function estimateForm(scope: Element) {
         showError('One moment, we’re checking the form is from a person. Try sending again in a few seconds.');
         return;
       }
+      // Si la trampa está rellena el servidor responde "ok" sin enviar nada: ahí no se cuenta un lead
+      const isBot = !!form.querySelector<HTMLInputElement>('[name="company-website"]')?.value.trim();
+      const service = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value;
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
       try {
@@ -749,6 +759,8 @@ function estimateForm(scope: Element) {
         done.classList.remove('hidden');
         done.focus();
         if (!reduceMotion) gsap.from(done, { opacity: 0, y: 16, duration: 0.7, ease: 'expo.out' });
+        // Conversión: una vez por envío correcto, solo con valores no personales
+        if (!isBot) pushDataLayer({ event: 'generate_lead', form_name: 'estimate', page_path: location.pathname, ...(service ? { service } : {}) });
       } catch {
         showError('We couldn’t send your request. Please call or text us at (208) 249-2183.');
       } finally {
@@ -923,7 +935,12 @@ function initBarba() {
   });
 
   // Ya sin el contenedor anterior, se vuelven a medir las posiciones por si algo cambió de alto
-  barba.hooks.after(() => {
+  barba.hooks.after((data) => {
+    // Tag Manager vive fuera del contenedor de Barba y no se vuelve a ejecutar: cada navegación avisa a mano.
+    // La primera carga ya la cuenta GTM; aquí solo entran las transiciones (hay contenedor anterior).
+    if (data?.current?.container) {
+      pushDataLayer({ event: 'virtual_pageview', page_path: location.pathname, page_title: document.title });
+    }
     ScrollTrigger.refresh();
     // Enlace con ancla (p. ej. /areas-we-serve/#cities): tras revelar la página, baja a esa sección
     const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;

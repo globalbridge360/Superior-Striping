@@ -15,6 +15,8 @@
     // Sirve dist/404.html con estado 404
     "not_found_handling": "404-page"
   },
+  // Dominio propio en producción (ya conectado en el panel de Cloudflare). www lo redirige una regla de la zona
+  "routes": [{ "pattern": "superior-striping.com", "custom_domain": true }],
   "observability": { "enabled": true },
   // Destino y remitente de los leads. Secretos aparte: RESEND_API_KEY y TURNSTILE_SECRET_KEY
   "vars": {
