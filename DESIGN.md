@@ -585,6 +585,11 @@ Pasa esta lista entera antes de entregar una página nueva o una sección cambia
   - Eventos, también en el contenedor: `click_call_superior` (clic en un enlace `tel:`; lo detecta un activador de clic de GTM) y `generate_lead` (lo empuja `src/scripts/app.ts` al dataLayer solo tras un envío correcto del formulario, con `form_name`, `page_path` y `service`; nunca datos personales y nunca si el campo trampa `company-website` viene relleno).
   - Las páginas vistas al navegar con Barba las cuenta la medición mejorada de GA4 (cambio de historial). `app.ts` empuja además `virtual_pageview` al dataLayer, pero ninguna etiqueta lo usa y no se crea una: contaría cada visita dos veces.
   Por qué: así lo dejó configurado William el 2026-12-10 al pasar el dominio a Cloudflare; la medición de WordPress usaba otro contenedor.
+- **A2 · 2026-12-11 — El formulario de presupuesto lleva `id="superior-estimate-form"` en el propio `<form>`.**
+  - Va en `src/components/EstimateForm.astro`, en el elemento `<form>` y no en su contenedor. No se cambia ni se quita sin actualizar antes el contenedor de GTM.
+  - El id tiene que ser único: `EstimateForm` se usa una sola vez por página.
+  - Los envíos llegan a `estimates@superior-striping.com` (`LEAD_TO` en `wrangler.jsonc`), con todos los campos del formulario.
+  Por qué: el cliente lo pidió el 2026-12-11 para identificar el formulario en Google Tag Manager y configurar la conversión.
 
 ## 15. Pendientes y decisiones abiertas
 
