@@ -1,5 +1,7 @@
 // Registro de páginas publicadas. Alimenta sitemap.xml y el sitemap HTML (/sitemap/).
 // Añadir aquí cada página nueva cuando exista. Solo páginas 200, canónicas e indexables.
+import { caseStudies, newCaseOrder } from './case-studies';
+
 export interface PageEntry {
   path: string;
   /** H1 de la página, tal como lo fija su archivo de contenido: es el texto del enlace en /sitemap/ */
@@ -37,12 +39,14 @@ export const pages: PageEntry[] = [
   { path: '/reviews/', title: 'Superior Striping Customer Reviews', section: 'core', lastmod: '2026-12-09' },
   { path: '/faq/', title: 'Asphalt Sealcoating & Parking Lot Striping FAQ', section: 'core', lastmod: '2026-11-29' },
   { path: '/gallery/', title: 'Asphalt Project Gallery', section: 'core', lastmod: '2026-11-29' },
-  { path: '/case-studies/', title: 'Asphalt Project Case Studies', section: 'case-studies', lastmod: '2026-11-29' },
+  { path: '/case-studies/', title: 'Asphalt Project Case Studies', section: 'case-studies', lastmod: '2026-12-14' },
   { path: '/case-studies/vision-bioenergy-asphalt-maintenance-nampa/', title: 'Industrial Asphalt Maintenance in Nampa', section: 'case-studies', lastmod: '2026-11-29' },
   { path: '/case-studies/maverik-gas-station-asphalt-patching-boise/', title: 'Gas Station Asphalt Patching in Boise', section: 'case-studies', lastmod: '2026-11-29' },
   { path: '/case-studies/eagle-forest-products-sealcoating-striping/', title: 'Commercial Sealcoating & Striping in Eagle', section: 'case-studies', lastmod: '2026-11-29' },
   { path: '/case-studies/church-parking-lot-striping-boise/', title: 'Church Parking Lot Striping in Boise', section: 'case-studies', lastmod: '2026-11-29' },
   { path: '/case-studies/asphalt-driveway-paving-caldwell/', title: 'Asphalt Driveway Paving in Caldwell', section: 'case-studies', lastmod: '2026-11-29' },
+  // Casos de 2026-12-14 (src/data/cases/), en el orden de newCaseOrder
+  ...newCaseOrder.map((slug) => ({ path: `/case-studies/${slug}/`, title: caseStudies.find((c) => c.slug === slug)!.title, section: 'case-studies' as const, lastmod: '2026-12-14' })),
   { path: '/blog/', title: 'Asphalt Maintenance Tips for Treasure Valley Property Owners', section: 'posts', lastmod: '2026-11-29' },
   { path: '/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/', title: 'Is It Too Cold to Sealcoat Your Driveway in October in Boise?', section: 'posts', lastmod: '2026-11-29' },
   { path: '/does-sealcoating-really-prevent-cracks-in-the-treasure-valley/', title: 'The Honest Truth: Does Sealcoating Really Prevent Cracks in Idaho?', section: 'posts', lastmod: '2026-11-26' },

@@ -20,7 +20,7 @@ export const meta = {
 };
 
 /** Slugs de src/data/case-studies.ts que acompañan a la página hasta que llegue un caso de bollards propio */
-export const caseSlugs = ['church-parking-lot-striping-boise'];
+export const caseSlugs = ['les-schwab-asphalt-maintenance-nampa', 'chapala-restaurant-parking-lot-maintenance-nampa'];
 
 export const hero = {
   lead: 'We set bollards, parking blocks and signs where drivers keep ignoring the paint. We call back within one business day and the estimate is free. Every job carries a 2-year written warranty.',

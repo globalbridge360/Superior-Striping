@@ -35,7 +35,8 @@ export interface CaseStudy {
   measure?: { value: string; unit: string; label: string; approx?: boolean; extra?: { value: string; label: string } };
   /** Ficha del trabajo en el hero */
   sheet: { label: string; value: string }[];
-  problem: { title: string; paragraphs: string[] };
+  /** `image` + `note`: ilustración del problema junto al texto, rotulada "Illustration" (no es una foto del trabajo) */
+  problem: { title: string; paragraphs: string[]; image?: SiteImage; note?: string; position?: string };
   work: {
     title: string;
     intro?: string;
@@ -53,6 +54,36 @@ export interface CaseStudy {
   related: { title: string; html: string[] };
   /** @id de los servicios del caso para `about` del Article */
   aboutServices: string[];
+}
+
+// Casos nuevos (paquete de 2026-12-10): cada archivo de src/data/cases/ exporta un CaseStudy. El orden de la lista
+// es el de "siguiente caso" y el de las tarjetas por ciudad del hub.
+export const newCaseOrder = [
+  'copart-asphalt-maintenance-nampa',
+  'les-schwab-asphalt-maintenance-nampa',
+  'dallan-woods-marketplace-sealcoating-nampa',
+  'chapala-restaurant-parking-lot-maintenance-nampa',
+  'church-god-prophecy-sealcoating-nampa',
+  'hillview-church-sealcoating-boise',
+  'savannah-plaza-sealcoating-boise',
+  'meridian-library-parking-lot-maintenance',
+  'jakers-parking-lot-sealcoating-meridian',
+  'meineke-parking-lot-maintenance-meridian',
+  'franklin-building-supply-sealcoating-caldwell',
+  'edmark-plaza-sealcoating-striping-caldwell',
+  'custom-rx-pharmacy-parking-lot-maintenance-kuna',
+  'star-mercantile-parking-lot-maintenance-star',
+  'foothills-church-sealcoating-striping-garden-city',
+  'arctic-circle-sealcoating-payette',
+];
+function newCases(): CaseStudy[] {
+  const mods = import.meta.glob<Record<string, CaseStudy>>('./cases/*.ts', { eager: true });
+  const all = Object.values(mods).flatMap((m) => Object.values(m));
+  return newCaseOrder.map((slug) => {
+    const c = all.find((x) => x.slug === slug);
+    if (!c) throw new Error(`Caso sin archivo en src/data/cases/: ${slug}`);
+    return c;
+  });
 }
 
 const withText = (image: SiteImage, alt: string, description: string): SiteImage => ({ ...image, alt, description });
@@ -423,6 +454,8 @@ export const caseStudies: CaseStudy[] = [
     },
     aboutServices: ['/asphalt-paving/#service'],
   },
+  // Casos del paquete de 2026-12-10: uno por archivo en src/data/cases/, en el orden de `newCaseOrder`
+  ...newCases(),
 ];
 
 export const casePath = (c: Pick<CaseStudy, 'slug'>) => `/case-studies/${c.slug}/`;
@@ -434,26 +467,35 @@ export const caseCover = (c: CaseStudy): SiteImage | undefined => c.cover ?? c.p
 export const hub = {
   title: 'Asphalt Project Case Studies',
   metaTitle: 'Asphalt Project Case Studies | Superior Striping',
-  description: 'Five documented asphalt jobs in Nampa, Boise, Eagle and Caldwell: sealcoating, crack filling, patching and striping. See the work and call us.',
-  ogDescription: 'Five real jobs by Superior Striping in the Treasure Valley, with the scope of work and photos from the site.',
-  lastmod: '2026-11-29',
+  description:
+    'Twenty-one documented asphalt jobs across the Treasure Valley: sealcoating, crack filling, patching, striping and paving, with photos from the site.',
+  ogDescription: 'Real jobs by Superior Striping in Nampa, Boise, Meridian, Caldwell, Eagle, Kuna, Star and nearby, with the scope of work and photos.',
+  lastmod: '2026-12-14',
   intro:
-    'These are five asphalt projects Superior Striping completed in the Treasure Valley, written up job by job. Each case study says what the property needed, what we did and in what order, with photos from the site. Two are in Boise, and there is one each in Nampa, Eagle and Caldwell.',
-  measure: { value: '77,435', unit: 'sq ft', label: 'sealed across the two sealcoating jobs, each with two coats', approx: true },
+    'These are 21 asphalt jobs Superior Striping finished around the Treasure Valley, each one written up on its own page. Most are in Nampa, Boise and Meridian, and the biggest lot is a little over 150,000 square feet.',
+  // La cifra del hero (superficie sellada total) se suma en src/pages/case-studies/index.astro con la medida de cada caso
   sheet: [
-    { label: 'Projects', value: 'Five, written up job by job' },
-    { label: 'Cities', value: 'Nampa, Boise, Eagle and Caldwell' },
+    { label: 'Projects', value: 'Twenty-one, written up job by job' },
+    { label: 'Cities', value: 'Nampa, Boise, Meridian, Caldwell, Eagle, Kuna, Star, Garden City and Payette' },
     { label: 'Work', value: 'Sealcoating, crack filling, asphalt patching, parking lot striping and driveway paving' },
   ],
   answer: {
     title: 'What will you find in each asphalt case study?',
     paragraphs: [
-      'Each case study covers one real job: the condition of the asphalt when we arrived, the scope of work step by step, the square footage where it was documented, and photos taken on site.',
+      'Each case study covers one real job: what the property needed, the scope of work step by step, the square footage where it was documented, and photos taken on site.',
       'Street addresses are left out, and so are completion dates. The work is described the way it was done, without rounding anything up.',
     ],
   },
-  listTitle: 'The five projects',
-  /** Una entrada por caso, en el orden del contenido. `text` y `meta` son los de la tarjeta del hub */
+  listTitle: 'A few jobs to start with',
+  /** Casos destacados del hub (CaseIndex), en orden; el resto sale solo en las tarjetas por ciudad */
+  featured: [
+    'vision-bioenergy-asphalt-maintenance-nampa',
+    'hillview-church-sealcoating-boise',
+    'copart-asphalt-maintenance-nampa',
+    'maverik-gas-station-asphalt-patching-boise',
+    'asphalt-driveway-paving-caldwell',
+  ],
+  /** Texto y línea de ciudad de la tarjeta grande de un caso (hub y páginas de servicio, `service-cases.ts`) */
   cards: [
     {
       slug: 'vision-bioenergy-asphalt-maintenance-nampa',
@@ -461,9 +503,24 @@ export const hub = {
       meta: 'Nampa, Canyon County. Services: <a href="/asphalt-patching/">asphalt patching</a>, <a href="/crack-filling/">crack filling</a>, <a href="/parking-lot-sealcoating/">parking lot sealcoating</a> and striping. More about our work in <a href="/">Nampa</a>.',
     },
     {
+      slug: 'hillview-church-sealcoating-boise',
+      text: 'Two lots around a Boise church campus. We filled about 6,200 feet of cracks with hot rubber, sealed about 104,455 square feet with two coats and painted the stalls again.',
+      meta: 'Boise, Ada County. Services: <a href="/crack-filling/">crack filling</a>, <a href="/parking-lot-sealcoating/">parking lot sealcoating</a> and striping. More about our work in <a href="/boise-idaho/">Boise</a>.',
+    },
+    {
+      slug: 'franklin-building-supply-sealcoating-caldwell',
+      text: 'The biggest lot in these case studies: about 151,978 square feet of asphalt at a building supply yard, cleaned, prepped and sealed with two coats, then striped once the sealer was ready.',
+      meta: 'Caldwell, Canyon County. Services: <a href="/parking-lot-sealcoating/">parking lot sealcoating</a> and <a href="/line-striping/">striping</a>. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
+    },
+    {
       slug: 'maverik-gas-station-asphalt-patching-boise',
       text: 'A section of the lot at a Maverik gas station had sunk along the curb. We saw-cut the perimeter, removed the broken asphalt, graded and compacted new base, paved it with hot-mix asphalt and rolled the patch flush with the lot around it.',
       meta: 'Boise, Ada County. Service: <a href="/asphalt-patching/">asphalt repair and patching</a>. More about our work in <a href="/boise-idaho/">Boise</a>.',
+    },
+    {
+      slug: 'asphalt-driveway-paving-caldwell',
+      text: 'A driveway of about 2,500 square feet, paved by our own crew with our own equipment. We graded the base with a track skid steer, laid a hot-mix asphalt mat 2.5 to 3 inches thick, leveled the transitions by hand and compacted the surface with a double-drum roller and a plate compactor along the fence.',
+      meta: 'Caldwell, Canyon County. Service: <a href="/asphalt-paving/">asphalt paving</a>. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
     },
     {
       slug: 'eagle-forest-products-sealcoating-striping',
@@ -476,23 +533,30 @@ export const hub = {
       meta: 'Boise, Ada County. Service: <a href="/line-striping/">parking lot striping</a>. See also <a href="/boise-idaho/line-striping/">parking lot striping in Boise</a>.',
     },
     {
-      slug: 'asphalt-driveway-paving-caldwell',
-      text: 'A driveway of about 2,500 square feet, paved by our own crew with our own equipment. We graded the base with a track skid steer, laid a hot-mix asphalt mat 2.5 to 3 inches thick, leveled the transitions by hand and compacted the surface with a double-drum roller and a plate compactor along the fence.',
-      meta: 'Caldwell, Canyon County. Service: <a href="/asphalt-paving/">asphalt paving</a>. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
+      slug: 'chapala-restaurant-parking-lot-maintenance-nampa',
+      text: 'At Chapala Mexican Restaurant we installed 15 parking blocks and a sign, along with about 1,080 feet of hot rubber crack fill, two coats of sealer on about 18,738 square feet and a restripe.',
+      meta: 'Nampa, Canyon County. Services: <a href="/bollards-parking-blocks-signage/">parking blocks and signage</a>, <a href="/crack-filling/">crack filling</a>, <a href="/parking-lot-sealcoating/">parking lot sealcoating</a> and striping. More about our work in <a href="/">Nampa</a>.',
+    },
+    {
+      slug: 'les-schwab-asphalt-maintenance-nampa',
+      text: 'At Les Schwab we set a 6-foot bollard by the power box, paved over an old curb and planter, filled about 1,500 feet of cracks, sealed about 40,960 square feet with two coats and added truck lane markings.',
+      meta: 'Nampa, Canyon County. Services: <a href="/bollards-parking-blocks-signage/">bollards</a>, <a href="/asphalt-patching/">asphalt repair</a>, <a href="/crack-filling/">crack filling</a>, <a href="/parking-lot-sealcoating/">parking lot sealcoating</a> and striping. More about our work in <a href="/">Nampa</a>.',
+    },
+    {
+      slug: 'copart-asphalt-maintenance-nampa',
+      text: 'The biggest paved area we have documented in Nampa: about 1,963 feet of cracks filled with hot tar, about 132,973 square feet sealed with two coats, and new yellow lane lines beside the warehouse.',
+      meta: 'Nampa, Canyon County. Services: <a href="/crack-filling/">crack filling</a>, <a href="/sealcoating/">asphalt sealcoating</a> and <a href="/line-striping/">line striping</a>. More about our work in <a href="/">Nampa</a>.',
     },
   ],
+  cities: {
+    title: 'Every project, city by city',
+    intro: 'Look for a job near your property. Each card opens the full write-up, with the scope and the photos.',
+  },
   compare: {
-    title: 'Which services and property types do these projects cover?',
+    title: 'Which cities and properties do these projects cover?',
     intro:
-      'Between them, the five projects cover sealcoating, crack filling, asphalt patching, parking lot striping and one driveway paving job. Three are commercial or industrial lots, one is a church lot and one is a residential driveway. Together the two sealcoating jobs come to about 77,435 square feet, each with two coats.',
-    columns: ['Project', 'Property', 'Documented size', 'Work done'],
-    rows: [
-      ['Vision Bioenergy Oilseeds, Nampa', 'Industrial site', 'About 66,413 sq ft sealed, 500 sq ft patched', 'Saw-cut patching, hot rubber crack fill, two coats of sealer, restriping'],
-      ['Maverik gas station, Boise', 'Fuel station lot', 'One sunken section', 'Saw cut, new base, hot-mix patch, compaction'],
-      ['Eagle Forest Products, Eagle', 'Commercial lot', 'About 11,022 sq ft', 'Hot rubber crack fill, two coats of sealer, restriping'],
-      ['Church lot, Boise', 'Church and community lot', 'Full lot', 'Blower prep, stall lines, accessible stalls, crosshatched aisles, crosswalk'],
-      ['Driveway, Caldwell', 'Residential driveway', 'About 2,500 sq ft, 2.5 to 3 inch mat', 'Base grading, hot-mix paving, compaction'],
-    ],
+      'Most of these jobs are commercial lots that we crack filled, sealed and restriped in one visit. The table counts the projects in each city and adds up the square footage that was documented for sealcoating.',
+    columns: ['City', 'Projects', 'Sealed, documented', 'Properties'],
   },
   cta: { title: 'Have a lot or driveway like one of these?' },
 };

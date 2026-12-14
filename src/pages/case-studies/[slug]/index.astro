@@ -107,7 +107,15 @@ const nextCover = caseCover(next);
     sheet={c.sheet}
   />
 
-  <Story id="situation" badge="The job" title={c.problem.title} paragraphs={c.problem.paragraphs} />
+  <Story
+    id="situation"
+    badge="The job"
+    title={c.problem.title}
+    paragraphs={c.problem.paragraphs}
+    image={c.problem.image}
+    position={c.problem.position}
+    card={c.problem.image && c.problem.note ? { title: 'Illustration', text: c.problem.note } : undefined}
+  />
 
   {
     work.scope && (

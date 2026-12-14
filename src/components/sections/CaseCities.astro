@@ -1,0 +1,99 @@
+---
+// Todos los casos, agrupados por ciudad: una fila por ciudad con su nombre, cuántos trabajos hay y el enlace a la
+// página de la ciudad a la izquierda, y las tarjetas compactas (foto del trabajo, nombre, servicios, medida) a la
+// derecha. Las tarjetas son las mismas de CityJobs (foto 573/400, título display, línea pequeña), en claro.
+// Para el hub cuando hay más casos de los que caben en CaseIndex (3 a 7).
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
+
+interface Card {
+  title: string;
+  href: string;
+  work: string;
+  image?: SiteImage;
+  measure?: { value: string; unit: string; label: string; approx?: boolean };
+}
+interface Group {
+  city: string;
+  /** Página de la ciudad, si existe */
+  href?: string;
+  linkLabel?: string;
+  cards: Card[];
+}
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  intro?: string;
+  groups: Group[];
+  surface?: 'paper' | 'concrete';
+}
+const { id, badge, title, intro, groups, surface = 'paper' } = Astro.props;
+const n = (k: number) => (k === 1 ? 'One project' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][k] ?? k} projects`);
+---
+
+<section class:list={['section-y', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
+  <div class="site-container">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-x-16">
+      <div class="min-w-0">
+        {badge && <Badge>{badge}</Badge>}
+        <h2 id={`${id}-title`} class:list={['h-section max-w-[14ch]', badge && 'mt-5']} data-split>{title}</h2>
+      </div>
+      {intro && <p class="lead min-w-0 text-ink-soft lg:pt-14" data-reveal>{intro}</p>}
+    </div>
+
+    <div class="mt-14 lg:mt-20">
+      {
+        groups.map((g) => (
+          <div class="grid gap-8 border-t border-line py-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
+            <div class="min-w-0 lg:sticky lg:top-32 lg:self-start" data-reveal>
+              <h3 class="font-display text-[1.75rem] font-medium leading-tight">{g.city}</h3>
+              <p class="mt-1 text-sm text-ink-muted">{n(g.cards.length)}</p>
+              {g.href && (
+                <a class="link-arrow mt-4 inline-flex text-sm" href={g.href}>
+                  {g.linkLabel ?? `Our work in ${g.city}`}
+                </a>
+              )}
+            </div>
+            <ul class="grid min-w-0 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {g.cards.map((c) => (
+                <li class="min-w-0" data-reveal>
+                  <a href={c.href} class="group block">
+                    {c.image ? (
+                      <Media
+                        image={c.image}
+                        class="aspect-[573/400] rounded-[var(--radius-card)]"
+                        imgClass="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                        sizes="(min-width: 1280px) 340px, (min-width: 640px) 45vw, 100vw"
+                        widths={[480, 800]}
+                        caption="none"
+                      />
+                    ) : (
+                      c.measure && (
+                        <span class="flex aspect-[573/400] flex-col justify-end rounded-[var(--radius-card)] bg-concrete p-6">
+                          <span class="font-display text-[2.75rem] font-medium leading-none tracking-[-0.03em]">{c.measure.value}</span>
+                          <span class="mt-2 text-sm text-ink-muted">{c.measure.unit} {c.measure.label}</span>
+                        </span>
+                      )
+                    )}
+                    <span class="block px-1 pt-4">
+                      <span class="block font-display text-[1.375rem] font-medium leading-tight underline decoration-ink/0 underline-offset-4 transition-colors group-hover:decoration-orange">{c.title}</span>
+                      <span class="mt-1 block text-sm text-ink-muted">{c.work}</span>
+                      {c.measure && c.image && (
+                        <span class="mt-1 block text-sm text-ink-soft">
+                          {c.measure.approx && 'About '}
+                          {c.measure.value} {c.measure.unit} {c.measure.label}
+                        </span>
+                      )}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
