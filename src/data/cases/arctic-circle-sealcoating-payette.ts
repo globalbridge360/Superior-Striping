@@ -88,5 +88,26 @@ export const arcticCircleSealcoatingPayette: CaseStudy = {
       'We are based in Nampa, and Payette is farther out than the Treasure Valley cities where we usually work. Our <a href="/areas-we-serve/">areas we serve</a> page lists where we go, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Arctic Circle job',
+    items: [
+      {
+        q: 'What was done about the alligatored areas?',
+        a: 'The worst spots, where small cracks had joined up into a web, were cleaned, prepped and treated with about 35 gallons of Gator-AID. That went on before the sealer, so those areas sit under the two new coats.',
+      },
+      {
+        q: 'Was the drive-through lane part of the job?',
+        a: 'Yes. We sealed up to the building, the concrete island and the edges of the drive-through lane, brushing the edges by hand where the asphalt meets concrete. The curved lane line and the arrows were painted back on with the rest of the lot.',
+      },
+      {
+        q: 'In what order was the work done?',
+        a: 'First about 1,100 feet of cracks were filled with hot tar, then the Gator-AID went on the alligatored areas. After that came two coats of sealer, and the striping waited until the sealer had cured.',
+      },
+      {
+        q: 'How often should a drive-through lot like this be resealed?',
+        a: 'We recommend every 3 to 4 years, with new cracks filled as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

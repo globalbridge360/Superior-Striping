@@ -91,6 +91,27 @@ export const chapalaRestaurantParkingLotMaintenanceNampa: CaseStudy = {
       'Nampa is our home base. Superior Striping is a family-owned, veteran-owned <a href="/">asphalt contractor in Nampa</a>, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Chapala job',
+    items: [
+      {
+        q: 'Was there more to this job than sealing and striping?',
+        a: 'Yes. Along with the crack filling, sealer and new lines, we installed 15 parking blocks and one sign.',
+      },
+      {
+        q: 'How were the cracks treated?',
+        a: 'About 1,080 feet of cracks were cleaned, prepped and filled with hot rubber before any sealer went down. A crack left open would just end up hidden under the new coat.',
+      },
+      {
+        q: 'Were both rows of stalls striped again?',
+        a: 'Yes. Once the sealer had cured, we restriped the stalls beside the restaurant and the long row along the street, and the accessible stalls in both rows got their blue symbols back.',
+      },
+      {
+        q: 'How often should a restaurant lot like Chapala\'s be resealed?',
+        a: 'Every 3 to 4 years is what we recommend, with new cracks filled in between. The work carries our 2-year written workmanship warranty.',
+      },
+    ],
+  },
   aboutServices: [
     '/parking-lot-maintenance/#service',
     '/crack-filling/#service',

@@ -12,7 +12,8 @@ import SplitList from '../../../components/sections/SplitList.astro';
 import CasePhotos from '../../../components/sections/CasePhotos.astro';
 import CaseRelated from '../../../components/sections/CaseRelated.astro';
 import CaseNext from '../../../components/sections/CaseNext.astro';
-import { businessNode, BUSINESS_ID } from '../../../data/schema';
+import Faq from '../../../components/sections/Faq.astro';
+import { businessNode, BUSINESS_ID, faqNode } from '../../../data/schema';
 import { caseStudies, casePath, caseCover, type CaseStudy } from '../../../data/case-studies';
 import { getImage } from 'astro:assets';
 import logo from '../../../assets/img/logo-superior-striping.png';
@@ -88,6 +89,7 @@ const jsonLd = {
           },
         ]
       : []),
+    ...(c.faq ? [faqNode(c.faq.items, pageUrl)] : []),
   ],
 };
 
@@ -145,7 +147,9 @@ const nextCover = caseCover(next);
     )
   }
 
-  <CaseRelated id="related" badge="Related services" title={c.related.title} html={c.related.html} surface={photos.items.length > 0 ? 'paper' : 'concrete'} />
+  {c.faq && <Faq items={c.faq.items} title={c.faq.title} intro="" titleSize={c.faq.title.split(' ').length > 5 ? 'sub' : 'section'} />}
+
+  <CaseRelated id="related" badge="Related services" title={c.related.title} html={c.related.html} surface={c.faq || photos.items.length === 0 ? 'concrete' : 'paper'} />
 
   <CaseNext
     title={next.title}

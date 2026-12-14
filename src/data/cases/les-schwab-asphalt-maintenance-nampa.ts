@@ -91,6 +91,14 @@ export const lesSchwabAsphaltMaintenanceNampa: CaseStudy = {
       'Booked together, these make up our <a href="/parking-lot-maintenance/">parking lot maintenance</a> service. Nampa is our home base: Superior Striping is a family-owned, veteran-owned <a href="/">asphalt contractor in Nampa</a>. There are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Les Schwab job',
+    items: [
+      { q: 'What changed on the lot besides the upkeep?', a: 'We added 8 No Parking stencils, 8 Truck Lane stencils and 630 feet of centerline, and set one 6-foot bollard by the power box.' },
+      { q: 'What happened to the old curb and planter?', a: 'We took out the curb and planter area, replaced it with asphalt and packed it to grade with a double drum roller.' },
+      { q: 'In what order was the upkeep done?', a: 'About 1,500 linear feet of cracks were filled with hot rubber first. Then about 40,960 square feet got two coats of sealer, and the lines went on last once the sealer had cured.' },
+    ],
+  },
   aboutServices: [
     '/parking-lot-maintenance/#service',
     '/crack-filling/#service',

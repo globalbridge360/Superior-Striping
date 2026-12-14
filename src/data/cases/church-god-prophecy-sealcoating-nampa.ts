@@ -88,5 +88,26 @@ export const churchGodProphecySealcoatingNampa: CaseStudy = {
       'Nampa is our home base. Superior Striping is a family-owned, veteran-owned <a href="/">asphalt contractor in Nampa</a>, and there are more jobs like this one in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Church of God of Prophecy job',
+    items: [
+      {
+        q: 'Was the basketball court part of the same job?',
+        a: 'Yes. The church had us seal the court with two coats and paint its lines after the sealer, the same way we did the parking lot.',
+      },
+      {
+        q: 'Does the 18,320 square feet include the court?',
+        a: 'No. That figure is the parking lot only. The court was listed as its own piece of work, and its area is not part of that number.',
+      },
+      {
+        q: 'Were the parking stalls laid out the same way?',
+        a: 'Yes. Once the sealer had cured we painted the lot on its existing layout: white stall lines around the edges and the two planted islands, and the accessible stalls by the door with their blue symbols and striped aisle.',
+      },
+      {
+        q: 'How often should a church lot like this be resealed?',
+        a: 'We recommend sealing again every 3 to 4 years and filling new cracks as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/sealcoating/#service', '/line-striping/#service'],
 };

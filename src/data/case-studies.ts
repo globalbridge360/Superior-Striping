@@ -52,6 +52,8 @@ export interface CaseStudy {
   cover?: SiteImage;
   /** Párrafos con enlaces (HTML) */
   related: { title: string; html: string[] };
+  /** Preguntas del caso (Faq + FAQPage). Solo hechos del caso: sin direcciones, fechas ni precios */
+  faq?: { title: string; items: { q: string; a: string }[] };
   /** @id de los servicios del caso para `about` del Article */
   aboutServices: string[];
 }

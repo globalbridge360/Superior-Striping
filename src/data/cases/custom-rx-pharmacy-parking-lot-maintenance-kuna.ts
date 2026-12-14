@@ -84,5 +84,26 @@ export const customRxPharmacyParkingLotMaintenanceKuna: CaseStudy = {
       'Everything we do in town is on our <a href="/kuna-idaho/">asphalt contractor in Kuna</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Custom RX job',
+    items: [
+      {
+        q: 'What was included in the work?',
+        a: 'Prep, crack filling, sealcoating and a restripe on the existing lines. The cracks were filled first so no open seam would end up under the sealer.',
+      },
+      {
+        q: 'Did the parking layout change?',
+        a: 'No. We painted the lines back where they were: the yellow stall lines, the crosshatched aisle next to the accessible stall and the white arrows on the drive lane and at the entrances.',
+      },
+      {
+        q: 'How was the sealer kept off the curbs and the walkway?',
+        a: 'The edges along the curbs and the walkway were brushed by hand, so the sealer stays on the asphalt.',
+      },
+      {
+        q: 'How often should a small pharmacy lot be resealed?',
+        a: 'We recommend every 3 to 4 years, with new cracks filled as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

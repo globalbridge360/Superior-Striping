@@ -84,5 +84,26 @@ export const edmarkPlazaSealcoatingStripingCaldwell: CaseStudy = {
       'Everything we do in the city is on our <a href="/caldwell-idaho/">asphalt contractor in Caldwell</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>, including an <a href="/case-studies/arctic-circle-sealcoating-payette/">Arctic Circle lot in Payette</a>, farther west.',
     ],
   },
+  faq: {
+    title: 'Questions about the Edmark Plaza job',
+    items: [
+      {
+        q: 'Was crack filling part of this job?',
+        a: 'No. This was a sealcoat and restripe: clean and prep the asphalt, put down two coats of sealer and paint the lines again.',
+      },
+      {
+        q: 'What did prep involve on a lot with this many islands?',
+        a: 'We cleaned and prepped the asphalt across the whole lot, up to the curbs of the planted islands and along the concrete edges. Sealer needs a clean surface to hold on to.',
+      },
+      {
+        q: 'What was striped after the sealer?',
+        a: 'Once the sealer had cured, we striped the white stall rows and the accessible stalls with their blue symbols. Striping waits at least 24 hours after sealing, longer in cool or shaded spots.',
+      },
+      {
+        q: 'How often should a retail plaza lot be resealed?',
+        a: 'We recommend every 3 to 4 years, with new cracks filled as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/sealcoating/#service', '/line-striping/#service'],
 };

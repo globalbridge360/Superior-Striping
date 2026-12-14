@@ -88,5 +88,13 @@ export const meinekeParkingLotMaintenanceMeridian: CaseStudy = {
       'We are based in Nampa. See our <a href="/meridian-idaho/">asphalt contractor in Meridian</a> page for everything we do there, and our <a href="/case-studies/">case studies</a> for more jobs.',
     ],
   },
+  faq: {
+    title: 'Questions about the Meineke job',
+    items: [
+      { q: 'Where was the asphalt patched?', a: 'Around a drain. The skim patch and the crack filling went in before the sealer, so nothing was left open under the new surface.' },
+      { q: 'Were the arrows to the service bays repainted?', a: 'Yes. The lot was restriped on its existing layout, with the yellow arrows to the bay doors and the accessible stall next to the building.' },
+      { q: 'How much of the lot was covered?', a: 'About 19,467 square feet was sealed with two coats, after about 1,000 linear feet of cracks were cleaned and filled.' },
+    ],
+  },
   aboutServices: ['/parking-lot-maintenance/#service', '/asphalt-patching/#service', '/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

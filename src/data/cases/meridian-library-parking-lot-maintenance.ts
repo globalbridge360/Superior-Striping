@@ -97,5 +97,14 @@ export const meridianLibraryParkingLotMaintenance: CaseStudy = {
       'Everything we do in the city is on our <a href="/meridian-idaho/">asphalt contractor in Meridian</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the library job',
+    items: [
+      { q: 'Is there more than one lot at the library?', a: 'Yes. Besides the lot between the library and the street, there is a smaller lot on the same property with stall rows on both sides of a center walkway. The photos show both after the work.' },
+      { q: 'What went into the cracks?', a: 'Tar. We cleaned about 1,000 feet of cracks and filled them before the asphalt was sealcoated.' },
+      { q: 'Which markings were painted again?', a: 'The stall rows, the crosshatched walkway and aisles, the accessible stalls and the arrows on the drive lanes, all on the lot\'s existing layout.' },
+      { q: 'How often should a library lot be resealed?', a: 'We recommend every 3 to 4 years, with new cracks filled as they show up in between.' },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

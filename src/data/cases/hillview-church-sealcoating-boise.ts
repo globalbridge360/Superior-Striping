@@ -98,5 +98,14 @@ export const hillviewChurchBoise: CaseStudy = {
       'We also <a href="/case-studies/church-parking-lot-striping-boise/">restriped another church lot in Boise</a>. Everything we do in the city is on our <a href="/boise-idaho/">Boise asphalt contractor</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Hillview job',
+    items: [
+      { q: 'Which parts of the church property were sealed?', a: 'All of the parking: the stalls along the entrance, the large rear lot with its planted island and the drive lanes that connect them.' },
+      { q: 'Why were the cracks filled first?', a: 'A crack left open ends up under the sealer. We filled about 6,200 linear feet of cracks with hot rubber, then sealed about 104,455 square feet with two coats.' },
+      { q: 'Were the accessible stalls by the entrance repainted?', a: 'Yes. The stall lines, lane markings and accessible stalls were painted after the sealer cured, and the accessible stalls have their blue symbols again.' },
+      { q: 'How often should a church lot be resealed?', a: 'Every 3 to 4 years, with new cracks filled as they show up in between. The work carries our 2-year written workmanship warranty.' },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

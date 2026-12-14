@@ -83,5 +83,26 @@ export const dallanWoodsMarketplaceSealcoatingNampa: CaseStudy = {
       'Superior Striping is a family-owned, veteran-owned <a href="/">asphalt contractor in Nampa</a>, so this lot is close to home. Other jobs are in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Dallan Woods Marketplace job',
+    items: [
+      {
+        q: 'Why were the cracks filled first?',
+        a: 'A crack that gets sealed over is still open underneath. About 1,000 feet of cracks were cleaned out, prepped and filled with hot rubber before the sealer went down.',
+      },
+      {
+        q: 'How was the sealer put down around the planted islands?',
+        a: 'About 34,834 square feet was sealed with two coats, worked around the curbs and the islands. Edges next to concrete were brushed by hand.',
+      },
+      {
+        q: 'Were the stalls moved or added?',
+        a: 'No. Once the sealer had cured we painted the lot again on its existing layout, accessible stalls included.',
+      },
+      {
+        q: 'How often should a retail center lot be resealed?',
+        a: 'We recommend sealing again every 3 to 4 years and filling new cracks as they show up in between. The work carries our 2-year written workmanship warranty.',
+      },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

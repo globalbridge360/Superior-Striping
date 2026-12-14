@@ -83,5 +83,13 @@ export const starMercantileParkingLotMaintenanceStar: CaseStudy = {
       'Star is part of our regular service area from Nampa. See our <a href="/star-idaho/">asphalt contractor in Star</a> page for everything we do there, and our <a href="/case-studies/">case studies</a> for more jobs.',
     ],
   },
+  faq: {
+    title: 'Questions about the Star Mercantile job',
+    items: [
+      { q: 'A power line splits the lot in two. Were both sides done?', a: 'Yes. The angled stalls in front of the store and the open lot beside it were both sealed and restriped.' },
+      { q: 'Were the angled stalls kept?', a: 'Yes. The lot was striped again on its layout, with the yellow angled stalls and arrows.' },
+      { q: 'What was used in the cracks?', a: 'Hot tar. About 1,850 linear feet of cracks were cleaned out and filled before two coats of sealer went on about 24,374 square feet.' },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

@@ -88,5 +88,26 @@ export const copartAsphaltMaintenanceNampa: CaseStudy = {
       'Nampa is our home base. Superior Striping is a family-owned, veteran-owned <a href="/">asphalt contractor in Nampa</a>, and there are more jobs in our <a href="/case-studies/">case studies</a>. Two smaller Nampa lots we sealed and restriped are <a href="/case-studies/dallan-woods-marketplace-sealcoating-nampa/">Dallan Woods Marketplace</a> and the <a href="/case-studies/church-god-prophecy-sealcoating-nampa/">Church of God of Prophecy</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Copart job',
+    items: [
+      {
+        q: 'How was the work sequenced on pavement this big?',
+        a: 'About 1,963 feet of cracks were filled with hot tar first. Then about 132,973 square feet got two coats of sealer, and the striping went on only after the sealer had cured, at least 24 hours.',
+      },
+      {
+        q: 'What striping was painted?',
+        a: 'All the striping marked for the front and back of the property. Solid yellow lines split the side by the warehouse into wide lanes, and rows of dashed yellow lines run along the fence side.',
+      },
+      {
+        q: 'Was the vehicle yard repaved?',
+        a: 'No. The job was crack filling, sealcoating and striping on the paved operating area beside the warehouse. There was no paving in it.',
+      },
+      {
+        q: 'How often should an operating area like this be resealed?',
+        a: 'For pavement like this we recommend sealing again every 3 to 4 years and filling new cracks as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

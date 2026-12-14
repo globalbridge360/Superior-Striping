@@ -87,5 +87,14 @@ export const jakersParkingLotSealcoatingMeridian: CaseStudy = {
       'Everything we do in the city is on our <a href="/meridian-idaho/">asphalt contractor in Meridian</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Jakers job',
+    items: [
+      { q: 'What did the Jakers job include?', a: 'Hot rubber in the cracks, two coats of sealer on about 37,000 square feet, and new stall lines once the sealer had cured.' },
+      { q: 'How do you seal around the tree islands?', a: 'The sealer was worked in around the tree islands and along the curbs. Edges next to concrete are brushed by hand so the sealer stays on the asphalt.' },
+      { q: 'Did the parking layout change?', a: 'No. We striped the lot to match the layout it already had.' },
+      { q: 'How often should a restaurant lot like this be resealed?', a: 'Every 3 to 4 years, with new cracks filled as they show up in between.' },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

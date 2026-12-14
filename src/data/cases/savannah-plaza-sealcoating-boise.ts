@@ -85,5 +85,14 @@ export const savannahPlazaSealcoatingBoise: CaseStudy = {
       'Everything we do in the city is on our <a href="/boise-idaho/">Boise asphalt contractor</a> page, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Savannah Plaza job',
+    items: [
+      { q: 'Which parts of the plaza lot were done?', a: 'The parking around the buildings: the stalls by the street, the strip along the back fence and the rows down the far side.' },
+      { q: 'How were the edges along the walkways handled?', a: 'Edges next to the concrete walks and curbs were brushed by hand so the sealer stays on the asphalt.' },
+      { q: 'What order was the work done in?', a: 'About 1,031 linear feet of cracks were filled first, then about 23,663 square feet got two coats of sealer. The lot was restriped on its layout once the sealer had cured, at least 24 hours later.' },
+      { q: 'How often should a plaza lot be resealed?', a: 'Every 3 to 4 years, with new cracks filled in between. The work carries our 2-year written workmanship warranty.' },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

@@ -101,5 +101,22 @@ export const foothillsChurchSealcoatingStripingGardenCity: CaseStudy = {
       'Garden City borders Boise, so the closest city page is our <a href="/boise-idaho/">Boise asphalt contractor</a> page. The full list of towns is under <a href="/areas-we-serve/">areas we serve</a>, and there are more jobs in our <a href="/case-studies/">case studies</a>.',
     ],
   },
+  faq: {
+    title: 'Questions about the Foothills Church jobs',
+    items: [
+      {
+        q: 'Were the sealcoating and the 220-stall restripe one job?',
+        a: 'No, they were two separate jobs. The first was crack filling, two coats of sealer on about 62,000 square feet and a restripe. Some time later we came back for a restripe on its own.',
+      },
+      {
+        q: 'What did the later restripe include?',
+        a: 'About 220 stalls, 11 accessible stalls and 7 crosshatched areas, all on the existing layout. We also painted 881 feet of curb and 4 directional arrows.',
+      },
+      {
+        q: 'How often should a church lot this size be resealed?',
+        a: 'We recommend sealing again every 3 to 4 years and filling new cracks as they show up in between.',
+      },
+    ],
+  },
   aboutServices: ['/crack-filling/#service', '/sealcoating/#service', '/line-striping/#service'],
 };

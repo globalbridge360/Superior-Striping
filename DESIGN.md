@@ -561,6 +561,8 @@ Pasa esta lista entera antes de entregar una página nueva o una sección cambia
 - **T6 · 2026-11-29 — Reseñas:** se citan completas y palabra por palabra, con su nombre. No se muestran las de trabajos ajenos al asfalto o fuera de la zona (Dori Shaner, Kenneth Coleman, Robert Dickerson); las dos de Tyler Stapleton y "Empty Hand Warrior" sí. La nota de Google se publica sin fecha de medición, y el número de reseñas del texto y del schema se actualiza con el perfil (34 desde el 2026-11-30). Mientras no haya reseñas por ciudad, las páginas de ciudad usan reseñas generales (2026-11-30).
 - **T7 · 2026-12-09 — Titles de 65 caracteres o menos; si uno se pasa, se reescribe, no se relaja la comprobación.** `scripts/checks/check-pages.mjs` falla por encima de 65 (y la meta description por encima de 160). Por qué: William prefirió reescribir los títulos largos a pasar la regla de error a aviso.
 - **T8 · 2026-12-09 — El H1 de la home no se cambia.** Paving entra en la home como tarjeta de servicio, H2 con la keyword y caso de Caldwell, enlazando a `/asphalt-paving/`, sin tocar el H1. Se revisa a los 60–90 días con datos de Search Console. Por qué: el H1 actual ya funciona; paving tiene su propia página para rankear.
+- **T9 · 2026-12-14 — Datos de casos confirmados por William:** en Arctic Circle (Payette) el Gator-AID se aplicó antes del sellador; la segunda foto de Meridian Library es un lote más pequeño de la misma biblioteca. No se vuelven a marcar como dudosos.
+- **T10 · 2026-12-14 — FAQ de los casos de estudio:** cada caso lleva 3 o 4 preguntas propias (`faq` en su archivo de `src/data/cases/`, Faq + `FAQPage`), solo con hechos del caso, sin direcciones, fechas ni precios. Las FAQ del paquete no se copian: traían direcciones y frases internas. Por qué: William pidió "añade las correctas".
 
 ### Movimiento
 
@@ -584,6 +586,7 @@ Pasa esta lista entera antes de entregar una página nueva o una sección cambia
 ### Medición
 
 - **A1 · 2026-12-10 — Analítica por Google Tag Manager, sin etiquetas sueltas en el código.**
+- **A2 · 2026-12-14 — Schema de reseñas: un `Review` anidado en `review` no lleva `itemReviewed`** (el objeto padre ya es lo reseñado). Search Console lo marcó en `/reviews/` el 2026-12-10. Comprobable: `scripts/checks/check-schema.mjs` da error si vuelve a aparecer.
   - GTM `GTM-KT2VM76R` (`site.gtmId` en `src/data/site.ts`) se carga solo en producción (`import.meta.env.PROD` en `src/layouts/BaseLayout.astro`): ni el dev server ni los tests mandan visitas. El snippet va en el `<head>` y el `<noscript>` al principio del `<body>`, fuera de `<main data-barba="container">`, así que no se vuelve a ejecutar al navegar.
   - GA4 `G-MG30V128HX` vive en el contenedor de GTM (etiqueta "GA4 - Google tag"), no en el código. No se añade `gtag.js` ni otro ID a ninguna página.
   - Eventos, también en el contenedor: `click_call_superior` (clic en un enlace `tel:`; lo detecta un activador de clic de GTM) y `generate_lead` (lo empuja `src/scripts/app.ts` al dataLayer solo tras un envío correcto del formulario, con `form_name`, `page_path` y `service`; nunca datos personales y nunca si el campo trampa `company-website` viene relleno).

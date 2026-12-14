@@ -90,5 +90,14 @@ export const franklinBuildingSupplySealcoatingCaldwell: CaseStudy = {
       'Caldwell is a short drive from our base in Nampa. See our <a href="/caldwell-idaho/">asphalt contractor in Caldwell</a> page for everything we do there, and our <a href="/case-studies/">case studies</a> for more jobs.',
     ],
   },
+  faq: {
+    title: 'Questions about the Franklin yard',
+    items: [
+      { q: 'What was included in the Franklin Building Supply job?', a: 'Cleaning and prep, two coats of sealer on about 151,978 square feet of the yard, and striping once the sealer was ready for paint.' },
+      { q: 'How is a supply yard different from a regular parking lot?', a: 'Most of it is working space, not parking. A forklift and stacks of material sit out on the asphalt between the warehouse and the covered storage bays, and the pavement runs past them toward the fields.' },
+      { q: 'When did the striping go down?', a: 'After the sealer had cured. We wait at least 24 hours after sealing, longer in cool or shaded spots.' },
+      { q: 'How often should a yard this size be resealed?', a: 'We recommend sealing it again every 3 to 4 years and filling new cracks as they show up in between.' },
+    ],
+  },
   aboutServices: ['/sealcoating/#service', '/line-striping/#service'],
 };
