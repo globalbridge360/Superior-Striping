@@ -27,6 +27,7 @@ export const pages: PageEntry[] = [
   { path: '/bollards-parking-blocks-signage/', title: 'Bollard, Parking Block & Sign Installation', section: 'services', lastmod: '2026-12-09' },
   { path: '/rock-hauling/', title: 'Rock Hauling & Gravel Delivery', section: 'services', lastmod: '2026-12-09' },
   { path: '/gravel-driveway-repair/', title: 'Gravel Driveway Repair & Refurbishment', section: 'services', lastmod: '2026-12-09' },
+  { path: '/recycled-asphalt-driveways/', title: 'Recycled Asphalt Driveways', section: 'services', lastmod: '2026-12-14' },
   { path: '/areas-we-serve/', title: 'Areas We Serve in the Treasure Valley', section: 'locations', lastmod: '2026-12-07' },
   { path: '/boise-idaho/', title: 'Asphalt Sealcoating, Striping & Repair in Boise, Idaho', section: 'locations', lastmod: '2026-12-07' },
   { path: '/boise-idaho/sealcoating/', title: 'Parking Lot & Commercial Sealcoating in Boise, Idaho', section: 'locations', lastmod: '2026-12-07' },
