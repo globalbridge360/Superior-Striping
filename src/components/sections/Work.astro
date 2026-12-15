@@ -5,8 +5,9 @@ import { Icon } from 'astro-icon/components';
 import Badge from '../Badge.astro';
 import Media from '../Media.astro';
 import { images } from '../../data/images';
+import { caseStudies, caseCover } from '../../data/case-studies';
 
-// Los cinco casos publicados, en el orden de contenido/01-nucleo/home.md. Cada tarjeta lleva una foto de ese trabajo.
+// Los cinco primeros casos, en el orden de contenido/01-nucleo/home.md, y tres de los nuevos. Cada tarjeta lleva una foto de ese trabajo.
 // tone: 'asphalt' (por defecto, la home actual) o 'light' (fondo papel, para cuando Services pase a ser la carretera)
 interface Props {
   tone?: 'asphalt' | 'light';
@@ -20,6 +21,15 @@ const slides: { title: string; tag: string; place: string; href: string; image: 
   { title: 'Gas station patch repair', tag: 'Asphalt repair', place: 'Boise', href: '/case-studies/maverik-gas-station-asphalt-patching-boise/', image: images.caseMaverik },
   { title: 'Church lot restripe', tag: 'Parking lot striping', place: 'Boise', href: '/case-studies/church-parking-lot-striping-boise/', image: images.caseChurch },
   { title: 'Driveway paving', tag: 'Asphalt paving', place: 'Caldwell', href: '/case-studies/asphalt-driveway-paving-caldwell/', image: images.galPaveCaldwellPlate, pos: 'object-top' },
+  // Casos de 2026-12-14 en las mismas ciudades del título (Nampa, Boise, Caldwell)
+  ...[
+    { slug: 'copart-asphalt-maintenance-nampa', tag: 'Sealcoating and striping' },
+    { slug: 'hillview-church-sealcoating-boise', tag: 'Sealcoating and striping' },
+    { slug: 'edmark-plaza-sealcoating-striping-caldwell', tag: 'Sealcoating and striping' },
+  ].map(({ slug, tag }) => {
+    const c = caseStudies.find((x) => x.slug === slug)!;
+    return { title: c.sheet.find((s) => s.label === 'Client')?.value ?? c.title, tag, place: c.city, href: `/case-studies/${slug}/`, image: caseCover(c)! };
+  }),
 ];
 ---
 

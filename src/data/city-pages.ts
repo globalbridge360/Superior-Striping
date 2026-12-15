@@ -11,6 +11,7 @@
 import type { SiteImage } from './images';
 import { images } from './images';
 import { illustrations as ill } from './illustrations';
+import { caseStudies } from './case-studies';
 
 import boiseJson from './city-pages/boise-idaho.json';
 import meridianJson from './city-pages/meridian-idaho.json';
@@ -66,6 +67,15 @@ export const caseCards: Record<string, CaseCard> = {
   'asphalt-driveway-paving-caldwell': { title: 'Driveway paving', tag: 'Asphalt paving', place: 'Caldwell', href: '/case-studies/asphalt-driveway-paving-caldwell/', image: images.galPaveCaldwellPlate, position: 'object-top' },
 };
 
+// Casos del paquete de 2026-12-10 (src/data/cases/): la tarjeta sale de sus datos (cliente, ciudad, foto de portada)
+for (const c of caseStudies) {
+  if (caseCards[c.slug]) continue;
+  const image = c.cover ?? c.photos.items[0]?.image;
+  if (!image) continue;
+  const client = c.sheet.find((s) => s.label === 'Client')?.value ?? c.title;
+  caseCards[c.slug] = { title: client, tag: c.workShort, place: c.city, href: `/case-studies/${c.slug}/`, image };
+}
+
 /** Servicios con caso: el orden de las claves es el orden de las tarjetas */
 export type CaseService = 'sealcoating' | 'line-striping' | 'crack-filling' | 'asphalt-patching' | 'paving';
 
@@ -116,9 +126,9 @@ export const cityPages: CityPageConfig[] = [
     idea: 'Dos casos documentados en Boise (el parche de Maverik y el repintado de la iglesia) y unos 186,900 sq ft sellados desde 2024; sealcoating y striping tienen página propia',
     hero: { scenic: true, position: 'object-[center_55%]' },
     cases: {
+      sealcoating: ['hillview-church-sealcoating-boise'],
       'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
       'line-striping': ['church-parking-lot-striping-boise'],
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
     },
     pieces: [
       { kind: 'band', surface: 'paper', items: [{ section: 'respuesta-directa', art: ill.striper }] },
@@ -138,9 +148,9 @@ export const cityPages: CityPageConfig[] = [
     idea: 'Mucho asfalto nuevo que nunca se ha sellado (el primer sellado es el que se salta) y centros con varios locales que necesitan bolardos y topes iguales de punta a punta',
     hero: { scenic: true, position: 'object-[center_60%]' },
     cases: {
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
-      'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
-      'line-striping': ['church-parking-lot-striping-boise'],
+      sealcoating: ['jakers-parking-lot-sealcoating-meridian'],
+      'asphalt-patching': ['meineke-parking-lot-maintenance-meridian'],
+      'line-striping': ['meridian-library-parking-lot-maintenance'],
     },
     pieces: [
       { kind: 'band', surface: 'concrete', items: [{ section: 'respuesta-directa', art: ill.cracksFirst }] },
@@ -162,8 +172,8 @@ export const cityPages: CityPageConfig[] = [
     hero: { scenic: true, position: 'object-[center_55%]' },
     cases: {
       paving: ['asphalt-driveway-paving-caldwell'],
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
-      'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
+      sealcoating: ['franklin-building-supply-sealcoating-caldwell'],
+      'line-striping': ['edmark-plaza-sealcoating-striping-caldwell'],
     },
     pieces: [
       { kind: 'band', surface: 'paper', items: [{ section: 'respuesta-directa', art: ill.propIndustrial }] },
@@ -184,7 +194,7 @@ export const cityPages: CityPageConfig[] = [
     hero: { scenic: true, position: 'object-[center_45%]' },
     cases: {
       sealcoating: ['eagle-forest-products-sealcoating-striping'],
-      'line-striping': ['eagle-forest-products-sealcoating-striping'],
+      'crack-filling': ['star-mercantile-parking-lot-maintenance-star'],
       'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
     },
     pieces: [
@@ -205,9 +215,9 @@ export const cityPages: CityPageConfig[] = [
     idea: 'Parcelas y caminos privados largos del sur de Ada: un driveway rural de unos 17,500 sq ft y más grava que en ninguna otra ciudad, por eso la grava va antes que el striping',
     hero: { scenic: true, position: 'object-[center_50%]' },
     cases: {
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
-      'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
-      'line-striping': ['church-parking-lot-striping-boise'],
+      sealcoating: ['custom-rx-pharmacy-parking-lot-maintenance-kuna'],
+      'asphalt-patching': ['meineke-parking-lot-maintenance-meridian'],
+      'line-striping': ['meridian-library-parking-lot-maintenance'],
     },
     pieces: [
       { kind: 'band', surface: 'paper', items: [{ section: 'respuesta-directa', art: ill.propDriveway }] },
@@ -228,8 +238,8 @@ export const cityPages: CityPageConfig[] = [
     idea: 'Lotes de negocios: el striping va primero y es lo más largo (trazado nuevo o repintado, por secciones con el negocio abierto), con tres lotes sellados y pintados desde 2023, unos 50,700 sq ft',
     hero: { scenic: true, position: 'object-[center_55%]' },
     cases: {
-      'line-striping': ['church-parking-lot-striping-boise'],
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
+      sealcoating: ['star-mercantile-parking-lot-maintenance-star'],
+      'line-striping': ['foothills-church-sealcoating-striping-garden-city'],
     },
     pieces: [
       { kind: 'band', surface: 'concrete', items: [{ section: 'respuesta-directa', art: ill.propRetail }] },
@@ -250,7 +260,7 @@ export const cityPages: CityPageConfig[] = [
     idea: 'Lotes comerciales de Boise sellados por fases para que sigan abiertos: tres trabajos de 28,500 a 107,750 sq ft desde 2024 y la tabla de qué mueve el precio',
     hero: { image: images.seasonLot, position: 'object-[center_60%]', service: 'Sealcoating' },
     cases: {
-      sealcoating: ['eagle-forest-products-sealcoating-striping'],
+      sealcoating: ['hillview-church-sealcoating-boise', 'savannah-plaza-sealcoating-boise'],
       'asphalt-patching': ['maverik-gas-station-asphalt-patching-boise'],
       'line-striping': ['church-parking-lot-striping-boise'],
     },

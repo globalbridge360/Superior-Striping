@@ -150,6 +150,8 @@ for (const route of pages) {
       if (route !== '/reviews/') E('AggregateRating fuera de /reviews/');
       if (String(ar.ratingValue) !== FACTS.rating.ratingValue || String(ar.reviewCount ?? ar.ratingCount) !== FACTS.rating.reviewCount) E(`AggregateRating ${ar.ratingValue}/${ar.reviewCount ?? ar.ratingCount} ≠ ${FACTS.rating.ratingValue}/${FACTS.rating.reviewCount}`);
     }
+    // Search Console (2026-12-10): un Review anidado en `review` no lleva itemReviewed (el padre ya es lo reseñado)
+    for (const r of [].concat(o.review || [])) if (r && r.itemReviewed) E('Review anidado con itemReviewed: quítalo, el objeto padre ya es lo reseñado');
     if (types(o).includes('Review')) {
       if (route !== '/reviews/') E('Review fuera de /reviews/');
       if (o.reviewBody && !mainText.includes(norm(o.reviewBody))) E(`Review no visible: "${String(o.reviewBody).slice(0, 60)}…"`);
