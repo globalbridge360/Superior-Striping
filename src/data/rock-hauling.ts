@@ -23,7 +23,7 @@ export const meta = {
 };
 
 /** Slugs de src/data/case-studies.ts que acompañan a la página hasta que llegue un caso de roca propio */
-export const caseSlugs = ['vision-bioenergy-asphalt-maintenance-nampa'];
+export const caseSlugs = ['crushed-gravel-driveway-nampa', 'zamzows-recycled-asphalt-lot-kuna'];
 
 // El párrafo del hero va en dos partes: las dos primeras frases bajo el H1 y el resto en el párrafo siguiente.
 export const hero = {
@@ -79,6 +79,7 @@ export const materials = {
   ],
   after: [
     `This table describes the materials in general. Rounded rock looks good but rolls under a tire. Angular rock with fines stays put. If the rock is going under vehicles, start from road mix. Our post on ${a('/driveway-gravel-delivery-idaho/', 'the best gravel and rock for an Idaho driveway')} compares them in more detail.`,
+    `For a darker surface that packs harder than rock, we also install ${a('/recycled-asphalt-driveways/', 'recycled asphalt driveways')}: millings spread 3 to 4 inches deep and rolled.`,
   ],
 };
 

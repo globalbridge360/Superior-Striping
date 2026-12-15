@@ -77,6 +77,9 @@ export const newCaseOrder = [
   'star-mercantile-parking-lot-maintenance-star',
   'foothills-church-sealcoating-striping-garden-city',
   'arctic-circle-sealcoating-payette',
+  'zamzows-recycled-asphalt-lot-kuna',
+  'recycled-asphalt-shop-pad-caldwell',
+  'crushed-gravel-driveway-nampa',
 ];
 function newCases(): CaseStudy[] {
   const mods = import.meta.glob<Record<string, CaseStudy>>('./cases/*.ts', { eager: true });
@@ -499,6 +502,21 @@ export const hub = {
   ],
   /** Texto y línea de ciudad de la tarjeta grande de un caso (hub y páginas de servicio, `service-cases.ts`) */
   cards: [
+    {
+      slug: 'zamzows-recycled-asphalt-lot-kuna',
+      text: 'A bare store yard at Zamzows in Kuna, covered with recycled asphalt 3 to 4 inches deep over about 9,106 square feet, rolled with a double drum roller and lined with about 20 concrete parking blocks pinned with rebar.',
+      meta: 'Kuna, Ada County. Services: <a href="/recycled-asphalt-driveways/">recycled asphalt</a> and <a href="/bollards-parking-blocks-signage/">parking blocks</a>. More about our work in <a href="/kuna-idaho/">Kuna</a>.',
+    },
+    {
+      slug: 'recycled-asphalt-shop-pad-caldwell',
+      text: 'About 6,000 square feet around a shop in Caldwell, cleared, leveled and rolled, then covered with base material and recycled asphalt about 4 inches deep.',
+      meta: 'Caldwell, Canyon County. Service: <a href="/recycled-asphalt-driveways/">recycled asphalt</a>. More about our work in <a href="/caldwell-idaho/">Caldwell</a>.',
+    },
+    {
+      slug: 'crushed-gravel-driveway-nampa',
+      text: 'A long driveway and the yard around a shop in Nampa: about 8,431 square feet of 3/4-inch chip, about 2 inches deep, spread with a skid steer and rakes and rolled with a double drum roller.',
+      meta: 'Nampa, Canyon County. Services: <a href="/gravel-driveway-repair/">gravel driveways</a> and <a href="/rock-hauling/">rock hauling</a>. More about our work in <a href="/">Nampa</a>.',
+    },
     {
       slug: 'vision-bioenergy-asphalt-maintenance-nampa',
       text: 'At Vision Bioenergy Oilseeds we saw-cut and replaced 500 square feet of failed asphalt in two sections, sealed the cracks with hot rubber, applied two coats of sealer across about 66,413 square feet and restriped the lot to match its existing layout.',

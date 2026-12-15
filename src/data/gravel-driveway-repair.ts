@@ -22,7 +22,7 @@ export const meta = {
 };
 
 /** Slugs de src/data/case-studies.ts que acompañan a la página hasta que llegue un caso de grava propio */
-export const caseSlugs = ['asphalt-driveway-paving-caldwell', 'maverik-gas-station-asphalt-patching-boise'];
+export const caseSlugs = ['crushed-gravel-driveway-nampa', 'recycled-asphalt-shop-pad-caldwell'];
 
 export const hero = {
   lead: 'We fix ruts, potholes and mud at the grade, then compact fresh rock on top so they do not come back. We call back within one business day and the estimate is free. Every job carries a 2-year written warranty.',
@@ -36,7 +36,7 @@ export const whatIs = {
   paragraphs: [
     'Gravel driveway repair, also called driveway refurbishment, means reshaping a worn gravel driveway and rebuilding its surface. We grade out the ruts and potholes, correct the drainage, then place, level and compact new rock. You end up with a solid driveway that sheds water, without paying for pavement.',
   ],
-  html: `It is not the same as ordering a load of gravel. If your driveway only needs more rock on top, that is ${a('/rock-hauling/', 'rock hauling and gravel delivery')}. Repair starts lower down, with the shape of the driveway.`,
+  html: `It is not the same as ordering a load of gravel. If your driveway only needs more rock on top, that is ${a('/rock-hauling/', 'rock hauling and gravel delivery')}. Repair starts lower down, with the shape of the driveway. For a harder surface than gravel, see ${a('/recycled-asphalt-driveways/', 'recycled asphalt driveways')}.`,
 };
 
 export const signs = {

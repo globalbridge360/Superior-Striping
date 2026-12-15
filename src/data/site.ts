@@ -55,6 +55,7 @@ export const services = [
   { name: 'Bollards & parking blocks', href: '/bollards-parking-blocks-signage/' },
   { name: 'Rock hauling', href: '/rock-hauling/' },
   { name: 'Gravel driveway repair', href: '/gravel-driveway-repair/' },
+  { name: 'Recycled asphalt driveways', href: '/recycled-asphalt-driveways/' },
 ] as const;
 
 // Enlaces del footer que no son un servicio: van al pie de la columna Services, tras la página de mantenimiento

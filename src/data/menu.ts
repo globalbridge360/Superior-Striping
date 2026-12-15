@@ -6,6 +6,7 @@ import { images, type SiteImage } from './images';
 import { cityCards } from './areas-we-serve';
 import { cityPhotos } from './city-photos';
 import { caseStudies, casePath, caseCover } from './case-studies';
+import { photos as recycledPhotos } from './recycled-asphalt-driveways';
 import { site, services } from './site';
 import { thumb } from './menu-thumbs';
 
@@ -44,6 +45,7 @@ const serviceImages: Record<string, { image: SiteImage; position?: string }> = {
   '/bollards-parking-blocks-signage/': { image: images.svcBollards },
   '/rock-hauling/': { image: images.galDumpTruck },
   '/gravel-driveway-repair/': { image: images.galGravelDriveway },
+  '/recycled-asphalt-driveways/': { image: recycledPhotos.hero },
 };
 
 export const serviceTiles: MenuTile[] = services
