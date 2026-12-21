@@ -1,0 +1,288 @@
+---
+// Services como "la carretera que se construye". En la home desde 2026-12-09 (sustituye a Services.astro, que se
+// conserva en el repo). El prototipo /proto-services/ se retiró el 2026-12-09.
+// Seis paradas sobre una carretera que se dibuja con el scroll; una máquina viaja en la punta del trazo y en cada
+// parada aparece su tarjeta. Rock hauling y gravel driveway repair van en dos tarjetas compactas al final.
+// Mejora progresiva: sin JS, las ocho tarjetas se ven en una lista normal (el estado oculto lo pone el JS).
+// El movimiento vive en src/scripts/services-road.ts (initServicesRoad), con tres modos por gsap.matchMedia():
+//   road  (≥1080 px): sección fijada, carretera en curva en S que avanza a la derecha y cámara que la sigue.
+//   track (<1080 px y movimiento reducido): carretera vertical por el borde izquierdo como línea de tiempo.
+// Texto: exactamente el de Services.astro (títulos, frases, enlaces, alt); rock hauling y gravel driveway repair
+// toman su nombre de la frase "We also handle…" de la home.
+import Badge from '../Badge.astro';
+import { Icon } from 'astro-icon/components';
+import Media from '../Media.astro';
+import { images } from '../../data/images';
+import { illustrations } from '../../data/illustrations';
+import type { SiteImage } from '../../data/images';
+
+import { getImage } from 'astro:assets';
+import roadCss from '../../styles/services-road.css?url';
+import roller from '../../assets/illustrations/cta-roller.png';
+import tireImg from '../../assets/illustrations/machine-layers/striper-tire.png';
+import tireLightImg from '../../assets/illustrations/machine-layers/striper-tire-light.png';
+import rimImg from '../../assets/illustrations/machine-layers/striper-rim.png';
+import rimLightImg from '../../assets/illustrations/machine-layers/striper-rim-light.png';
+import nutImg from '../../assets/illustrations/machine-layers/striper-nut.png';
+import drumFrontMask from '../../assets/illustrations/machine-layers/roller-drum-front-mask.png';
+import drumRearMask from '../../assets/illustrations/machine-layers/roller-drum-rear-mask.png';
+import drumTexture from '../../assets/illustrations/machine-layers/roller-drum-texture.png';
+
+// Máquinas: renders 3D transparentes (cta-striper.png, referencia de William, y cta-roller.png, misma familia).
+// Para que rueden, unas capas sacadas de los mismos renders (scripts en ../sitio-assets/ilustraciones/extract.mjs y
+// drums.mjs; las medidas de abajo son píxeles del render de 1024):
+//  - pintadora: la cara de la rueda grande "desdeformada" a un círculo (neumático y llanta, cada uno con su centro),
+//    con la luz igualada por ángulo para que el brillo no gire con ella; la luz va aparte, fija, y la tuerca del buje
+//    también queda fija. Una transformación CSS fija (rotate + scaleX) devuelve el círculo a la elipse del render.
+//  - rodillo: los tambores son de acero liso; lo que se ve girar es una textura de rayas finas que se desplaza dentro
+//    de una máscara con la silueta de cada tambor.
+const machineSizes = '(min-width: 1080px) 260px, 120px';
+const machineWidths = [120, 240, 360, 520];
+const webp = async (src: ImageMetadata, width: number) => (await getImage({ src, width, format: 'webp', quality: 82 })).src;
+const pc = (v: number) => `${((v / 1024) * 100).toFixed(3)}%`;
+/** Rueda: elipse [cx, cy, a, b, giro] del render */
+const wheel = async (e: number[], img: ImageMetadata, light: ImageMetadata, width: number, key: string) => {
+  const [cx, cy, a, b, t] = e;
+  return {
+    key,
+    style: `left:${pc(cx)};top:${pc(cy)};width:${pc(2 * b)};transform:translate(-50%,-50%) rotate(${t}deg) scaleX(${(a / b).toFixed(4)})`,
+    img: await webp(img, width),
+    light: await webp(light, width),
+    // tamaño intrínseco para width/height del <img> (el CSS lo escala al 100 % de la rueda)
+    w: width,
+    h: Math.round((width * img.height) / img.width),
+  };
+};
+const striperWheels = [
+  await wheel([867, 741, 75, 148, 5], tireImg, tireLightImg, 160, 'tire'),
+  await wheel([862, 731, 50, 92, 5], rimImg, rimLightImg, 100, 'rim'),
+];
+const nut = { style: `left:${pc(842 - 22)};top:${pc(727 - 22)};width:${pc(44)}`, src: await webp(nutImg, 48), h: Math.round((48 * nutImg.height) / nutImg.width) };
+// Tambores: caja [x0, y0, x1, y1] de la máscara en el render; la textura (512 × 256 del render) se repite en vertical
+const drumTex = await webp(drumTexture, 256);
+const drums = await Promise.all(
+  (
+    [
+      ['front', [70, 690, 520, 965], drumFrontMask],
+      ['rear', [540, 625, 940, 890], drumRearMask],
+    ] as const
+  ).map(async ([key, [x0, y0, x1, y1], mask]) => ({
+    key,
+    style: `left:${pc(x0)};top:${pc(y0)};width:${pc(x1 - x0)};height:${pc(y1 - y0)};--mask:url(${await webp(mask, 240)})`,
+    tex: `width:${((512 / (x1 - x0)) * 100).toFixed(2)}%;background-image:url(${drumTex})`,
+  })),
+);
+
+const stops = [
+  {
+    title: 'Commercial parking lot sealcoating',
+    text: 'We clean it down to bare asphalt, fill the cracks with hot rubber, then put down two coats of sealer.',
+    href: '/parking-lot-sealcoating/',
+    image: images.svcSealcoating,
+    pos: 'object-[72%_center]',
+  },
+  {
+    title: 'Parking lot striping',
+    text: 'Stall lines, arrows, crosswalks and curb paint, laid out and painted crisp.',
+    href: '/line-striping/',
+    image: images.svcStriping,
+    // En esta parada la máquina pasa a ser la pintadora de líneas
+    machine: 'striper',
+  },
+  {
+    title: 'Asphalt crack filling',
+    text: 'Hot-rubber sealant keeps water out of cracks up to half an inch wide.',
+    href: '/crack-filling/',
+    image: images.svcCrack,
+  },
+  {
+    title: 'Asphalt repair and patching',
+    text: 'We cut out potholes and failed sections and replace them before the damage spreads.',
+    href: '/asphalt-patching/',
+    image: images.svcPatching,
+  },
+  {
+    title: 'Asphalt paving and overlays',
+    text: 'When a driveway or lot is past patching and sealing, our own crew puts down new hot-mix asphalt.',
+    href: '/asphalt-paving/',
+    image: images.galPaveCaldwellGrading,
+    pos: 'object-[50%_40%]',
+  },
+  {
+    title: 'Bollards, parking blocks and signs',
+    text: 'Steel bollards and concrete blocks that protect storefronts, utilities and people.',
+    href: '/bollards-parking-blocks-signage/',
+    image: images.svcBollards,
+  },
+];
+
+// Las mismas tarjetas, textos y enlaces que Services.astro (contenido/01-nucleo/home.md): la sección no añade ni quita
+// palabras de la home. Rock hauling y gravel van como compactas bajo la misma frase que las presenta en la home.
+const more = [
+  { title: 'Rock hauling', href: '/rock-hauling/', image: images.galDumpTruck },
+  { title: 'Gravel driveway repair', href: '/gravel-driveway-repair/', image: images.galGravelDriveway },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="road bg-asphalt" data-road aria-labelledby="services-title">
+  <link rel="stylesheet" href={roadCss} />
+  <div class="road-pin" data-road-pin>
+    <div class="road-head" data-road-head>
+      <Badge tone="dark">Services</Badge>
+      <h2 id="services-title" class="road-title h-section mt-6 max-w-[20ch]" data-split>Which asphalt services do we offer in Nampa and the Treasure Valley?</h2>
+      <div class="road-progress" aria-hidden="true">
+        <p class="road-progress__row">
+          <span class="road-progress__count"><span data-road-count>01</span></span>
+          <span class="road-progress__total">/ {pad(stops.length)}</span>
+        </p>
+        <p class="road-progress__name"><span data-road-name>{stops[0].title}</span></p>
+        <span class="road-progress__bar"><span data-road-bar></span></span>
+      </div>
+    </div>
+
+    <div class="road-stage" data-road-stage>
+      <div class="road-bg" data-road-bg aria-hidden="true"></div>
+      <div class="road-world" data-road-world>
+        <svg class="road-svg" data-road-svg aria-hidden="true" focusable="false">
+          <path class="road-edge" data-road-edge d=""></path>
+          <path class="road-base" data-road-base d=""></path>
+          {Array.from({ length: 12 }, () => <path class="road-fresh" data-road-fresh d="" />)}
+        </svg>
+        <div class="road-paint" data-road-paint aria-hidden="true">
+          <div class="road-paint__inner" data-road-paint-inner>
+            <svg class="road-svg" data-road-paint-svg focusable="false"><path class="road-paint__line" data-road-paint-line d=""></path></svg>
+          </div>
+        </div>
+        <div class="road-dots" aria-hidden="true">
+          {stops.map(() => <span class="road-post" data-road-post></span>)}
+          {
+            stops.map(() => (
+              <span class="road-dot" data-road-dot>
+                <span class="road-dot__ring" data-road-ring></span>
+                <span class="road-dot__core"></span>
+              </span>
+            ))
+          }
+        </div>
+
+        <div class="road-machine" data-road-machine aria-hidden="true">
+          <span class="road-machine__shadow" data-machine-shadow></span>
+          <div class="road-machine__body" data-machine-body>
+            <div class="road-machine__unit" data-machine-unit="roller">
+              <div class="road-machine__art">
+                <Media image={{ src: roller, alt: '', description: '' }} class="road-machine__img" imgClass="!object-contain" caption="none" sizes={machineSizes} widths={machineWidths} fallbackFormat="png" />
+                {
+                  drums.map((d) => (
+                    <span class="road-drum" style={d.style}>
+                      <span class="road-drum__tex" style={d.tex} data-machine-drum />
+                    </span>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="road-machine__unit" data-machine-unit="striper">
+              <div class="road-machine__art">
+                <Media image={illustrations.striper} class="road-machine__img" imgClass="!object-contain" caption="none" sizes={machineSizes} widths={machineWidths} fallbackFormat="png" />
+                {
+                  striperWheels.map((w) => (
+                    <span class="road-wheel" style={w.style}>
+                      <img class="road-wheel__face" src={w.img} width={w.w} height={w.h} alt="" loading="lazy" decoding="async" data-machine-wheel={w.key} />
+                      <img class="road-wheel__light" src={w.light} width={w.w} height={w.h} alt="" loading="lazy" decoding="async" />
+                    </span>
+                  ))
+                }
+                <img class="road-wheel__nut" style={nut.style} src={nut.src} width="48" height={nut.h} alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="road-stops" data-road-stops>
+          {
+            stops.map((s, i) => (
+              <li class="road-stop" data-road-stop data-machine={s.machine ?? 'roller'}>
+                <article class="road-card group" data-card>
+                  <div class="road-card__media" data-card-mask>
+                    <div class="road-card__media-inner" data-card-mask-inner>
+                      <Media
+                        image={s.image}
+                        class="absolute inset-0"
+                        imgClass={s.pos}
+                        widths={[480, 800, 1120]}
+                        sizes="(min-width: 1080px) min(600px, 36vw), (min-width: 768px) 40vw, calc(100vw - 6rem)"
+                      />
+                    </div>
+                  </div>
+                  <span class="road-card__num" aria-hidden="true">
+                    <span data-card-num>{pad(i + 1)}</span>
+                  </span>
+                  <div class="road-card__body">
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="road-mask">
+                        <h3 class="h-card road-card__title" data-card-title>
+                          <a href={s.href} class="after:absolute after:inset-0 after:content-['']">{s.title}</a>
+                        </h3>
+                      </div>
+                      <span
+                        class="road-card__arrow grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-asphalt"
+                        aria-hidden="true"
+                        data-card-arrow
+                      >
+                        <Icon name="ph:arrow-up-right-bold" size={16} />
+                      </span>
+                    </div>
+                    <p class="road-card__text mt-2 text-ink-soft" data-card-text>{s.text}</p>
+                  </div>
+                </article>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-container road-more" data-road-more>
+    <div class="road-more__grid">
+      <p class="road-lead text-paper/80" data-reveal>
+        Superior Striping does asphalt maintenance: parking lot sealcoating, parking lot striping, crack filling, asphalt patching, and bollards,
+        parking blocks and signs. One crew handles all of it, so a property manager in Nampa, Boise or Meridian can have a lot repaired, sealed and
+        striped without hiring three contractors. We also pave with our own equipment, haul rock and repair gravel driveways.
+      </p>
+      <div class="road-more__side">
+      <p class="road-more__note text-paper/80" data-reveal>
+        We also handle rock hauling and gravel driveway repair for homes and job sites around the valley.
+      </p>
+      <ul class="road-more__list" data-road-more-list>
+        {
+          more.map((m) => (
+            <li data-reveal>
+              <article class="road-mini group">
+                <Media
+                  image={m.image}
+                  class="road-mini__media"
+                  widths={[320, 640, 900]}
+                  sizes="(min-width: 1080px) 26vw, (min-width: 768px) 45vw, 7rem"
+                />
+                <div class="road-mini__body">
+                  <h3 class="road-mini__title">
+                    <a href={m.href} class="after:absolute after:inset-0 after:content-['']">{m.title}</a>
+                  </h3>
+                  <span
+                    class="road-mini__arrow grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-asphalt"
+                    aria-hidden="true"
+                  >
+                    <Icon name="ph:arrow-up-right-bold" size={16} />
+                  </span>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>

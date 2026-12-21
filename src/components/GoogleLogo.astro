@@ -1,0 +1,13 @@
+---
+// Logo "G" oficial de Google en color (logos:google-icon), para cualquier mención de las reseñas de Google
+// (regla del cliente, DESIGN.md §14). Decorativo: el texto de al lado ya dice "Google". Sin recolorear ni deformar.
+import { Icon } from 'astro-icon/components';
+interface Props {
+  /** Tamaño en px: más o menos la altura de la línea del texto que acompaña */
+  size?: number;
+  class?: string;
+}
+const { size = 14, class: cls } = Astro.props;
+---
+
+<Icon name="logos:google-icon" size={size} aria-hidden="true" class:list={['inline-block shrink-0 align-[-0.125em]', cls]} />

@@ -1,0 +1,17 @@
+{
+  "name": "Superior Striping",
+  "short_name": "Superior Striping",
+  "description": "Asphalt sealcoating, parking lot striping and repair in Nampa and the Treasure Valley, Idaho.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "lang": "en-US",
+  "background_color": "#eef0f1",
+  "theme_color": "#11181d",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

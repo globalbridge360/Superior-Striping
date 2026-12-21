@@ -1,0 +1,619 @@
+{
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "WebPage",
+    "@id": "https://superior-striping.com/driveway-sealcoating/#webpage",
+    "url": "https://superior-striping.com/driveway-sealcoating/",
+    "name": "Driveway Sealcoating in the Treasure Valley | Superior Striping",
+    "description": "We seal a faded, cracking driveway in 3 to 6 hours and you can drive on it the next day. Two coats, 2-year written warranty. Get a free estimate.",
+    "isPartOf": {
+     "@id": "https://superior-striping.com/#website"
+    },
+    "about": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "breadcrumb": {
+     "@id": "https://superior-striping.com/driveway-sealcoating/#breadcrumb"
+    },
+    "inLanguage": "en-US",
+    "dateModified": "2026-12-09"
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://superior-striping.com/driveway-sealcoating/#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://superior-striping.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Driveway Sealcoating",
+      "item": "https://superior-striping.com/driveway-sealcoating/"
+     }
+    ]
+   },
+   {
+    "@type": "Service",
+    "@id": "https://superior-striping.com/driveway-sealcoating/#service",
+    "name": "Driveway sealcoating",
+    "serviceType": "Driveway sealcoating",
+    "description": "Two-coat sealcoating for residential asphalt driveways, with edges cleaned, cracks filled with hot rubber and a 2-year written warranty.",
+    "provider": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "areaServed": [
+     {
+      "@type": "City",
+      "name": "Nampa",
+      "sameAs": "https://en.wikipedia.org/wiki/Nampa,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Boise",
+      "sameAs": "https://en.wikipedia.org/wiki/Boise,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Meridian",
+      "sameAs": "https://en.wikipedia.org/wiki/Meridian,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Caldwell",
+      "sameAs": "https://en.wikipedia.org/wiki/Caldwell,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Eagle",
+      "sameAs": "https://en.wikipedia.org/wiki/Eagle,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Kuna",
+      "sameAs": "https://en.wikipedia.org/wiki/Kuna,_Idaho"
+     },
+     {
+      "@type": "City",
+      "name": "Star",
+      "sameAs": "https://en.wikipedia.org/wiki/Star,_Idaho"
+     }
+    ],
+    "url": "https://superior-striping.com/driveway-sealcoating/"
+   },
+   {
+    "@type": "FAQPage",
+    "@id": "https://superior-striping.com/driveway-sealcoating/#faq",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How long does it take to sealcoat a driveway?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "A typical residential driveway takes 3 to 6 hours, including the cleaning, the crack filling and both coats, and a large one can take up to 8. After that, wait about 2 hours before walking on it and 24 hours before driving on it."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "When can a new asphalt driveway be sealcoated?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Wait 6 months to a year, because new asphalt has to set before it is sealed. If your driveway was paved this year, plan the first coat for next season."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is crack filling included with driveway sealcoating?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Usually, yes. Cleaning the cracks and filling them with hot rubber is part of our standard process, and it is normally in the sealcoating quote. If a driveway has a lot of cracking, we may quote the crack filling as its own line, and we tell you before the work starts. On residential jobs we sometimes take something off."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How often should a driveway be sealcoated in Idaho?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Every 3 to 4 years, and sooner with a lot of traffic or sprinklers hitting it. The coating looks darkest for two years and fades over the next two, so the color tells you when the time is close."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you sealcoat a driveway that is badly cracked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "We can, but sealer and crack fill do not rebuild asphalt that is alligatored or broken up. If you still want it cleaned and blacked out for curb appeal, we do that and tell you plainly that it should probably be repaved."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How far ahead should I book driveway sealcoating?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Two to three weeks is the usual wait, and the schedule tends to fill up in June. The season runs from May 15 to October 15, so call in spring if you want a date early in the season."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does driveway sealcoating come with a warranty?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Every driveway we seal comes with a 2-year written workmanship warranty."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is Superior Striping licensed and insured for driveway sealcoating?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Superior Striping is licensed and insured."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "url": "/driveway-sealcoating/",
+  "title": "Driveway Sealcoating in the Treasure Valley | Superior Striping",
+  "description": "We seal a faded, cracking driveway in 3 to 6 hours and you can drive on it the next day. Two coats, 2-year written warranty. Get a free estimate.",
+  "h1": "Driveway Sealcoating",
+  "ogTitle": "Driveway Sealcoating in the Treasure Valley | Superior Striping",
+  "ogDescription": "Two coats of batch-plant sealer on your asphalt driveway, cracks filled with hot rubber first. Walk on it in 2 hours, drive on it in 24.",
+  "robots": "index, follow",
+  "updated": "2026-12-09",
+  "fase": "L"
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "blocks": [
+    {
+     "t": "rating"
+    },
+    {
+     "t": "p",
+     "html": "We seal a faded, cracking driveway in 3 to 6 hours, and you can drive on it the next day. Every driveway we seal carries a 2-year written warranty.",
+     "text": "We seal a faded, cracking driveway in 3 to 6 hours, and you can drive on it the next day. Every driveway we seal carries a 2-year written warranty."
+    },
+    {
+     "t": "p",
+     "html": "Superior Striping does driveway sealcoating for homeowners across the Treasure Valley. We clean the asphalt down to the bare surface, fill the cracks with hot rubber, brush the edges by hand and spray two coats of sealer mixed at the batch plant. You can walk on it after about 2 hours. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled.",
+     "text": "Superior Striping does driveway sealcoating for homeowners across the Treasure Valley. We clean the asphalt down to the bare surface, fill the cracks with hot rubber, brush the edges by hand and spray two coats of sealer mixed at the batch plant. You can walk on it after about 2 hours. We call back within one business day, the on-site estimate is free, and you get a written quote before any work is scheduled."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Two coats standard",
+      "Drive on it in 24 hours",
+      "2-year written warranty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respuesta-directa",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What does driveway sealcoating include?"
+    },
+    {
+     "t": "p",
+     "html": "Our driveway sealcoating includes the prep, the crack filling and two coats of sealer. We cut back the grass at the edges, broom and blow the surface down to bare asphalt, fill the cracks with hot rubber, brush along the concrete and spray the rest. A 2-year written warranty covers the job.",
+     "text": "Our driveway sealcoating includes the prep, the crack filling and two coats of sealer. We cut back the grass at the edges, broom and blow the surface down to bare asphalt, fill the cracks with hot rubber, brush along the concrete and spray the rest. A 2-year written warranty covers the job."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Edges scratched out where grass has grown over the asphalt",
+      "The whole surface wire-broomed and blown clean",
+      "Cracks cleaned out and filled with hot rubber",
+      "Edges cut in by brush, so no sealer lands on your garage floor, sidewalk or curb",
+      "Two sprayed coats of commercial-grade sealer",
+      "A 2-year written warranty"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Not included, or quoted separately:",
+     "text": "Not included, or quoted separately:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Patching areas that are broken or alligatored",
+      "Cracks wider than about half an inch, which are past crack filling"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "The sealer is a cold-applied, water-based asphalt emulsion made by SealMaster and filled with pulverized slate. Our <a class=\"text-link\" href=\"/sealcoating/\">asphalt sealcoating</a> page explains what is in it and why we spray two coats.",
+     "text": "The sealer is a cold-applied, water-based asphalt emulsion made by SealMaster and filled with pulverized slate. Our asphalt sealcoating page explains what is in it and why we spray two coats."
+    }
+   ]
+  },
+  {
+   "id": "senales",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Is your driveway ready for sealcoating?"
+    },
+    {
+     "t": "p",
+     "html": "Your driveway is due when little of the last coat is left, the surface looks pitted or rough instead of smooth, and dirt is collecting where the asphalt meets the concrete. Asphalt that has turned gray but is not breaking up is a good candidate. Sealing it now costs far less than replacing it later.",
+     "text": "Your driveway is due when little of the last coat is left, the surface looks pitted or rough instead of smooth, and dirt is collecting where the asphalt meets the concrete. Asphalt that has turned gray but is not breaking up is a good candidate. Sealing it now costs far less than replacing it later."
+    },
+    {
+     "t": "p",
+     "html": "Someone who seals asphalt for a living can usually tell at a glance whether a driveway was done last year or three years ago, by how much of the old coating is left. We check that at the estimate.",
+     "text": "Someone who seals asphalt for a living can usually tell at a glance whether a driveway was done last year or three years ago, by how much of the old coating is left. We check that at the estimate."
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating is not always the answer:",
+     "text": "Sealcoating is not always the answer:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Alligatored or broken asphalt has failed underneath. It needs <a class=\"text-link\" href=\"/asphalt-patching/\">asphalt patching</a> or <a class=\"text-link\" href=\"/asphalt-paving/\">asphalt paving</a>, and we will say so. We do both with our own crew and equipment.",
+      "A new driveway has to set for 6 months to a year before its first coat.",
+      "Cracks wider than about half an inch are past crack filling. The area usually needs a patch.",
+      "A gravel driveway is a different job. See <a class=\"text-link\" href=\"/gravel-driveway-repair/\">gravel driveway repair</a>."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Not sure which one your driveway needs? We look at it during the free estimate and tell you.",
+     "text": "Not sure which one your driveway needs? We look at it during the free estimate and tell you."
+    },
+    {
+     "t": "p",
+     "html": "Some homeowners with asphalt that is past saving still want it black for curb appeal. We will clean it and seal it, and we tell them up front that crack fill will not fix everything and that the driveway should probably be repaved.",
+     "text": "Some homeowners with asphalt that is past saving still want it black for curb appeal. We will clean it and seal it, and we tell them up front that crack fill will not fix everything and that the driveway should probably be repaved."
+    },
+    {
+     "t": "p",
+     "html": "One recent job was a driveway of about 6,000 square feet in Eagle. Tree roots had left it with a lot of deep cracks. We cleaned the cracks out, filled them with hot rubber and sealed the whole driveway with two coats. Deep root cracks like those let water into the base, so we fill them before any sealer goes down.",
+     "text": "One recent job was a driveway of about 6,000 square feet in Eagle. Tree roots had left it with a lot of deep cracks. We cleaned the cracks out, filled them with hot rubber and sealed the whole driveway with two coats. Deep root cracks like those let water into the base, so we fill them before any sealer goes down."
+    }
+   ]
+  },
+  {
+   "id": "precio",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What does driveway sealcoating cost?"
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating runs from about $0.25 to $1.50 per square foot, and driveways usually land between $0.50 and $1.50, because the prep is just as thorough on a smaller area. We quote every driveway on site for free. How dirty the surface is, how many cracks there are and how overgrown the edges are move the price most. Small jobs have a $500 minimum charge. Our <a class=\"text-link\" href=\"/sealcoating-cost/\">sealcoating cost</a> guide has the full breakdown.",
+     "text": "Sealcoating runs from about $0.25 to $1.50 per square foot, and driveways usually land between $0.50 and $1.50, because the prep is just as thorough on a smaller area. We quote every driveway on site for free. How dirty the surface is, how many cracks there are and how overgrown the edges are move the price most. Small jobs have a $500 minimum charge. Our sealcoating cost guide has the full breakdown."
+    },
+    {
+     "t": "p",
+     "html": "For scale, a full driveway replacement typically runs $10,000 to $15,000 and sometimes reaches $30,000. Regular sealing can make the asphalt last roughly three times as long.",
+     "text": "For scale, a full driveway replacement typically runs $10,000 to $15,000 and sometimes reaches $30,000. Regular sealing can make the asphalt last roughly three times as long."
+    },
+    {
+     "t": "p",
+     "html": "If we paved your driveway, you get a discount on its first sealcoat. We accept most payment methods. Ask about financing when you request your estimate.",
+     "text": "If we paved your driveway, you get a discount on its first sealcoat. We accept most payment methods. Ask about financing when you request your estimate."
+    }
+   ]
+  },
+  {
+   "id": "como-funciona",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How it works"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "You send the form, or call or text (208) 249-2183. We call back within one business day, Monday to Friday, 8 am to 8 pm.",
+      "We set a time to walk the driveway. The estimate is free.",
+      "You get a written quote after the visit, before any work is scheduled.",
+      "We put the job on the schedule. In June the wait runs 2 to 3 weeks. The work takes 3 to 6 hours on a typical driveway, and you can park on it 24 hours later."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proceso",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How we sealcoat a driveway"
+    },
+    {
+     "t": "p",
+     "html": "Most of the work is cleaning. \"Sealcoat doesn't stick to dirt,\" as Scott Mitchell, the owner, tells every crew.",
+     "text": "Most of the work is cleaning. \"Sealcoat doesn't stick to dirt,\" as Scott Mitchell, the owner, tells every crew."
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Scratch out the edges. We cut back grass that has crept over the asphalt so the sealer reaches the real edge.",
+      "Broom the surface with wire brooms.",
+      "Clean out every crack.",
+      "Blow it off with heavy-duty blowers until it is bare asphalt.",
+      "Fill the cracks with hot rubber. It is the same <a class=\"text-link\" href=\"/crack-filling/\">asphalt crack filling</a> we do on its own.",
+      "Brush the edges where the asphalt meets concrete, then spray the body. Two coats."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "A typical driveway takes 3 to 6 hours and about 50 gallons of sealer. A large one can take up to 8 hours and about 100 gallons at most.",
+     "text": "A typical driveway takes 3 to 6 hours and about 50 gallons of sealer. A large one can take up to 8 hours and about 100 gallons at most."
+    }
+   ]
+  },
+  {
+   "id": "preparacion",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What to do before the crew arrives"
+    },
+    {
+     "t": "p",
+     "html": "Three things, all of them the night before or that morning:",
+     "text": "Three things, all of them the night before or that morning:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Turn off the sprinklers and any other water.",
+      "Move every vehicle off. Park on the street if you will need the car that day or the next morning.",
+      "Keep people and pets inside until the sealer has set. Nobody should step on it while it is wet."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "The cleaning is on us. The crew does it with wire brooms and blowers as part of the job.",
+     "text": "The cleaning is on us. The crew does it with wire brooms and blowers as part of the job."
+    }
+   ]
+  },
+  {
+   "id": "curado",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How long should you stay off a sealcoated driveway?"
+    },
+    {
+     "t": "p",
+     "html": "Stay off a freshly sealcoated driveway for about 2 hours on foot and 24 hours with a vehicle. Those times hold in summer and in fall, because we only seal inside the right temperature window. If part of the driveway sits in shade, give that part a little longer to set up.",
+     "text": "Stay off a freshly sealcoated driveway for about 2 hours on foot and 24 hours with a vehicle. Those times hold in summer and in fall, because we only seal inside the right temperature window. If part of the driveway sits in shade, give that part a little longer to set up."
+    },
+    {
+     "t": "p",
+     "html": "The sealer comes out very dark. It looks its best for the first two years and begins to mellow in years three and four.",
+     "text": "The sealer comes out very dark. It looks its best for the first two years and begins to mellow in years three and four."
+    },
+    {
+     "t": "p",
+     "html": "Nobody can control the weather. Our post on <a class=\"text-link\" href=\"/rain-after-driveway-sealcoating-idaho/\">what rain does after driveway sealcoating in Idaho</a> covers what to watch for.",
+     "text": "Nobody can control the weather. Our post on what rain does after driveway sealcoating in Idaho covers what to watch for."
+    }
+   ]
+  },
+  {
+   "id": "desgaste",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What wears out driveway sealcoating in Idaho?"
+    },
+    {
+     "t": "p",
+     "html": "Sprinkler overspray wears out driveway sealcoating faster than anything else, and homeowners rarely expect it. Water running across the asphalt day after day tears the sealer up. After that come the sun, which bleaches the surface and dries the oils out of the asphalt, and traffic. Most driveways need resealing every 3 to 4 years.",
+     "text": "Sprinkler overspray wears out driveway sealcoating faster than anything else, and homeowners rarely expect it. Water running across the asphalt day after day tears the sealer up. After that come the sun, which bleaches the surface and dries the oils out of the asphalt, and traffic. Most driveways need resealing every 3 to 4 years."
+    },
+    {
+     "t": "p",
+     "html": "Scott on the sprinklers: \"It really tears it up. You would think it wouldn't, but it does.\" If a sprinkler head sprays the asphalt or runoff crosses it every morning, adjust it first.",
+     "text": "Scott on the sprinklers: \"It really tears it up. You would think it wouldn't, but it does.\" If a sprinkler head sprays the asphalt or runoff crosses it every morning, adjust it first."
+    },
+    {
+     "t": "p",
+     "html": "Winters in the Treasure Valley are not especially hard on asphalt. The summers are, and heat can also soften asphalt along its edges.",
+     "text": "Winters in the Treasure Valley are not especially hard on asphalt. The summers are, and heat can also soften asphalt along its edges."
+    },
+    {
+     "t": "p",
+     "html": "Between coats, have new cracks filled as they show up. Our post on <a class=\"text-link\" href=\"/driveway-sealcoating-mistakes-to-avoid-in-the-treasure-valley/\">driveway sealcoating mistakes to avoid in the Treasure Valley</a> goes through the rest.",
+     "text": "Between coats, have new cracks filled as they show up. Our post on driveway sealcoating mistakes to avoid in the Treasure Valley goes through the rest."
+    }
+   ]
+  },
+  {
+   "id": "contratista",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How do you pick a driveway sealcoating contractor?"
+    },
+    {
+     "t": "p",
+     "html": "Ask three questions: are you insured, do you give a written warranty, and how many years have you been in business. Then look at the truck and the equipment, because a professional setup usually means professional work. Watered-down sealer is the most common shortcut in this trade, and a contractor with no warranty is not standing behind the job.",
+     "text": "Ask three questions: are you insured, do you give a written warranty, and how many years have you been in business. Then look at the truck and the equipment, because a professional setup usually means professional work. Watered-down sealer is the most common shortcut in this trade, and a contractor with no warranty is not standing behind the job."
+    },
+    {
+     "t": "p",
+     "html": "Our answers: yes, we are licensed and insured. Yes, a 2-year written warranty. More than nine years.",
+     "text": "Our answers: yes, we are licensed and insured. Yes, a 2-year written warranty. More than nine years."
+    },
+    {
+     "t": "p",
+     "html": "To make a warranty claim, contact Scott Mitchell by phone, text or email with photos of the area. We will tell you when we can come back out.",
+     "text": "To make a warranty claim, contact Scott Mitchell by phone, text or email with photos of the area. We will tell you when we can come back out."
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating gets called a scam because of door-knocking, fly-by-night operators who offer a deal today and thin the sealer with water. Prices in this market vary widely from one operator to the next, which makes a fair quote hard to recognize. A written warranty is the simplest test.",
+     "text": "Sealcoating gets called a scam because of door-knocking, fly-by-night operators who offer a deal today and thin the sealer with water. Prices in this market vary widely from one operator to the next, which makes a fair quote hard to recognize. A written warranty is the simplest test."
+    },
+    {
+     "t": "p",
+     "html": "Hardware-store sealer has the same problem in a different form. It comes with no warranty, and the do-it-yourself jobs we get called to fix have usually flaked.",
+     "text": "Hardware-store sealer has the same problem in a different form. It comes with no warranty, and the do-it-yourself jobs we get called to fix have usually flaked."
+    },
+    {
+     "t": "p",
+     "html": "Beyond the warranty, Scott is personally involved in the work and you can reach us when you call. We are a local, family-owned, veteran-owned company based in Nampa.",
+     "text": "Beyond the warranty, Scott is personally involved in the work and you can reach us when you call. We are a local, family-owned, veteran-owned company based in Nampa."
+    },
+    {
+     "t": "quote",
+     "html": "\"Superior paving did a great job seal coating my driveway.\""
+    },
+    {
+     "t": "p",
+     "html": "Donald Sturtevant, 5 out of 5 stars on Google, May 2026. More in our <a class=\"text-link\" href=\"/reviews/\">customer reviews</a>.",
+     "text": "Donald Sturtevant, 5 out of 5 stars on Google, May 2026. More in our customer reviews."
+    }
+   ]
+  },
+  {
+   "id": "zonas",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Driveway sealcoating across the Treasure Valley"
+    },
+    {
+     "t": "p",
+     "html": "We seal driveways in seven cities in Ada and Canyon counties, from our base in <a class=\"text-link\" href=\"/\">Nampa</a>.",
+     "text": "We seal driveways in seven cities in Ada and Canyon counties, from our base in Nampa."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "<a class=\"text-link\" href=\"/boise-idaho/\">Boise</a>",
+      "<a class=\"text-link\" href=\"/meridian-idaho/\">Meridian</a>",
+      "<a class=\"text-link\" href=\"/caldwell-idaho/\">Caldwell</a>",
+      "<a class=\"text-link\" href=\"/eagle-idaho/\">Eagle</a>",
+      "<a class=\"text-link\" href=\"/kuna-idaho/\">Kuna</a>",
+      "<a class=\"text-link\" href=\"/star-idaho/\">Star</a>"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "The season is the same everywhere in the valley: May 15 to October 15, with a daytime high around 70°F and nights at 40°F or warmer. The schedule usually fills in June and the wait runs 2 to 3 weeks, so homeowners in Boise, Meridian and Nampa who want an early date should call in spring. For large jobs we travel outside the valley, including McCall.",
+     "text": "The season is the same everywhere in the valley: May 15 to October 15, with a daytime high around 70°F and nights at 40°F or warmer. The schedule usually fills in June and the wait runs 2 to 3 weeks, so homeowners in Boise, Meridian and Nampa who want an early date should call in spring. For large jobs we travel outside the valley, including McCall."
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Driveway sealcoating FAQs"
+    },
+    {
+     "t": "h3",
+     "text": "How long does it take to sealcoat a driveway?"
+    },
+    {
+     "t": "p",
+     "html": "A typical residential driveway takes 3 to 6 hours, including the cleaning, the crack filling and both coats, and a large one can take up to 8. After that, wait about 2 hours before walking on it and 24 hours before driving on it.",
+     "text": "A typical residential driveway takes 3 to 6 hours, including the cleaning, the crack filling and both coats, and a large one can take up to 8. After that, wait about 2 hours before walking on it and 24 hours before driving on it."
+    },
+    {
+     "t": "h3",
+     "text": "When can a new asphalt driveway be sealcoated?"
+    },
+    {
+     "t": "p",
+     "html": "Wait 6 months to a year, because new asphalt has to set before it is sealed. If your driveway was paved this year, plan the first coat for next season.",
+     "text": "Wait 6 months to a year, because new asphalt has to set before it is sealed. If your driveway was paved this year, plan the first coat for next season."
+    },
+    {
+     "t": "h3",
+     "text": "Is crack filling included with driveway sealcoating?"
+    },
+    {
+     "t": "p",
+     "html": "Usually, yes. Cleaning the cracks and filling them with hot rubber is part of our standard process, and it is normally in the sealcoating quote. If a driveway has a lot of cracking, we may quote the crack filling as its own line, and we tell you before the work starts. On residential jobs we sometimes take something off.",
+     "text": "Usually, yes. Cleaning the cracks and filling them with hot rubber is part of our standard process, and it is normally in the sealcoating quote. If a driveway has a lot of cracking, we may quote the crack filling as its own line, and we tell you before the work starts. On residential jobs we sometimes take something off."
+    },
+    {
+     "t": "h3",
+     "text": "How often should a driveway be sealcoated in Idaho?"
+    },
+    {
+     "t": "p",
+     "html": "Every 3 to 4 years, and sooner with a lot of traffic or sprinklers hitting it. The coating looks darkest for two years and fades over the next two, so the color tells you when the time is close.",
+     "text": "Every 3 to 4 years, and sooner with a lot of traffic or sprinklers hitting it. The coating looks darkest for two years and fades over the next two, so the color tells you when the time is close."
+    },
+    {
+     "t": "h3",
+     "text": "Can you sealcoat a driveway that is badly cracked?"
+    },
+    {
+     "t": "p",
+     "html": "We can, but sealer and crack fill do not rebuild asphalt that is alligatored or broken up. If you still want it cleaned and blacked out for curb appeal, we do that and tell you plainly that it should probably be repaved.",
+     "text": "We can, but sealer and crack fill do not rebuild asphalt that is alligatored or broken up. If you still want it cleaned and blacked out for curb appeal, we do that and tell you plainly that it should probably be repaved."
+    },
+    {
+     "t": "h3",
+     "text": "How far ahead should I book driveway sealcoating?"
+    },
+    {
+     "t": "p",
+     "html": "Two to three weeks is the usual wait, and the schedule tends to fill up in June. The season runs from May 15 to October 15, so call in spring if you want a date early in the season.",
+     "text": "Two to three weeks is the usual wait, and the schedule tends to fill up in June. The season runs from May 15 to October 15, so call in spring if you want a date early in the season."
+    },
+    {
+     "t": "h3",
+     "text": "Does driveway sealcoating come with a warranty?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Every driveway we seal comes with a 2-year written workmanship warranty.",
+     "text": "Yes. Every driveway we seal comes with a 2-year written workmanship warranty."
+    },
+    {
+     "t": "h3",
+     "text": "Is Superior Striping licensed and insured for driveway sealcoating?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Superior Striping is licensed and insured.",
+     "text": "Yes. Superior Striping is licensed and insured."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Get a driveway sealcoating estimate"
+    },
+    {
+     "t": "p",
+     "html": "Call or text (208) 249-2183, email <a class=\"text-link\" href=\"mailto:estimates@superior-striping.com\">estimates@superior-striping.com</a> or send us your address through the form. Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm, and sets a time to measure the driveway and look at the cracks. The estimate is free, and the written quote comes after the visit, before any work is scheduled. <a class=\"text-link\" href=\"/\">Superior Striping</a> has been sealing driveways in the Treasure Valley for more than nine years.",
+     "text": "Call or text (208) 249-2183, email estimates@superior-striping.com or send us your address through the form. Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm, and sets a time to measure the driveway and look at the cracks. The estimate is free, and the written quote comes after the visit, before any work is scheduled. Superior Striping has been sealing driveways in the Treasure Valley for more than nine years."
+    },
+    {
+     "t": "updated",
+     "text": "Updated December 2026."
+    }
+   ]
+  }
+ ]
+}

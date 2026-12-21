@@ -1,0 +1,124 @@
+---
+// Hero de caso de estudio y de su índice: abre con los datos del trabajo, no con una foto que no sea de él.
+// Oscuro, con textura de curvas de nivel; a la izquierda migas, H1, raya, resumen y CTA; a la derecha la ficha
+// del trabajo en tarjeta de cristal, con la medida documentada en grande cuando el trabajo la tiene.
+// Si el caso llega a tener una foto propia de 1920 px o más, va a sangre detrás (como PageHero); por debajo
+// de ese ancho no se usa: una foto ampliada en el hero rebaja la página.
+import { Icon } from 'astro-icon/components';
+import Button from '../Button.astro';
+import Media from '../Media.astro';
+import type { SiteImage } from '../../data/images';
+import { cta, site } from '../../data/site';
+
+interface Props {
+  title: string;
+  lead: string;
+  crumbs?: { label: string; href?: string }[];
+  /** Medida documentada: cifra grande sobre la ficha. `extra` es una segunda medida, más pequeña */
+  measure?: { value: string; unit: string; label: string; approx?: boolean; extra?: { value: string; label: string } };
+  /** Ficha del trabajo: 3 a 5 filas cortas */
+  sheet?: { label: string; value: string }[];
+  /** Título accesible de la ficha */
+  sheetLabel?: string;
+  image?: SiteImage;
+  position?: string;
+}
+const { title, lead, crumbs = [], measure, sheet = [], sheetLabel = 'Job sheet', image, position = 'object-center' } = Astro.props;
+const photo = image && image.src.width >= 1920 ? image : undefined;
+---
+
+<section data-hero class="case-hero relative isolate overflow-hidden bg-asphalt text-paper" aria-labelledby="page-title">
+  {
+    photo ? (
+      <>
+        <div class="absolute inset-0 -z-20" data-hero-media>
+          <Media image={photo} class="h-full w-full" imgClass={position} sizes="100vw" widths={[640, 1024, 1600, 2160]} priority />
+        </div>
+        <div class="case-hero__shade absolute inset-0 -z-10" aria-hidden="true" />
+      </>
+    ) : (
+      <div class="case-hero__topo absolute inset-0 -z-10" aria-hidden="true" />
+    )
+  }
+  <div class="site-container grid gap-10 pb-12 pt-32 md:pb-16 md:pt-40 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+    <div>
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" data-hero-fade>
+            <ol class="flex flex-wrap items-center gap-x-2 text-sm text-paper/70">
+              {crumbs.map((c, i) => (
+                <li class="flex items-center gap-2">
+                  {i > 0 && <Icon name="ph:caret-right-bold" size={12} aria-hidden="true" />}
+                  {c.href ? <a class="inline-flex min-h-10 items-center hover:text-paper" href={c.href}>{c.label}</a> : <span aria-current="page" class="text-paper/90">{c.label}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <h1 id="page-title" class="h-page mt-3 max-w-[14ch]" data-hero-title data-split>{title}</h1>
+      <span class="mt-7 block h-[7px] w-[min(22rem,60%)] origin-left rounded-[1px] bg-orange" data-hero-stripe aria-hidden="true"></span>
+      <p class="lead mt-8 max-w-[38rem] text-paper/90" data-hero-fade>{lead}</p>
+      <div class="mt-9 flex flex-wrap items-center gap-5" data-hero-fade>
+        <Button href={cta.href} label={cta.label} />
+        <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
+          <Icon name="ph:phone-fill" size={20} class="text-orange" aria-hidden="true" />
+          {site.phone}
+        </a>
+      </div>
+    </div>
+
+    {
+      (measure || sheet.length > 0) && (
+        <aside class="rounded-[var(--radius-card)] border border-paper/20 bg-paper/[0.07] p-6 backdrop-blur-md md:p-8" aria-label={sheetLabel} data-hero-card>
+          {measure && (
+            <p class="border-b border-paper/20 pb-6">
+              {measure.approx && <span class="block text-sm text-paper/70">About</span>}
+              <span class="flex flex-wrap items-baseline gap-x-3">
+                <span class="font-display text-[clamp(3.75rem,7.2vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">{measure.value}</span>
+                <span class="font-display text-[1.75rem] font-medium leading-none">{measure.unit}</span>
+              </span>
+              <span class="mt-2 block text-paper/80">{measure.label}</span>
+              {measure.extra && (
+                <span class="mt-5 flex flex-wrap items-baseline gap-x-3 border-t border-dashed border-paper/20 pt-5">
+                  <span class="font-display text-[1.75rem] font-medium leading-none">{measure.extra.value}</span>
+                  <span class="text-paper/80">{measure.extra.label}</span>
+                </span>
+              )}
+            </p>
+          )}
+          {sheet.length > 0 && (
+            <dl class:list={['divide-y divide-paper/15', measure && 'mt-2']}>
+              {sheet.map((row) => (
+                <div class="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[8.5rem_1fr] lg:grid-cols-1 xl:grid-cols-[8.5rem_1fr]">
+                  <dt class="text-sm text-paper/60 sm:pt-0.5">{row.label}</dt>
+                  <dd class="font-medium text-paper">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </aside>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* Curvas de nivel en papel muy tenue, desde la esquina superior derecha (Pattern usa tinta, que aquí no se ve) */
+  .case-hero__topo {
+    background-color: color-mix(in srgb, var(--color-paper) 13%, transparent);
+    -webkit-mask-image: url('/patterns/topo.svg'), radial-gradient(90% 100% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 88%);
+    mask-image: url('/patterns/topo.svg'), radial-gradient(90% 100% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 88%);
+    -webkit-mask-size: 1800px auto, 100% 100%;
+    mask-size: 1800px auto, 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .case-hero__shade {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-asphalt) 92%, transparent) 0%, color-mix(in srgb, var(--color-asphalt) 72%, transparent) 50%, color-mix(in srgb, var(--color-asphalt) 45%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--color-asphalt) 75%, transparent) 0%, transparent 45%);
+  }
+</style>

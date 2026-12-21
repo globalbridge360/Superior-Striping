@@ -1,0 +1,831 @@
+[
+ {
+  "url": "/",
+  "file": "01-nucleo/home.md",
+  "fase": "L",
+  "tipo": "Home",
+  "kw": "asphalt company / asphalt contractor · Nampa y Treasure Valley",
+  "title": "Asphalt Sealcoating & Striping in Nampa, ID | Superior Striping",
+  "h1": "Asphalt sealcoating & parking lot striping in Nampa and the Treasure Valley, Idaho",
+  "schema": "LocalBusiness+GeneralContractor, WebSite, FAQPage, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": [
+   "/nampa-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/about-us/",
+  "file": "01-nucleo/about-us.md",
+  "fase": "L",
+  "tipo": "About",
+  "kw": "superior striping, veteran-owned asphalt contractor",
+  "title": "About Superior Striping | Veteran-Owned Asphalt Contractor",
+  "h1": "About Superior Striping",
+  "schema": "AboutPage, Person (dueño), Organization",
+  "index": "index",
+  "redirige_aqui": [
+   "/about-superior-striping/",
+   "/author/",
+   "/author/globalbridge360gmail-com/",
+   "/author/superior-striping/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/contact-us/",
+  "file": "01-nucleo/contact-us.md",
+  "fase": "L",
+  "tipo": "Contacto",
+  "kw": "superior striping contact, free asphalt estimate",
+  "title": "Contact Superior Striping | Free Asphalt Estimates",
+  "h1": "Request a free asphalt estimate",
+  "schema": "ContactPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/contact",
+   "/contact/",
+   "/contact-superior-striping/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/reviews/",
+  "file": "01-nucleo/reviews.md",
+  "fase": "L",
+  "tipo": "Reseñas",
+  "kw": "superior striping reviews",
+  "title": "Customer Reviews | 4.9 Stars on Google - Superior Striping",
+  "h1": "Superior Striping Customer Reviews",
+  "schema": "WebPage + Review (solo reseñas mostradas)",
+  "index": "index",
+  "redirige_aqui": [
+   "/testimonials",
+   "/testimonials/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/faq/",
+  "file": "01-nucleo/faq.md",
+  "fase": "L",
+  "tipo": "FAQ",
+  "kw": "sealcoating / striping questions",
+  "title": "Asphalt Sealcoating & Striping FAQ | Superior Striping",
+  "h1": "Asphalt Sealcoating & Parking Lot Striping FAQ",
+  "schema": "FAQPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/gallery/",
+  "file": "01-nucleo/gallery.md",
+  "fase": "L",
+  "tipo": "Galería",
+  "kw": "sealcoating / striping photos",
+  "title": "Sealcoating & Striping Project Photos | Superior Striping",
+  "h1": "Asphalt Project Gallery",
+  "schema": "ImageGallery, ImageObject",
+  "index": "index",
+  "redirige_aqui": [
+   "/gallery",
+   "/gallery/page/2/"
+  ]
+ },
+ {
+  "url": "/case-studies/",
+  "file": "04-casos/case-studies.md",
+  "fase": "L",
+  "tipo": "Hub de casos",
+  "kw": "asphalt project case studies",
+  "title": "Asphalt Project Case Studies | Superior Striping",
+  "h1": "Asphalt Project Case Studies",
+  "schema": "CollectionPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/property-restoration-projects/"
+  ]
+ },
+ {
+  "url": "/blog/",
+  "file": "05-blog/blog.md",
+  "fase": "L",
+  "tipo": "Hub del blog",
+  "kw": "asphalt maintenance blog idaho",
+  "title": "Asphalt Maintenance Blog | Superior Striping",
+  "h1": "Asphalt Maintenance Tips for Treasure Valley Property Owners",
+  "schema": "Blog, CollectionPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/category/asphalt-patching/",
+   "/category/striping/",
+   "/category/line-striping/",
+   "/category/rock-hauling-driveway-refurbishment/",
+   "/category/sealcoating/",
+   "/category/uncategorized/"
+  ]
+ },
+ {
+  "url": "/sitemap/",
+  "file": "01-nucleo/sitemap.md",
+  "fase": "L",
+  "tipo": "Sitemap HTML",
+  "kw": "—",
+  "title": "Sitemap | Superior Striping",
+  "h1": "Sitemap",
+  "schema": "WebPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/privacy-policy/",
+  "file": "01-nucleo/privacy-policy.md",
+  "fase": "L",
+  "tipo": "Legal",
+  "kw": "—",
+  "title": "Privacy Policy | Superior Striping",
+  "h1": "Privacy Policy",
+  "schema": "WebPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/terms-of-service/",
+  "file": "01-nucleo/terms-of-service.md",
+  "fase": "L",
+  "tipo": "Legal",
+  "kw": "—",
+  "title": "Terms of Service | Superior Striping",
+  "h1": "Terms of Service",
+  "schema": "WebPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/sms-terms-and-conditions/",
+  "file": "01-nucleo/sms-terms-and-conditions.md",
+  "fase": "L",
+  "tipo": "Legal",
+  "kw": "—",
+  "title": "SMS Terms & Conditions | Superior Striping",
+  "h1": "SMS Terms & Conditions",
+  "schema": "WebPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/data-deletion/",
+  "file": "01-nucleo/data-deletion.md",
+  "fase": "L",
+  "tipo": "Legal",
+  "kw": "—",
+  "title": "Data Deletion | Superior Striping",
+  "h1": "Data Deletion",
+  "schema": "WebPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/unsubscribe/",
+  "file": "01-nucleo/unsubscribe.md",
+  "fase": "L",
+  "tipo": "Funcional",
+  "kw": "—",
+  "title": "Unsubscribe | Superior Striping",
+  "h1": "Unsubscribe",
+  "schema": "—",
+  "index": "noindex (propuesta)",
+  "redirige_aqui": [
+   "/unsubscribe-from-emails/"
+  ]
+ },
+ {
+  "url": "/sealcoating/",
+  "file": "02-servicios/sealcoating.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "sealcoating, asphalt sealcoating, seal coating",
+  "title": "Asphalt Sealcoating in the Treasure Valley | Superior Striping",
+  "h1": "Asphalt Sealcoating",
+  "schema": "Service, FAQPage, HowTo-like proceso (sin schema HowTo)",
+  "index": "index",
+  "redirige_aqui": [
+   "/sealcoating-services-in-nampa-boise-idaho/",
+   "/sealcoating",
+   "/sealcoating-importance-asphalt-protection/",
+   "/nampa-idaho/sealcoating-services-nampa-idaho/",
+   "/sealcoating-services-in-treasure-valley/",
+   "/why-driveway-sealcoating-matters-in-nampa-idaho/",
+   "/sealcoating-services-nampa-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/parking-lot-sealcoating/",
+  "file": "02-servicios/parking-lot-sealcoating.md",
+  "fase": "L",
+  "tipo": "Servicio por audiencia",
+  "kw": "parking lot sealcoating, commercial sealcoating",
+  "title": "Commercial Parking Lot Sealcoating | Superior Striping",
+  "h1": "Commercial Parking Lot Sealcoating",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/driveway-sealcoating/",
+  "file": "06-fase-2/driveway-sealcoating.md",
+  "fase": "L",
+  "tipo": "Servicio por audiencia",
+  "kw": "driveway sealcoating, driveway sealing",
+  "title": "Driveway Sealcoating in the Treasure Valley | Superior Striping",
+  "h1": "Driveway Sealcoating",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/sealcoating-cost/",
+  "file": "06-fase-2/sealcoating-cost.md",
+  "fase": "L",
+  "tipo": "Recurso",
+  "kw": "sealcoating cost, parking lot sealcoating cost, price per square foot",
+  "title": "Sealcoating Cost in Idaho: Lots & Driveways | Superior Striping",
+  "h1": "How Much Does Sealcoating Cost in Idaho?",
+  "schema": "Article, FAQPage",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/line-striping/",
+  "file": "02-servicios/line-striping.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "parking lot striping, line striping, asphalt striping",
+  "title": "Parking Lot Striping in the Treasure Valley | Superior Striping",
+  "h1": "Parking Lot Striping & Line Painting",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/line-striping",
+   "/parking-lot-striping-services-near-me/",
+   "/nampa-idaho/line-striping-nampa/",
+   "/parking-lot-line-striping-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/ada-fire-lane-striping/",
+  "file": "06-fase-2/ada-fire-lane-striping.md",
+  "fase": "P2",
+  "tipo": "Subservicio",
+  "kw": "ada parking striping, fire lane striping",
+  "title": "ADA & Fire Lane Striping | 4.9 on Google - Superior Striping",
+  "h1": "ADA Parking & Fire Lane Striping",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/crack-filling/",
+  "file": "02-servicios/crack-filling.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "asphalt crack filling, crack sealing",
+  "title": "Asphalt Crack Filling & Sealing | Superior Striping",
+  "h1": "Asphalt Crack Filling & Crack Sealing",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/crack-filling-in-treasure-valley/",
+   "/crack-filling"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/asphalt-patching/",
+  "file": "02-servicios/asphalt-patching.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "asphalt repair, asphalt patching, pothole repair",
+  "title": "Asphalt Repair & Patching | 4.9 on Google - Superior Striping",
+  "h1": "Asphalt Repair & Patching",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/asphalt-patching",
+   "/asphalt-patching-services-meridian-nampaid/",
+   "/asphalt-patching-services-meridian-nampa-id/",
+   "/asphalt-patching-services-nampa-idaho/",
+   "/nampa-idaho/asphalt-patching-services-nampa-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/asphalt-paving/",
+  "file": "06-fase-2/asphalt-paving.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "asphalt paving, driveway paving, asphalt overlay",
+  "title": "Asphalt Paving & Overlays | 4.9 on Google - Superior Striping",
+  "h1": "Asphalt Paving & Overlays",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/bollards-parking-blocks-signage/",
+  "file": "02-servicios/bollards-parking-blocks-signage.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "bollards, bollard installation, parking blocks, parking lot signs",
+  "title": "Bollard, Parking Block & Sign Installation | Superior Striping",
+  "h1": "Bollard, Parking Block & Sign Installation",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/signs-and-parking-blocks",
+   "/parking-blocks-bollards-in-the-treasure-valley/",
+   "/signs-parking-blocks-nampa-id/",
+   "/nampa-idaho/bollards-parking-blocks-signage-nampa-id/",
+   "/signs-and-parking-blocks/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/rock-hauling/",
+  "file": "02-servicios/rock-hauling.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "rock hauling, gravel delivery, rock delivery near me",
+  "title": "Rock Hauling & Gravel Delivery | Superior Striping",
+  "h1": "Rock Hauling & Gravel Delivery",
+  "schema": "Service",
+  "index": "index",
+  "redirige_aqui": [
+   "/rock-hauling-services-caldwell-id/",
+   "/boise-idaho/rock-hauling-driveway-refurbishment-boise-id/",
+   "/rock-hauling-services-in-the-treasure-valley-idaho/",
+   "/star-idaho/rock-hauling-driveway-refurbishment-star-idaho/",
+   "/gravel-rock-hauling-kuna/",
+   "/kuna-idaho/gravel-rock-hauling-kuna-idaho/",
+   "/gravel-rock-hauling-kuna-idaho/",
+   "/rock-hauling-driveway-refurbishment-boise-id/",
+   "/eagle-idaho/rock-hauling-services-eagle-id/",
+   "/rock-hauling-services-eagle-id/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/gravel-driveway-repair/",
+  "file": "02-servicios/gravel-driveway-repair.md",
+  "fase": "L",
+  "tipo": "Pilar",
+  "kw": "gravel driveway repair, driveway refurbishment",
+  "title": "Gravel Driveway Repair & Refurbishment | Superior Striping",
+  "h1": "Gravel Driveway Repair & Refurbishment",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/meridian-idaho/driveway-refurbishment-meridian/",
+   "/driveway-refurbishment-nampa/",
+   "/nampa-idaho/driveway-refurbishment-nampa/",
+   "/driveway-refurbishment-meridian/",
+   "/driveway-refurbishment-idaho/",
+   "/gravel-driveway-repair-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/parking-lot-maintenance/",
+  "file": "02-servicios/parking-lot-maintenance.md",
+  "fase": "L",
+  "tipo": "Comercial",
+  "kw": "parking lot maintenance, commercial asphalt maintenance",
+  "title": "Parking Lot Maintenance for Property Managers | Superior Striping",
+  "h1": "Parking Lot Maintenance for Property Managers & Businesses",
+  "schema": "Service, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/commercial-asphalt-maintenance-treasure-valley/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/areas-we-serve/",
+  "file": "03-ciudades/areas-we-serve.md",
+  "fase": "L",
+  "tipo": "Hub de áreas",
+  "kw": "asphalt contractor treasure valley areas",
+  "title": "Areas We Serve in the Treasure Valley, ID | Superior Striping",
+  "h1": "Areas We Serve in the Treasure Valley",
+  "schema": "CollectionPage, ItemList",
+  "index": "index",
+  "redirige_aqui": [
+   "/areas-served/",
+   "/areas-served"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/boise-idaho/",
+  "file": "03-ciudades/boise-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 1)",
+  "kw": "asphalt contractor boise",
+  "title": "Asphalt Contractor in Boise, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Boise, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/boise-idaho/bollards-parking-blocks-signage-boise-id/",
+   "/asphalt-restoration-company-boise-idaho/",
+   "/boise-idaho/crack-filling-boise/",
+   "/asphalt-patching-services-boise-idaho/",
+   "/boise-idaho/asphalt-patching-services-boise-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/boise-idaho/sealcoating/",
+  "file": "03-ciudades/boise-idaho--sealcoating.md",
+  "fase": "L",
+  "tipo": "Ciudad × servicio",
+  "kw": "sealcoating boise · parking lot sealcoating boise · commercial sealcoating boise",
+  "title": "Parking Lot Sealcoating in Boise, ID | Superior Striping",
+  "h1": "Parking Lot & Commercial Sealcoating in Boise, Idaho",
+  "schema": "Service(areaServed City), FAQPage, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": [
+   "/boise-idaho/driveway-sealcoating-services-in-boise-idaho/",
+   "/driveway-sealcoating-services-in-boise-idaho/",
+   "/parking-lot-sealcoating-in-boise-idaho-what-owners-should-know-to-protect-their-asphalt-today/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/boise-idaho/line-striping/",
+  "file": "03-ciudades/boise-idaho--line-striping.md",
+  "fase": "L",
+  "tipo": "Ciudad × servicio",
+  "kw": "parking lot striping boise",
+  "title": "Parking Lot Striping in Boise, ID | Superior Striping",
+  "h1": "Parking Lot Striping in Boise, Idaho",
+  "schema": "Service(areaServed City), FAQPage, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": [
+   "/boise-idaho/line-striping-boise/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/meridian-idaho/",
+  "file": "03-ciudades/meridian-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 1)",
+  "kw": "asphalt contractor meridian",
+  "title": "Asphalt Contractor in Meridian, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Meridian, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/meridian-idaho/bollards-parking-blocks-signage-meridian-idaho/",
+   "/meridian-idaho/sealcoating-services-in-meridian-idaho/",
+   "/meridian-idaho/line-striping-meridian/",
+   "/meridian-idaho/crack-filling/",
+   "/sealcoating-services-in-meridian-idaho/",
+   "/line-striping-meridian/",
+   "/asphalt-patching-services-meridian-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/caldwell-idaho/",
+  "file": "03-ciudades/caldwell-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 2)",
+  "kw": "asphalt contractor caldwell",
+  "title": "Asphalt Contractor in Caldwell, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Caldwell, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/caldwell-idaho/asphalt-patching-caldwell-idaho/",
+   "/caldwell-idaho/bollards-parking-blocks-signage-caldwell-idaho/",
+   "/caldwell-idaho/line-striping-caldwell/",
+   "/asphalt-patching-caldwell/",
+   "/caldwell-idaho/sealcoating-services-in-caldwell-idaho/",
+   "/asphalt-patching-caldwell-idaho/",
+   "/sealcoating-services-in-caldwell-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/eagle-idaho/",
+  "file": "03-ciudades/eagle-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 2)",
+  "kw": "asphalt contractor eagle",
+  "title": "Asphalt Contractor in Eagle, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Eagle, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/eagle-idaho/parking-lot-line-striping-in-eagle-idaho/",
+   "/eagle-idaho/bollards-parking-blocks-signage-eagle-idaho/",
+   "/eagle-idaho/driveway-sealcoating-services-eagle-idaho/",
+   "/driveway-sealcoating-services-eagle-idaho/",
+   "/asphalt-patching-services-eagle-idaho/",
+   "/eagle-idaho/asphalt-patching-services-eagle-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/kuna-idaho/",
+  "file": "03-ciudades/kuna-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 2)",
+  "kw": "asphalt contractor kuna",
+  "title": "Asphalt Contractor in Kuna, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Kuna, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/kuna-idaho/line-striping-kuna/",
+   "/parking-lot-line-striping-kuna-idaho/",
+   "/kuna-idaho/sealcoating-services-kuna-idaho/",
+   "/kuna-idaho/asphalt-patching-services-kuna-idaho/",
+   "/asphalt-patching-services-kuna-idaho/",
+   "/kuna-idaho/bollards-parking-blocks-signage-kuna-idaho/",
+   "/sealcoating-services-kuna-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/star-idaho/",
+  "file": "03-ciudades/star-idaho.md",
+  "fase": "L",
+  "tipo": "Página de ciudad (nivel 2)",
+  "kw": "asphalt contractor star",
+  "title": "Asphalt Contractor in Star, ID | Superior Striping",
+  "h1": "Asphalt Sealcoating, Striping & Repair in Star, Idaho",
+  "schema": "WebPage + Service(areaServed City), BreadcrumbList, FAQPage",
+  "index": "index",
+  "redirige_aqui": [
+   "/star-idaho/line-striping-star/",
+   "/parking-lot-striping-services-star-idaho/",
+   "/caldwell-idaho/bollards-parking-blocks-signage-star-idaho/",
+   "/star-idaho/asphalt-patching-services-star-idaho/",
+   "/sealcoating-services-in-star-idaho/",
+   "/star-idaho/bollards-parking-blocks-signage-star-idaho/",
+   "/star-idaho/sealcoating-services-in-star-idaho/"
+  ],
+  "titular": "fórmula del titular, decisión de la agencia 2026-12-07"
+ },
+ {
+  "url": "/case-studies/maverik-gas-station-asphalt-patching-boise/",
+  "file": "04-casos/case-studies--maverik-gas-station-asphalt-patching-boise.md",
+  "fase": "L",
+  "tipo": "Caso de estudio",
+  "kw": "—",
+  "title": "Gas Station Asphalt Patching in Boise | Superior Striping",
+  "h1": "Gas Station Asphalt Patching in Boise",
+  "schema": "Article + ImageObject (contentLocation)",
+  "index": "index",
+  "redirige_aqui": [
+   "/boise-idaho/boise-maverik-gas-station-asphalt-patching-case-study/"
+  ]
+ },
+ {
+  "url": "/case-studies/church-parking-lot-striping-boise/",
+  "file": "04-casos/case-studies--church-parking-lot-striping-boise.md",
+  "fase": "L",
+  "tipo": "Caso de estudio",
+  "kw": "—",
+  "title": "Church Parking Lot Striping in Boise | Superior Striping",
+  "h1": "Church Parking Lot Striping in Boise",
+  "schema": "Article + ImageObject (contentLocation)",
+  "index": "index",
+  "redirige_aqui": [
+   "/boise-idaho/church-parking-lot-striping-boise-case-study/"
+  ]
+ },
+ {
+  "url": "/case-studies/eagle-forest-products-sealcoating-striping/",
+  "file": "04-casos/case-studies--eagle-forest-products-sealcoating-striping.md",
+  "fase": "L",
+  "tipo": "Caso de estudio",
+  "kw": "—",
+  "title": "Commercial Sealcoating & Striping in Eagle | Superior Striping",
+  "h1": "Commercial Sealcoating & Striping in Eagle",
+  "schema": "Article + ImageObject (contentLocation)",
+  "index": "index",
+  "redirige_aqui": [
+   "/eagle-idaho/eagle-forest-products-sealcoating-striping-case-study/"
+  ]
+ },
+ {
+  "url": "/case-studies/vision-bioenergy-asphalt-maintenance-nampa/",
+  "file": "04-casos/case-studies--vision-bioenergy-asphalt-maintenance-nampa.md",
+  "fase": "L",
+  "tipo": "Caso de estudio",
+  "kw": "—",
+  "title": "Industrial Asphalt Maintenance in Nampa | Superior Striping",
+  "h1": "Industrial Asphalt Maintenance in Nampa",
+  "schema": "Article + ImageObject (contentLocation)",
+  "index": "index",
+  "redirige_aqui": [
+   "/nampa-idaho/vision-bioenergy-oilseeds-asphalt-maintenance-case-study/"
+  ]
+ },
+ {
+  "url": "/case-studies/asphalt-driveway-paving-caldwell/",
+  "file": "04-casos/case-studies--asphalt-driveway-paving-caldwell.md",
+  "fase": "L",
+  "tipo": "Caso de estudio",
+  "kw": "—",
+  "title": "Asphalt Driveway Paving in Caldwell | Superior Striping",
+  "h1": "Asphalt Driveway Paving in Caldwell",
+  "schema": "Article + ImageObject (contentLocation)",
+  "index": "index",
+  "redirige_aqui": [
+   "/caldwell-idaho/caldwell-asphalt-driveway-paving-case-study/"
+  ]
+ },
+ {
+  "url": "/rain-after-driveway-sealcoating-idaho/",
+  "file": "05-blog/rain-after-driveway-sealcoating-idaho.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/",
+  "file": "05-blog/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/does-sealcoating-really-prevent-cracks-in-the-treasure-valley/",
+  "file": "05-blog/does-sealcoating-really-prevent-cracks-in-the-treasure-valley.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/driveway-sealcoating-mistakes-to-avoid-in-the-treasure-valley/",
+  "file": "05-blog/driveway-sealcoating-mistakes-to-avoid-in-the-treasure-valley.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/what-affects-parking-lot-line-striping-longevity-treasure-valley/",
+  "file": "05-blog/what-affects-parking-lot-line-striping-longevity-treasure-valley.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/how-to-choose-line-striping-company/",
+  "file": "05-blog/how-to-choose-line-striping-company.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/asphalt-patching-cost-nampa-id/",
+  "file": "05-blog/asphalt-patching-cost-nampa-id.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/asphalt-patching-vs-crack-filling-boise-id/",
+  "file": "05-blog/asphalt-patching-vs-crack-filling-boise-id.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": [
+   "/blog/asphalt-patching-vs-crack-filling-boise-id/"
+  ]
+ },
+ {
+  "url": "/how-long-will-an-asphalt-patch-last-in-treasure-valley/",
+  "file": "05-blog/how-long-will-an-asphalt-patch-last-in-treasure-valley.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/when-to-do-asphalt-patching-before-winter-treasure-valley/",
+  "file": "05-blog/when-to-do-asphalt-patching-before-winter-treasure-valley.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": [
+   "/blog/when-to-do-asphalt-patching-before-winter-treasure-valley/"
+  ]
+ },
+ {
+  "url": "/why-asphalt-cracks-fast-idaho/",
+  "file": "05-blog/why-asphalt-cracks-fast-idaho.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/asphalt-crack-repair-idaho-driveways/",
+  "file": "05-blog/asphalt-crack-repair-idaho-driveways.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/gravel-driveway-maintenance-tips/",
+  "file": "05-blog/gravel-driveway-maintenance-tips.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ },
+ {
+  "url": "/driveway-gravel-delivery-idaho/",
+  "file": "05-blog/driveway-gravel-delivery-idaho.md",
+  "fase": "L",
+  "tipo": "Post",
+  "kw": "—",
+  "title": "(conserva el actual, revisar)",
+  "h1": "(conserva el actual)",
+  "schema": "BlogPosting, BreadcrumbList",
+  "index": "index",
+  "redirige_aqui": []
+ }
+]

@@ -1,0 +1,536 @@
+{
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "WebPage",
+    "@id": "https://superior-striping.com/sealcoating-cost/#webpage",
+    "url": "https://superior-striping.com/sealcoating-cost/",
+    "name": "Sealcoating Cost in Idaho: Lots & Driveways | Superior Striping",
+    "description": "Sealcoating in Idaho runs about $0.25 to $1.50 per square foot, and prep decides where your job lands. See what moves the price, then get a free estimate.",
+    "isPartOf": {
+     "@id": "https://superior-striping.com/#website"
+    },
+    "about": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "breadcrumb": {
+     "@id": "https://superior-striping.com/sealcoating-cost/#breadcrumb"
+    },
+    "inLanguage": "en-US",
+    "dateModified": "2026-12-09"
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://superior-striping.com/sealcoating-cost/#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://superior-striping.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Sealcoating Cost",
+      "item": "https://superior-striping.com/sealcoating-cost/"
+     }
+    ]
+   },
+   {
+    "@type": "Article",
+    "@id": "https://superior-striping.com/sealcoating-cost/#article",
+    "headline": "How Much Does Sealcoating Cost in Idaho?",
+    "description": "Sealcoating in Idaho runs about $0.25 to $1.50 per square foot, and prep decides where your job lands. See what moves the price, then get a free estimate.",
+    "mainEntityOfPage": {
+     "@id": "https://superior-striping.com/sealcoating-cost/#webpage"
+    },
+    "author": {
+     "@type": "Person",
+     "@id": "https://superior-striping.com/about-us/#scott-mitchell",
+     "name": "Scott Mitchell",
+     "jobTitle": "Owner"
+    },
+    "publisher": {
+     "@id": "https://superior-striping.com/#business"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-09",
+    "inLanguage": "en-US"
+   },
+   {
+    "@type": "FAQPage",
+    "@id": "https://superior-striping.com/sealcoating-cost/#faq",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Is there a minimum charge for sealcoating a small driveway?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Small jobs have a $500 minimum charge, because loading a crew and all the equipment and driving across town costs the same for a small driveway as for a large one."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do slope or oil stains raise the sealcoating cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Slope does not. Light oil stains are part of normal prep, and we quote heavy, soaked-in stains separately. Prep is what raises the sealcoating cost most: a dirty surface, many or deep cracks, grass grown over the edges, and asphalt that has gone rough and pitted after years without sealer."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does the sealcoating cost include crack filling?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Usually, yes. Cleaning out the cracks and filling them with hot rubber is part of our standard process, and on most jobs it is in the sealcoating quote. When it is not, we tell you before the work starts. If a surface has a lot of cracking, we may quote the crack filling as its own line."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Are sealcoating estimates free?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. We come out, measure the asphalt, look at its condition and give you a written price at no charge."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is sealcoating worth the cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "On sound asphalt, yes: sealing runs about $0.25 to $1.50 per square foot depending on prep, against about $4 for a repave and $10,000 to $15,000, sometimes up to $30,000, to replace a driveway. On pavement that has already failed, the money is better spent on repair."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Why is prep such a big part of the sealcoating cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Sealer only bonds to clean, bare asphalt. Getting a surface there means sweeping, blowing, scrubbing stains, cutting back the edges and filling every crack, and on a neglected driveway or lot that takes longer than spraying the two coats."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does it cost less to reseal asphalt that was sealcoated a few years ago?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not always, but the job is easier, because sealer left from a coat 3 or 4 years back means the surface needs less prep. That is still a good reason to reseal on schedule instead of waiting until the asphalt is bare."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is Superior Striping licensed and insured to sealcoat driveways and parking lots?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Superior Striping is licensed and insured."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "url": "/sealcoating-cost/",
+  "title": "Sealcoating Cost in Idaho: Lots & Driveways | Superior Striping",
+  "description": "Sealcoating in Idaho runs about $0.25 to $1.50 per square foot, and prep decides where your job lands. See what moves the price, then get a free estimate.",
+  "h1": "How Much Does Sealcoating Cost in Idaho?",
+  "ogTitle": "How Much Does Sealcoating Cost in Idaho?",
+  "ogDescription": "Sealcoating in the Treasure Valley runs about $0.25 to $1.50 per square foot. Why prep sets the price, and how it compares with an overlay or a repave.",
+  "robots": "index, follow",
+  "updated": "2026-12-09",
+  "fase": "L"
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "By Scott Mitchell, owner of Superior Striping. Published December 1, 2026.",
+     "text": "By Scott Mitchell, owner of Superior Striping. Published December 1, 2026."
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating cost in Idaho's Treasure Valley runs from about $0.25 to $1.50 per square foot, and the condition of your asphalt decides where your job lands. Most of the price is the prep: cleaning the surface down to bare asphalt, getting the oil and dirt off, filling the cracks and cutting back the edges. That is the hard part of the job, and it is what makes the sealer last. We price every driveway and parking lot after we have seen it, and the estimate is free.",
+     "text": "Sealcoating cost in Idaho's Treasure Valley runs from about $0.25 to $1.50 per square foot, and the condition of your asphalt decides where your job lands. Most of the price is the prep: cleaning the surface down to bare asphalt, getting the oil and dirt off, filling the cracks and cutting back the edges. That is the hard part of the job, and it is what makes the sealer last. We price every driveway and parking lot after we have seen it, and the estimate is free."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Two coats standard",
+      "2-year written warranty",
+      "Free estimates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respuesta-directa",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How much does sealcoating cost per square foot?"
+    },
+    {
+     "t": "p",
+     "html": "In the Treasure Valley, sealcoating runs from about $0.25 to $1.50 per square foot. Large, open commercial lots in good shape sit at the low end. Driveways and surfaces that need more cleaning, crack filling and edge work run higher, often $0.50 to $1.50. Small jobs have a $500 minimum charge, and every job is quoted on site.",
+     "text": "In the Treasure Valley, sealcoating runs from about $0.25 to $1.50 per square foot. Large, open commercial lots in good shape sit at the low end. Driveways and surfaces that need more cleaning, crack filling and edge work run higher, often $0.50 to $1.50. Small jobs have a $500 minimum charge, and every job is quoted on site."
+    },
+    {
+     "t": "p",
+     "html": "Most jobs do not land at the bottom of that range, because most asphalt is not clean and sound when we arrive. Sealer will not stick to dirt, oil or loose material. Before the first coat goes on, the crew cleans the surface down to bare asphalt, scrubs out the oil stains, blows out and fills the cracks with hot rubber, and scratches the grass back off the edges. That prep is the heaviest part of the job, and it takes longer than spraying the two coats.",
+     "text": "Most jobs do not land at the bottom of that range, because most asphalt is not clean and sound when we arrive. Sealer will not stick to dirt, oil or loose material. Before the first coat goes on, the crew cleans the surface down to bare asphalt, scrubs out the oil stains, blows out and fills the cracks with hot rubber, and scratches the grass back off the edges. That prep is the heaviest part of the job, and it takes longer than spraying the two coats."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Asphalt area",
+      "At $0.25 to $1.50 per sq ft"
+     ],
+     "rows": [
+      [
+       "4,000 sq ft",
+       "About $1,000 to $6,000"
+      ],
+      [
+       "6,000 sq ft",
+       "About $1,500 to $9,000"
+      ],
+      [
+       "10,000 sq ft",
+       "About $2,500 to $15,000"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "These ranges are arithmetic, not quotes. The condition of the surface decides where your job falls: clean, sound asphalt toward the low end, and a dirty, cracked or overgrown surface toward the high end.",
+     "text": "These ranges are arithmetic, not quotes. The condition of the surface decides where your job falls: clean, sound asphalt toward the low end, and a dirty, cracked or overgrown surface toward the high end."
+    }
+   ]
+  },
+  {
+   "id": "comparativa",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Sealcoating cost compared with an overlay or a repave"
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating is the cheapest thing you can do for asphalt that is still sound. Once the surface has failed, an overlay or a repave costs several times as much per square foot.",
+     "text": "Sealcoating is the cheapest thing you can do for asphalt that is still sound. Once the surface has failed, an overlay or a repave costs several times as much per square foot."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Option",
+      "Ballpark cost",
+      "When it is the right call"
+     ],
+     "rows": [
+      [
+       "Sealcoating",
+       "About $0.25 to $1.50 per sq ft, depending on prep",
+       "The asphalt is structurally sound and needs protecting"
+      ],
+      [
+       "Resurfacing (<a class=\"text-link\" href=\"/asphalt-paving/\">asphalt overlay</a>)",
+       "About $3 per sq ft",
+       "The surface is worn but the base is still sound"
+      ],
+      [
+       "Full repave",
+       "About $4 per sq ft",
+       "The pavement is alligatored or cracked beyond what sealer can do"
+      ],
+      [
+       "Replacing a driveway",
+       "$10,000 to $15,000, sometimes up to $30,000",
+       "The driveway has to be torn out and rebuilt"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "A full driveway replacement typically runs $10,000 to $15,000 and can reach $30,000. Regular sealing can make asphalt last roughly three times as long as leaving it alone. Skipping it saves a little now and moves you closer to that replacement bill.",
+     "text": "A full driveway replacement typically runs $10,000 to $15,000 and can reach $30,000. Regular sealing can make asphalt last roughly three times as long as leaving it alone. Skipping it saves a little now and moves you closer to that replacement bill."
+    },
+    {
+     "t": "p",
+     "html": "If your pavement is already alligatored, sealer is the wrong purchase, and we will tell you so at the estimate. Broken areas need <a class=\"text-link\" href=\"/asphalt-patching/\">asphalt patching</a> before anything else.",
+     "text": "If your pavement is already alligatored, sealer is the wrong purchase, and we will tell you so at the estimate. Broken areas need asphalt patching before anything else."
+    }
+   ]
+  },
+  {
+   "id": "driveway",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What does it cost to sealcoat a driveway?"
+    },
+    {
+     "t": "p",
+     "html": "Driveways usually cost more per square foot than big parking lots, often $0.50 to $1.50, because a driveway is small and the prep is just as thorough: edges cut back by hand, cracks cleaned out and filled, stains and dirt scrubbed off. The final number depends on how much of that work your driveway needs. Small driveways do not scale down in a straight line either, because every job has a $500 minimum charge.",
+     "text": "Driveways usually cost more per square foot than big parking lots, often $0.50 to $1.50, because a driveway is small and the prep is just as thorough: edges cut back by hand, cracks cleaned out and filled, stains and dirt scrubbed off. The final number depends on how much of that work your driveway needs. Small driveways do not scale down in a straight line either, because every job has a $500 minimum charge."
+    },
+    {
+     "t": "p",
+     "html": "The minimum exists for a plain reason. A crew and a full set of equipment have to be loaded and driven across town whether the driveway is large or small. We tell you what the minimum is before we come out.",
+     "text": "The minimum exists for a plain reason. A crew and a full set of equipment have to be loaded and driven across town whether the driveway is large or small. We tell you what the minimum is before we come out."
+    },
+    {
+     "t": "p",
+     "html": "Cleaning out the cracks and filling them with hot rubber is part of the job, and it is normally in the quote. If a driveway has enough cracking to need its own line, we tell you before we start. On residential work we sometimes take something off to help the homeowner out. If we paved your driveway, you get a discount on its first sealcoat. Our <a class=\"text-link\" href=\"/driveway-sealcoating/\">driveway sealcoating</a> page covers what the job includes and how to get the driveway ready.",
+     "text": "Cleaning out the cracks and filling them with hot rubber is part of the job, and it is normally in the quote. If a driveway has enough cracking to need its own line, we tell you before we start. On residential work we sometimes take something off to help the homeowner out. If we paved your driveway, you get a discount on its first sealcoat. Our driveway sealcoating page covers what the job includes and how to get the driveway ready."
+    }
+   ]
+  },
+  {
+   "id": "parking-lot",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What does parking lot sealcoating cost?"
+    },
+    {
+     "t": "p",
+     "html": "Large commercial lots that are open and in fair shape tend to sit at the low end of the range per square foot, because the crew covers more ground for every hour of setup. We quote every commercial lot after we walk it, because the amount of dirt, the number of cracks, the oil stains and the condition of the edges change the prep.",
+     "text": "Large commercial lots that are open and in fair shape tend to sit at the low end of the range per square foot, because the crew covers more ground for every hour of setup. We quote every commercial lot after we walk it, because the amount of dirt, the number of cracks, the oil stains and the condition of the edges change the prep."
+    },
+    {
+     "t": "p",
+     "html": "As a general reference, sealcoating in the U.S. typically runs from about $0.10 to $0.50 per square foot. Manufacturer guidance puts it at $0.10 to $0.30, and one maintenance guide written for commercial lot owners lists $0.25 to $0.50. Those are national figures, not our rates. Every lot is quoted on site.",
+     "text": "As a general reference, sealcoating in the U.S. typically runs from about $0.10 to $0.50 per square foot. Manufacturer guidance puts it at $0.10 to $0.30, and one maintenance guide written for commercial lot owners lists $0.25 to $0.50. Those are national figures, not our rates. Every lot is quoted on site."
+    },
+    {
+     "t": "p",
+     "html": "The same guidance names the size of the lot, the cost of mobilizing a crew and the repairs needed first as what moves a commercial price. A proposal that also covers crack repair, patching and new lines comes to more than the sealer alone.",
+     "text": "The same guidance names the size of the lot, the cost of mobilizing a crew and the repairs needed first as what moves a commercial price. A proposal that also covers crack repair, patching and new lines comes to more than the sealer alone."
+    },
+    {
+     "t": "p",
+     "html": "On our proposals the restripe is its own line, so it is not part of the per-square-foot sealcoating price. Patching, bollards, parking blocks and layout changes are separate lines too.",
+     "text": "On our proposals the restripe is its own line, so it is not part of the per-square-foot sealcoating price. Patching, bollards, parking blocks and layout changes are separate lines too."
+    },
+    {
+     "t": "p",
+     "html": "Sealer covers the old paint, so a sealed lot needs its lines repainted. When you compare bids, check whether striping is in the number. Our <a class=\"text-link\" href=\"/parking-lot-sealcoating/\">commercial parking lot sealcoating</a> page covers what the job includes and how long the lot stays closed.",
+     "text": "Sealer covers the old paint, so a sealed lot needs its lines repainted. When you compare bids, check whether striping is in the number. Our commercial parking lot sealcoating page covers what the job includes and how long the lot stays closed."
+    }
+   ]
+  },
+  {
+   "id": "factores",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "What moves a sealcoating quote up or down?"
+    },
+    {
+     "t": "p",
+     "html": "Prep moves a sealcoating quote more than anything else. Sealer does not stick to dirt, so the dirtier and rougher the surface, the more hours go into it before the first coat. Cracks and overgrown edges add time too. Slope barely changes the number.",
+     "text": "Prep moves a sealcoating quote more than anything else. Sealer does not stick to dirt, so the dirtier and rougher the surface, the more hours go into it before the first coat. Cracks and overgrown edges add time too. Slope barely changes the number."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Factor",
+      "Effect on the quote"
+     ],
+     "rows": [
+      [
+       "Dirty surface",
+       "Raises it. This is the biggest driver."
+      ],
+      [
+       "Number and depth of cracks",
+       "Raises it. More <a class=\"text-link\" href=\"/crack-filling/\">asphalt crack filling</a> means more time and rubber."
+      ],
+      [
+       "Grass grown over the edges",
+       "Raises it. The edges have to be scratched out by hand."
+      ],
+      [
+       "Deep, pitted surface after years without sealer",
+       "Raises it"
+      ],
+      [
+       "Sealer left from a coat 3 or 4 years ago",
+       "Makes the job easier. The price does not always drop."
+      ],
+      [
+       "Slope",
+       "Not a major factor"
+      ],
+      [
+       "Oil stains",
+       "Light stains are part of normal prep. We quote heavy, soaked-in stains separately."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "The fifth row is the argument for resealing on schedule. A surface that still has some coating on it is in better shape and takes less work than one that has gone bare.",
+     "text": "The fifth row is the argument for resealing on schedule. A surface that still has some coating on it is in better shape and takes less work than one that has gone bare."
+    }
+   ]
+  },
+  {
+   "id": "diy",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Is DIY sealcoating cheaper than hiring a contractor?"
+    },
+    {
+     "t": "p",
+     "html": "Not really. Hardware-store sealer runs $50 to $70 for a 5-gallon bucket and covers very little. A typical driveway takes about 50 gallons, so the cost ends up about the same as a professional job. Bucket sealer also tends to flake, and it comes with no warranty.",
+     "text": "Not really. Hardware-store sealer runs $50 to $70 for a 5-gallon bucket and covers very little. A typical driveway takes about 50 gallons, so the cost ends up about the same as a professional job. Bucket sealer also tends to flake, and it comes with no warranty."
+    },
+    {
+     "t": "p",
+     "html": "Our sealer is made by SealMaster and mixed at the batch plant to spec, and the work carries a 2-year written warranty. As Scott says, \"You're not gonna get that in a bucket.\" We do get called to fix do-it-yourself jobs. They are not common, but the ones we see have flaked badly.",
+     "text": "Our sealer is made by SealMaster and mixed at the batch plant to spec, and the work carries a 2-year written warranty. As Scott says, \"You're not gonna get that in a bucket.\" We do get called to fix do-it-yourself jobs. They are not common, but the ones we see have flaked badly."
+    }
+   ]
+  },
+  {
+   "id": "variacion",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Why do sealcoating quotes vary so much?"
+    },
+    {
+     "t": "p",
+     "html": "Sealcoating quotes vary because contractors are not selling the same job. Some spray one coat where we spray two. Some thin the sealer with water, which is the most common shortcut in this trade. Door-knocking, fly-by-night operators offer a deal today, and their prices are all over the map.",
+     "text": "Sealcoating quotes vary because contractors are not selling the same job. Some spray one coat where we spray two. Some thin the sealer with water, which is the most common shortcut in this trade. Door-knocking, fly-by-night operators offer a deal today, and their prices are all over the map."
+    },
+    {
+     "t": "p",
+     "html": "Before you compare the sealcoating cost on two bids, check that both include:",
+     "text": "Before you compare the sealcoating cost on two bids, check that both include:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Two coats",
+      "Crack filling with hot rubber",
+      "Cleaning to bare asphalt, including the edges",
+      "A written warranty",
+      "Proof of insurance"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Then ask how many years the company has been in business. Our answers are two coats, yes to all of it, a 2-year written warranty and more than nine years. The <a class=\"text-link\" href=\"/sealcoating/\">asphalt sealcoating</a> page describes the sealer and the process behind the price.",
+     "text": "Then ask how many years the company has been in business. Our answers are two coats, yes to all of it, a 2-year written warranty and more than nine years. The asphalt sealcoating page describes the sealer and the process behind the price."
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "Sealcoating cost FAQs"
+    },
+    {
+     "t": "h3",
+     "text": "Is there a minimum charge for sealcoating a small driveway?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Small jobs have a $500 minimum charge, because loading a crew and all the equipment and driving across town costs the same for a small driveway as for a large one.",
+     "text": "Yes. Small jobs have a $500 minimum charge, because loading a crew and all the equipment and driving across town costs the same for a small driveway as for a large one."
+    },
+    {
+     "t": "h3",
+     "text": "Do slope or oil stains raise the sealcoating cost?"
+    },
+    {
+     "t": "p",
+     "html": "Slope does not. Light oil stains are part of normal prep, and we quote heavy, soaked-in stains separately. Prep is what raises the sealcoating cost most: a dirty surface, many or deep cracks, grass grown over the edges, and asphalt that has gone rough and pitted after years without sealer.",
+     "text": "Slope does not. Light oil stains are part of normal prep, and we quote heavy, soaked-in stains separately. Prep is what raises the sealcoating cost most: a dirty surface, many or deep cracks, grass grown over the edges, and asphalt that has gone rough and pitted after years without sealer."
+    },
+    {
+     "t": "h3",
+     "text": "Does the sealcoating cost include crack filling?"
+    },
+    {
+     "t": "p",
+     "html": "Usually, yes. Cleaning out the cracks and filling them with hot rubber is part of our standard process, and on most jobs it is in the sealcoating quote. When it is not, we tell you before the work starts. If a surface has a lot of cracking, we may quote the crack filling as its own line.",
+     "text": "Usually, yes. Cleaning out the cracks and filling them with hot rubber is part of our standard process, and on most jobs it is in the sealcoating quote. When it is not, we tell you before the work starts. If a surface has a lot of cracking, we may quote the crack filling as its own line."
+    },
+    {
+     "t": "h3",
+     "text": "Are sealcoating estimates free?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. We come out, measure the asphalt, look at its condition and give you a written price at no charge.",
+     "text": "Yes. We come out, measure the asphalt, look at its condition and give you a written price at no charge."
+    },
+    {
+     "t": "h3",
+     "text": "Is sealcoating worth the cost?"
+    },
+    {
+     "t": "p",
+     "html": "On sound asphalt, yes: sealing runs about $0.25 to $1.50 per square foot depending on prep, against about $4 for a repave and $10,000 to $15,000, sometimes up to $30,000, to replace a driveway. On pavement that has already failed, the money is better spent on repair.",
+     "text": "On sound asphalt, yes: sealing runs about $0.25 to $1.50 per square foot depending on prep, against about $4 for a repave and $10,000 to $15,000, sometimes up to $30,000, to replace a driveway. On pavement that has already failed, the money is better spent on repair."
+    },
+    {
+     "t": "h3",
+     "text": "Why is prep such a big part of the sealcoating cost?"
+    },
+    {
+     "t": "p",
+     "html": "Sealer only bonds to clean, bare asphalt. Getting a surface there means sweeping, blowing, scrubbing stains, cutting back the edges and filling every crack, and on a neglected driveway or lot that takes longer than spraying the two coats.",
+     "text": "Sealer only bonds to clean, bare asphalt. Getting a surface there means sweeping, blowing, scrubbing stains, cutting back the edges and filling every crack, and on a neglected driveway or lot that takes longer than spraying the two coats."
+    },
+    {
+     "t": "h3",
+     "text": "Does it cost less to reseal asphalt that was sealcoated a few years ago?"
+    },
+    {
+     "t": "p",
+     "html": "Not always, but the job is easier, because sealer left from a coat 3 or 4 years back means the surface needs less prep. That is still a good reason to reseal on schedule instead of waiting until the asphalt is bare.",
+     "text": "Not always, but the job is easier, because sealer left from a coat 3 or 4 years back means the surface needs less prep. That is still a good reason to reseal on schedule instead of waiting until the asphalt is bare."
+    },
+    {
+     "t": "h3",
+     "text": "Is Superior Striping licensed and insured to sealcoat driveways and parking lots?"
+    },
+    {
+     "t": "p",
+     "html": "Yes. Superior Striping is licensed and insured.",
+     "text": "Yes. Superior Striping is licensed and insured."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "How to get an exact sealcoating price"
+    },
+    {
+     "t": "p",
+     "html": "The only exact sealcoating cost is a quote written after someone has looked at your asphalt. Ours are free. Send the form, call or text, or email <a class=\"text-link\" href=\"mailto:estimates@superior-striping.com\">estimates@superior-striping.com</a>, and Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm. We set a time to measure the surface and check the cracks and edges. You get the price in writing after the visit, before any work is scheduled. We accept most payment methods. Ask about financing when you request your estimate.",
+     "text": "The only exact sealcoating cost is a quote written after someone has looked at your asphalt. Ours are free. Send the form, call or text, or email estimates@superior-striping.com, and Scott Mitchell, the owner, calls back within one business day, Monday to Friday 8 am to 8 pm. We set a time to measure the surface and check the cracks and edges. You get the price in writing after the visit, before any work is scheduled. We accept most payment methods. Ask about financing when you request your estimate."
+    },
+    {
+     "t": "p",
+     "html": "<a class=\"text-link\" href=\"/\">Superior Striping</a> is based in Nampa and works in Boise, Meridian, Caldwell, Eagle, Kuna and Star. The full list is on our <a class=\"text-link\" href=\"/areas-we-serve/\">Treasure Valley service areas</a> page, and for large jobs we travel outside the valley, including McCall. Sealcoating season in the Treasure Valley runs from May 15 to October 15 and the schedule usually fills in June, so spring is the time to ask.",
+     "text": "Superior Striping is based in Nampa and works in Boise, Meridian, Caldwell, Eagle, Kuna and Star. The full list is on our Treasure Valley service areas page, and for large jobs we travel outside the valley, including McCall. Sealcoating season in the Treasure Valley runs from May 15 to October 15 and the schedule usually fills in June, so spring is the time to ask."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+---
+// Cierre de un caso: los servicios y la ciudad del trabajo, en prosa con enlaces, y el CTA único con el teléfono.
+import { Icon } from 'astro-icon/components';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import Pattern from '../Pattern.astro';
+import { cta, site } from '../../data/site';
+
+interface Props {
+  id: string;
+  badge?: string;
+  title: string;
+  /** Párrafos en HTML (enlaces) */
+  html: string[];
+  surface?: 'paper' | 'concrete';
+}
+const { id, badge, title, html, surface = 'paper' } = Astro.props;
+---
+
+<section class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']} aria-labelledby={`${id}-title`}>
+  <Pattern kind="topo" fade="bottom-left" />
+  <div class="site-container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div>
+      {badge && <Badge>{badge}</Badge>}
+      <h2 id={`${id}-title`} class:list={['h-section max-w-[14ch]', badge && 'mt-5']} data-split>{title}</h2>
+    </div>
+    <div class="max-w-[44rem]">
+      <div class="rich-text">
+        {html.map((p) => <p data-reveal set:html={p} />)}
+      </div>
+      <div class="mt-9 flex flex-wrap items-center gap-5" data-reveal>
+        <Button href={cta.href} label={cta.label} />
+        <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold">
+          <Icon name="ph:phone-fill" size={20} class="text-orange-deep" aria-hidden="true" />
+          {site.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

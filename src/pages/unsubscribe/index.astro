@@ -1,0 +1,78 @@
+---
+// Página funcional: no se indexa ni entra en el sitemap. Texto literal de contenido/01-nucleo/unsubscribe.md (actualizado el 2026-12-09).
+// Bloque [[PENDIENTE]] del archivo que NO se publica: el mecanismo de baja de correo (formulario o enlace de la herramienta de envío).
+// Hasta entonces solo va la vía manual (teléfono, texto o correo). No crea ningún endpoint.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pattern from '../../components/Pattern.astro';
+import { Icon } from 'astro-icon/components';
+import { site } from '../../data/site';
+
+const siteUrl = 'https://superior-striping.com';
+const pageUrl = `${siteUrl}/unsubscribe/`;
+const title = 'Unsubscribe | Superior Striping';
+const description = 'Stop emails or text messages from Superior Striping.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      inLanguage: 'en-US',
+      dateModified: '2026-12-09',
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} namespace="unsubscribe" noindex jsonLd={jsonLd}>
+  <section class="relative isolate overflow-hidden bg-asphalt text-paper" aria-labelledby="page-title">
+    <Pattern kind="topo" fade="top-right" />
+    <div class="site-container pb-12 pt-32 md:pb-16 md:pt-40">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-paper/70">
+          <li><a class="inline-flex min-h-10 items-center hover:text-paper" href="/">Home</a></li>
+          <li class="flex items-center gap-2">
+            <Icon name="ph:caret-right-bold" size={12} aria-hidden="true" />
+            <span aria-current="page" class="text-paper/90">Unsubscribe</span>
+          </li>
+        </ol>
+      </nav>
+      <h1 id="page-title" class="h-page mt-3 max-w-[16ch]" data-split>Unsubscribe</h1>
+      <span class="mt-7 block h-[7px] w-[min(22rem,60%)] rounded-[1px] bg-orange" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="section-y bg-paper" aria-label="How to unsubscribe">
+    {/* Tres bloques en fila a todo el contenedor (§14, rejilla única): antes la columna izquierda iba vacía */}
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-14">
+        <div id="email" data-reveal>
+          <h2 class="h-card">Stop emails from Superior Striping</h2>
+          <p class="mt-4 text-lg text-ink-soft">
+            To stop our emails, call or text <a class="text-link" href={site.phoneHref}>{site.phone}</a>, or write to{' '}
+            <a class="text-link" href="mailto:estimates@superior-striping.com">estimates@superior-striping.com</a>, and tell us the email address you want removed.
+          </p>
+        </div>
+        <div id="sms" data-reveal>
+          <h2 class="h-card">Stop text messages</h2>
+          <p class="mt-4 text-lg text-ink-soft">
+            Reply STOP to any text message from Superior Striping. We may send one last message to confirm, and after that we send no more texts unless you opt in again. Reply HELP if you need help. The full terms are in our{' '}
+            <a class="text-link" href="/sms-terms-and-conditions/">SMS Terms &amp; Conditions</a>.
+          </p>
+        </div>
+        <div id="information" data-reveal>
+          <h2 class="h-card">Your information</h2>
+          <p class="mt-4 text-lg text-ink-soft">
+            Unsubscribing stops the messages. It does not delete our records of the work we have done for you. Our{' '}
+            <a class="text-link" href="/privacy-policy/">Privacy Policy</a> explains what we keep and how to ask for access, correction or deletion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

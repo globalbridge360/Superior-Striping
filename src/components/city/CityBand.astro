@@ -1,0 +1,115 @@
+---
+// Banda de prosa de las páginas de ciudad: una o varias secciones del contenido seguidas, cada una con su H2
+// (con el id fijo del archivo, al que apuntan las redirecciones) y su texto.
+// Rejilla estable: todas las entradas usan el mismo contenedor y dos columnas iguales (`lg:grid-cols-2`, gap 4rem),
+// así el texto siempre arranca en el borde del contenedor o en la mitad exacta, en todas las bandas.
+//  - Con foto: H2 + prosa en una columna y la foto (3:2 en escritorio, con pie) en la otra, centradas en vertical
+//    para que las dos columnas pesen parecido. La foto alterna de lado dentro de la banda; los bordes no cambian.
+//  - Con ilustración: misma composición que con foto (H2 + prosa en una columna, la ilustración en la otra, centradas
+//    en vertical y alternando de lado), para que la columna del arte pese como la de una foto y no quede medio bloque
+//    vacío. La ilustración va transparente, sin caja ni fondo propio, grande como la pintadora de Season en la home:
+//    hasta 416 px si el original mide ~1024 px; 320 px si mide ~640 px (prop-*, time-*, map-base), su límite a 2×.
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import Blocks from './Blocks.astro';
+import type { Block, ProseItem } from '../../data/city-pages';
+
+interface Props {
+  surface?: 'paper' | 'concrete';
+  badge?: string;
+  items: (ProseItem & { blocks: Block[] })[];
+}
+const { surface = 'paper', badge, items } = Astro.props;
+// Cada H2 de la sección abre un ítem propio (Boise y Meridian traen dos H2 en "local")
+const entries = items.flatMap((it) => {
+  const out: { it: ProseItem; id: string; title: string; blocks: Block[] }[] = [];
+  for (const b of it.blocks) {
+    if (b.type === 'h2') out.push({ it, id: b.id ?? (out.length ? `${it.section}-${out.length + 1}` : it.section), title: b.text, blocks: [] });
+    else out.at(-1)?.blocks.push(b);
+  }
+  return out.map((o, i) => (i > 0 ? { ...o, it: { section: o.it.section } } : o));
+});
+let photoCount = 0;
+const h2Class = '!mt-0 max-w-[18ch]';
+---
+
+<div class:list={['section-y relative isolate', surface === 'paper' ? 'bg-paper' : 'bg-concrete']}>
+  <Pattern kind="topo" fade={surface === 'paper' ? 'bottom-right' : 'top-left'} />
+  <div class="site-container">
+    {badge && <Badge class="mb-8">{badge}</Badge>}
+    {
+      entries.map((e, i) => {
+        const photo = e.it.image;
+        const art = photo ? undefined : e.it.art;
+        const visual = photo ?? art;
+        const photoLeft = visual ? photoCount++ % 2 === 1 : false;
+        const bigArt = art ? art.src.width >= 1000 : false;
+        return (
+          <section
+            id={e.id}
+            aria-labelledby={`${e.id}-title`}
+            class:list={[
+              'grid scroll-mt-28 gap-8 lg:grid-cols-2 lg:gap-x-16',
+              visual && 'lg:items-center',
+              i > 0 && 'mt-12 border-t border-line pt-12 lg:mt-16 lg:pt-16',
+            ]}
+          >
+            {visual ? (
+              <>
+                <div class="min-w-0">
+                  <div class="rich-text">
+                    <h2 id={`${e.id}-title`} class={h2Class} data-split>
+                      {e.title}
+                    </h2>
+                  </div>
+                  <div class="mt-6">
+                    <Blocks blocks={e.blocks} lead={i === 0 && items.length === 1} />
+                  </div>
+                </div>
+                {photo ? (
+                  <div class:list={['min-w-0', photoLeft && 'lg:order-first']} data-reveal>
+                    <Media
+                      image={photo}
+                      class="aspect-[4/3] rounded-[var(--radius-card)] lg:aspect-[3/2]"
+                      imgClass={e.it.position}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      widths={[480, 800, 1088, 1400]}
+                      caption="none"
+                    />
+                    <p class="mt-3 text-sm text-ink-muted">{photo.description}</p>
+                  </div>
+                ) : (
+                  <div class:list={['flex min-w-0 justify-center', photoLeft && 'lg:order-first']} data-reveal>
+                    <Media
+                      image={art!}
+                      class={`aspect-square w-60 sm:w-72 ${bigArt ? 'lg:w-[22rem] xl:w-[26rem]' : 'lg:w-80'}`}
+                      imgClass="!object-contain"
+                      sizes={bigArt ? '(min-width: 1280px) 416px, (min-width: 1024px) 352px, 288px' : '(min-width: 1024px) 320px, 288px'}
+                      widths={bigArt ? [480, 704, 832] : [320, 480, 640]}
+                      fallbackFormat="png"
+                      caption="none"
+                    />
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div class="min-w-0 lg:sticky lg:top-32 lg:self-start">
+                  <div class="rich-text">
+                    <h2 id={`${e.id}-title`} class={h2Class} data-split>
+                      {e.title}
+                    </h2>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <Blocks blocks={e.blocks} lead={i === 0 && items.length === 1} />
+                </div>
+              </>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
+</div>

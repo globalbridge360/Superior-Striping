@@ -1,0 +1,67 @@
+---
+// Cierre de un post: la ficha del autor y el bloque de contacto que trae el propio post (sección "cta" del contenido).
+// El botón es siempre el CTA único del sitio; el teléfono va a su lado.
+import { Icon } from 'astro-icon/components';
+import Button from './Button.astro';
+import Media from './Media.astro';
+import { images } from '../data/images';
+import { owner } from '../data/about-us';
+import { cta as siteCta, site } from '../data/site';
+
+interface Props {
+  /** Nombre del autor (de la línea de autor del post) */
+  author: string;
+  cta?: { title: string; text: string[] };
+}
+const { author, cta } = Astro.props;
+---
+
+<section class="section-y bg-paper" aria-labelledby={cta ? 'post-cta-title' : 'post-author-name'}>
+  <div class="site-container">
+    <div class:list={['grid gap-5 md:gap-6', cta && 'lg:grid-cols-[1.05fr_1fr]']}>
+      <div class="flex flex-col gap-6 rounded-[1.5rem] border border-line bg-concrete p-5 sm:flex-row sm:items-start md:p-7" data-reveal>
+        <Media image={images.owner} class="aspect-[4/5] w-28 shrink-0 rounded-[var(--radius-card)] sm:w-36" imgClass="object-top" sizes="144px" widths={[160, 288, 432]} />
+        <div class="min-w-0">
+          <p class="text-sm text-ink-muted">Written by</p>
+          <h3 id="post-author-name" class="mt-1 font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.02em]">{author}</h3>
+          <p class="mt-1 font-semibold text-ink">Owner, {site.name}</p>
+          <p class="mt-4 text-ink-soft">{owner[0]}</p>
+          <a href="/about-us/" class="link-arrow mt-5">About us</a>
+        </div>
+      </div>
+
+      {
+        cta && (
+          <div class="post-cta flex flex-col justify-between gap-8 rounded-[1.5rem] bg-asphalt p-7 text-paper md:p-10" data-reveal>
+            <div>
+              <h2 id="post-cta-title" class="font-display text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.02em]">{cta.title}</h2>
+              {cta.text.map((p) => <p class="mt-5 max-w-[34rem] text-paper/80" set:html={p} />)}
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button href={siteCta.href} label={siteCta.label} />
+              <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-2 font-semibold text-paper">
+                <Icon name="ph:phone-fill" size={20} class="text-orange" aria-hidden="true" />
+                {site.phone}
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .post-cta p a {
+    color: var(--color-paper);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 0.3s;
+  }
+  .post-cta p a:hover {
+    text-decoration-color: var(--color-orange);
+  }
+</style>

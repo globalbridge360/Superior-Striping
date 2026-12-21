@@ -1,0 +1,130 @@
+---
+// Trabajos hechos en la ciudad: la sección asfalto de la página (una por página, DESIGN.md §6).
+// Arriba la respuesta y la lista de trabajos de factura en tarjetas claras; debajo, las tarjetas de los casos
+// de estudio (con su ciudad real, aunque sea otra) y fotos de trabajos de la ciudad; al final, la subsección
+// de reseñas (H3 del contenido) con las citas en tarjeta clara.
+import Badge from '../Badge.astro';
+import Media from '../Media.astro';
+import Pattern from '../Pattern.astro';
+import GoogleLogo from '../GoogleLogo.astro';
+import { Icon } from 'astro-icon/components';
+import type { Block, CaseCard } from '../../data/city-pages';
+import type { SiteImage } from '../../data/images';
+
+interface Props {
+  id: string;
+  blocks: Block[];
+  reviews: Block[];
+  cases: CaseCard[];
+  photos?: SiteImage[];
+}
+const { id, blocks, reviews, cases, photos = [] } = Astro.props;
+
+const h2 = blocks.find((b) => b.type === 'h2') as Extract<Block, { type: 'h2' }>;
+const listAt = blocks.findIndex((b) => b.type === 'ul');
+const body = blocks.filter((b) => b.type !== 'h2');
+const before = listAt > -1 ? blocks.slice(0, listAt).filter((b) => b.type !== 'h2') : body;
+const list = listAt > -1 ? (blocks[listAt] as Extract<Block, { type: 'ul' }>) : null;
+const after = listAt > -1 ? blocks.slice(listAt + 1) : [];
+const long = h2.text.split(' ').length > 8;
+
+const h3 = reviews.find((b) => b.type === 'h3') as Extract<Block, { type: 'h3' }> | undefined;
+const reviewText = reviews.filter((b) => b.type === 'p');
+const quotes = reviews.filter((b) => b.type === 'quote') as Extract<Block, { type: 'quote' }>[];
+const linkify = (html: string) => html.replaceAll('<a ', '<a class="text-link" ');
+const cards = cases.length + photos.length;
+// Con 2 tarjetas la rejilla queda en 2 columnas también en escritorio (cada tarjeta ~670 px): el sizes de 3 columnas
+// hacía que el navegador bajara la versión de 432 px y la ampliara.
+const cardSizes = cards === 2 ? '(min-width: 1424px) 670px, (min-width: 640px) 46vw, 100vw' : '(min-width: 1424px) 440px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw';
+---
+
+<section id={id} class="section-y relative isolate scroll-mt-24 overflow-hidden bg-asphalt text-paper" aria-labelledby={`${id}-title`}>
+  <Pattern kind="asphalt" fade="top-right" />
+  <div class="site-container">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-x-16">
+      <div class="min-w-0">
+        <Badge tone="dark">Our work</Badge>
+        <h2 id={`${id}-title`} class:list={['mt-5', long ? 'h-sub max-w-[22ch]' : 'h-section max-w-[14ch]']} data-split>{h2.text}</h2>
+      </div>
+      <div class="min-w-0 space-y-5 lg:pt-14">
+        {before.map((b, i) => b.type === 'p' && <p class:list={[i === 0 ? 'lead' : 'text-lg', 'text-paper/80']} data-reveal set:html={linkify(b.html)} />)}
+      </div>
+    </div>
+
+    {
+      list && (
+        <ul class:list={['mt-12 grid gap-5 lg:mt-16', list.items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
+          {list.items.map((it) => (
+            <li class="flex gap-4 rounded-[var(--radius-card)] bg-paper p-6 text-ink-soft md:p-7" data-reveal>
+              <Icon name="ph:check-circle-fill" size={22} class="mt-0.5 shrink-0 text-orange-deep" aria-hidden="true" />
+              <span class="[&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-2" set:html={it} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      after.length > 0 && (
+        <div class="mt-8 grid gap-5 md:grid-cols-2 md:gap-x-5">
+          {after.map((b) => b.type === 'p' && <p class="min-w-0 text-lg text-paper/80" data-reveal set:html={linkify(b.html)} />)}
+        </div>
+      )
+    }
+
+    {
+      cards > 0 && (
+        <ul class:list={['mt-14 grid gap-6 lg:mt-20', cards === 1 ? 'sm:grid-cols-2 lg:grid-cols-3' : cards === 2 ? 'sm:grid-cols-2' : cards === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3']}>
+          {cases.map((c) => (
+            <li data-reveal>
+              <a href={c.href} class="group block">
+                <Media
+                  image={c.image}
+                  class="aspect-[573/400] rounded-[var(--radius-card)]"
+                  imgClass={`transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] ${c.position ?? ''}`}
+                  sizes={cardSizes}
+                  widths={[480, 800, 1200]}
+                />
+                <span class="flex items-end justify-between gap-4 px-1 pt-5">
+                  <span>
+                    <span class="block font-display text-[1.375rem] font-medium leading-tight underline decoration-paper/0 underline-offset-4 transition-colors group-hover:decoration-orange">{c.title}</span>
+                    <span class="mt-1 block text-sm text-paper/60">{c.place}, Idaho</span>
+                  </span>
+                  <span class="shrink-0 text-right text-sm text-paper/80">{c.tag}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+          {photos.map((p) => (
+            <li data-reveal>
+              <Media image={p} class="aspect-[573/400] rounded-[var(--radius-card)]" sizes={cardSizes} widths={[480, 800, 1200]} caption="none" />
+              <p class="px-1 pt-5 text-sm text-paper/70">{p.description}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      h3 && (
+        <div class="mt-16 grid gap-8 border-t border-paper/20 pt-12 lg:mt-20 lg:grid-cols-2 lg:gap-x-16 lg:pt-16">
+          <div class="min-w-0 max-w-[34rem] space-y-4">
+            <h3 class="flex items-center gap-3 font-display text-[1.75rem] font-medium leading-tight" data-reveal><GoogleLogo size={24} />{h3.text}</h3>
+            {reviewText.map((b) => b.type === 'p' && <p class="text-paper/80" data-reveal set:html={linkify(b.html)} />)}
+          </div>
+          <div class="grid min-w-0 gap-5 md:grid-cols-2">
+            {quotes.map((q) => (
+              <figure class="flex flex-col justify-between gap-6 rounded-[var(--radius-card)] bg-paper p-6 text-ink md:p-7" data-reveal>
+                <blockquote class="font-display text-[1.375rem] font-medium leading-tight">"{q.quote}"</blockquote>
+                <figcaption class="flex items-center gap-2 text-sm text-ink-muted">
+                  <GoogleLogo size={16} />
+                  {q.cite}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
