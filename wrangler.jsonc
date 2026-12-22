@@ -5,9 +5,18 @@
   "name": "superior-striping",
   "compatibility_date": "2026-11-27",
   // Worker para el formulario (/api/estimate); el resto lo sirven los archivos estáticos
-  "main": "worker/index.ts",
+  "main": "worker/deploy.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": { "command": "node scripts/prepare-release.mjs" },
+  "version_metadata": { "binding": "GB360_VERSION" },
+  "define": { "GB360_PREVIEW_UPLOAD": "false" },
+  "previews": {
+    "define": { "GB360_PREVIEW_UPLOAD": "true" },
+    "vars": { "GB360_STAGE": "preview" }
+  },
   "assets": {
-    "directory": "./dist",
+    "directory": "./.wrangler/gb360/assets",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
     // Las URLs terminan en barra (trailingSlash: 'always' en astro.config.mjs)
@@ -20,6 +29,7 @@
   "observability": { "enabled": true },
   // Destino y remitente de los leads. Secretos aparte: RESEND_API_KEY y TURNSTILE_SECRET_KEY
   "vars": {
+    "GB360_STAGE": "production",
     "LEAD_TO": "estimates@superior-striping.com",
     "LEAD_FROM": "Superior Striping Website <website@superior-striping.com>"
   }

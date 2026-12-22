@@ -583,6 +583,7 @@ Pasa esta lista entera antes de entregar una página nueva o una sección cambia
 - **P2 · 2026-12-09 — Cada indicación nueva del cliente o de William se anota aquí como regla en el mismo cambio que la corrige**, con fecha, la regla comprobable y el porqué, en el grupo que le toca y con código propio.
 - **P3 · 2026-12-08 — Publicar (commit a `main`, push, deploy, cambios de DNS, Search Console) solo con el visto bueno de William para ese cambio.** Un permiso dado para un lanzamiento no vale para el siguiente.
 - **P4 · sin fecha — Zips de entrega:** solo cuando el cliente lo pide.
+- **P5 · 2026-12-22 — Proteger `main` en GitHub.** Toda integración requiere una PR actualizada, aprobación independiente del último cambio, conversaciones resueltas, validación estática, pruebas en navegador y compilación de Cloudflare. Se aplica también a administradores. Esta protección evita cambios directos y conserva el requisito P3.
 
 ### Medición
 
