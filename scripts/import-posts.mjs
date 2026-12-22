@@ -43,6 +43,7 @@ const SERVICE_URLS = [
   '/bollards-parking-blocks-signage/',
   '/rock-hauling/',
   '/gravel-driveway-repair/',
+  '/recycled-asphalt-driveways/',
   '/parking-lot-maintenance/',
 ];
 

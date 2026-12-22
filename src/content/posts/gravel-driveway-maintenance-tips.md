@@ -6,8 +6,8 @@ ogTitle: "How to Maintain a Gravel Driveway in Idaho: 5 Essential Tips"
 ogDescription: "Drainage first: crown, potholes, washboard, fresh rock and grading for gravel driveways in the Treasure Valley."
 robots: "index, follow"
 published: "2026-02-16"
-updated: "2026-11-26"
-byline: "By Scott Mitchell, Owner · Updated November 2026"
+updated: "2026-12-21"
+byline: "By Scott Mitchell, Owner · Updated December 2026"
 topic: "gravel"
 topicLabel: "Gravel driveways"
 order: 12
@@ -65,7 +65,7 @@ Dragging the top smooth only hides it for a few weeks. The ridges have to be cut
 
 Add rock when the surface is thin: you see bare dirt in the wheel tracks, mud works up through the gravel in spring, or the rock has been pushed off to the edges. Traffic presses gravel down into the ground over time and snow plowing moves it sideways, so every gravel driveway loses material.
 
-How often depends on traffic, plowing and the soil underneath. Check each spring after the thaw.
+How often depends on traffic, plowing and the soil underneath. Check each spring after the thaw. If mud is the main problem, start with [how to fix a muddy gravel driveway](/how-to-fix-a-muddy-gravel-driveway/).
 
 Fix the shape first, though. Fresh rock dumped on a flat, rutted driveway turns into the same ruts. For what to order, see [the best gravel for a driveway in Idaho](/driveway-gravel-delivery-idaho/).
 
@@ -73,7 +73,7 @@ Fix the shape first, though. Fresh rock dumped on a flat, rutted driveway turns 
 
 Light smoothing is a fair DIY job if you have a tractor and a box blade. Rebuilding the crown, cutting out hard-packed ruts and compacting new rock take more weight than most homeowner equipment has. If the driveway holds water or the ruts return within a season, it needs more than a pass with a blade.
 
-Tell us what the driveway is doing and we will look at it. The estimate says what the job includes, and it is free.
+Tell us what the driveway is doing and we will look at it. The estimate says what the job includes, and it is free. For ballpark figures first, see [what gravel driveway repair costs](/gravel-driveway-repair-cost/).
 
 ## Gravel driveway problems and fixes
 

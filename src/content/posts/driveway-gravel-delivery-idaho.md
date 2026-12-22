@@ -6,7 +6,7 @@ ogTitle: "What Is the Best Gravel for a Driveway in Idaho?"
 ogDescription: "Crushed rock vs. river rock, 3/4 inch minus vs. 3/4 inch chip, and how to work out how much gravel a driveway needs."
 robots: "index, follow"
 published: "2026-02-16"
-updated: "2026-12-09"
+updated: "2026-12-21"
 byline: "By Scott Mitchell, Owner · Updated December 2026"
 topic: "gravel"
 topicLabel: "Gravel driveways"
@@ -84,6 +84,6 @@ We haul to Nampa, Boise, Meridian, Caldwell, Eagle, Kuna and Star. See [areas we
 
 New gravel is enough when the driveway still has its shape and has only gone thin. If it holds water, has deep ruts or keeps growing the same potholes, the grade has to be fixed first. Rock added to a driveway with a drainage problem ends up in the same ruts.
 
-That second case is [gravel driveway repair](/gravel-driveway-repair/). For upkeep after the rock is down, read our [gravel driveway maintenance tips](/gravel-driveway-maintenance-tips/).
+That second case is [gravel driveway repair](/gravel-driveway-repair/). If you are weighing a firmer surface, compare [recycled asphalt and gravel driveways](/recycled-asphalt-vs-gravel-driveway/). For upkeep after the rock is down, read our [gravel driveway maintenance tips](/gravel-driveway-maintenance-tips/).
 
 Some owners ask about gravel because their asphalt has failed and they are weighing the two. Before deciding, it helps to know [why asphalt cracks so fast in Idaho](/why-asphalt-cracks-fast-idaho/) and what it takes to keep it up. Our [asphalt paving](/asphalt-paving/) page has ballpark prices for an overlay, a repave and a new driveway.

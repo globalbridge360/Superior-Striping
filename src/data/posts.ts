@@ -80,7 +80,7 @@ export const postTopics: { id: PostTopicId; title: string; intro: string }[] = [
     id: 'gravel',
     title: 'Gravel driveways',
     intro:
-      'For rural and acreage properties. The service pages are <a class="text-link" href="/rock-hauling/">rock hauling</a> and <a class="text-link" href="/gravel-driveway-repair/">gravel driveway repair</a>.',
+      'For rural and acreage properties. The service pages are <a class="text-link" href="/gravel-driveway-repair/">gravel driveway repair</a>, <a class="text-link" href="/recycled-asphalt-driveways/">recycled asphalt driveways</a> and <a class="text-link" href="/rock-hauling/">rock hauling</a>.',
   },
 ];
 

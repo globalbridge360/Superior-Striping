@@ -129,7 +129,7 @@ export const cost = {
   title: 'How much does gravel driveway repair cost?',
   paragraphs: [
     'Gravel driveway repair is quoted on site, and the estimate is free. The price depends on the length and width of the driveway, how much regrading it needs, how much new rock it takes and what kind, and how easy the site is to reach. Small jobs have a $500 minimum charge. The quote comes in writing after the visit, before any work is scheduled.',
-    'We accept most payment methods. Ask about financing when you request your estimate.',
+    `We accept most payment methods. Ask about financing when you request your estimate. To see published price ranges before you call, read ${a('/gravel-driveway-repair-cost/', 'what gravel driveway repair costs in Idaho')}.`,
   ],
 };
 
@@ -153,7 +153,7 @@ export const upkeepAndAudience = {
     title: 'Keeping a gravel driveway in shape after the repair',
     paragraphs: [
       'Gravel does not stay where you put it. Tires and water move it, and over time the surface packs down in the tracks and loosens at the edges. Plan on regrading and topping up the rock now and then. How often depends on traffic, slope and how much water the driveway sees.',
-      `A few habits stretch the time between repairs: keep the ditches and low edges open so water can leave, fix a pothole while it is small, and take the slope slowly so the tires do not dig. Our post with ${a('/gravel-driveway-maintenance-tips/', '5 tips for maintaining a gravel driveway in Idaho')} goes into each one, and ${a('/driveway-gravel-delivery-idaho/', 'the best gravel and rock for an Idaho driveway')} helps when it is time to choose a top layer.`,
+      `A few habits stretch the time between repairs: keep the ditches and low edges open so water can leave, fix a pothole while it is small, and take the slope slowly so the tires do not dig. Our post with ${a('/gravel-driveway-maintenance-tips/', '5 tips for maintaining a gravel driveway in Idaho')} goes into each one. If mud is the trouble, see ${a('/how-to-fix-a-muddy-gravel-driveway/', 'how to fix a muddy gravel driveway')}, and in the cold months, ${a('/gravel-driveway-repair-in-winter/', 'what can be repaired in winter')}. Our guide to ${a('/driveway-gravel-delivery-idaho/', 'the best gravel and rock for an Idaho driveway')} helps when it is time to choose a top layer.`,
     ],
   },
   audience: {

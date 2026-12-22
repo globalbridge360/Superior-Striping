@@ -119,14 +119,14 @@ export const compare = {
     ['Snow plowing', 'Fine once it has hardened. Keep the blade a little high at first', 'Plow pushes rock off the edges', 'Easiest to plow'],
     ['Up-front cost', 'Middle', 'Lowest', `Highest. A replaced driveway typically runs $10,000 to $15,000`],
   ],
-  after: ['Paving figures are ballpark. Every job is quoted on site.'],
+  after: [`Paving figures are ballpark. Every job is quoted on site. Still deciding? Read ${a('/recycled-asphalt-vs-gravel-driveway/', 'recycled asphalt vs. gravel')} or the ${a('/asphalt-millings-driveway-pros-and-cons/', 'pros and cons of asphalt millings')}.`],
 };
 
 export const cost = {
   title: 'How much does a recycled asphalt driveway cost?',
   paragraphs: [
     'Installed recycled asphalt is quoted on site, and the estimate is free. The price comes from the square footage, the depth, whether the ground needs base first, how far the material travels and how easy the site is to reach. Small jobs have a $500 minimum charge. You get the quote in writing after the visit, before anything is scheduled.',
-    'If you are comparing with buying the material yourself: Diamond Street Recycling in Boise lists premium crushed asphalt at $30.00 per cubic yard (price list, December 2026). That is the material alone, at the yard. Hauling, leveling, base and the roller are what turn it into a driveway.',
+    `If you are comparing with buying the material yourself: Diamond Street Recycling in Boise lists premium crushed asphalt at $30.00 per cubic yard (price list, December 2026). That is the material alone, at the yard. Hauling, leveling, base and the roller are what turn it into a driveway. For published prices by driveway size, see ${a('/recycled-asphalt-driveway-cost/', 'recycled asphalt driveway cost in Idaho')}.`,
   ],
 };
 
