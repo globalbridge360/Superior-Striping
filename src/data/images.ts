@@ -83,6 +83,10 @@ import galAdaBollardsBlocks from '../assets/img/treasure-valley-lot-ada-stall-bo
 import galGravelDriveway from '../assets/img/meridian-driveway-gravel-despues.webp';
 import galGravelYard from '../assets/img/nampa-driveway-rock-hauling.webp';
 import galDumpTruck from '../assets/img/treasure-valley-rock-hauling-dump-truck.webp';
+import rapKunaHero from '../assets/img/recycled-asphalt-lot-kuna-hero.jpg';
+import rapKunaRolling from '../assets/img/cases/zamzows-recycled-asphalt-lot-kuna-3.jpg';
+import rapCaldwellPad from '../assets/img/cases/recycled-asphalt-shop-pad-caldwell-1.jpg';
+import gravelNampaWide from '../assets/img/cases/crushed-gravel-driveway-nampa-1.jpg';
 import galGravelHouse from '../assets/img/driveway-crushed-rock-house.webp';
 import galGravelCarport from '../assets/img/gravel-parking-area-carport.webp';
 import galGravelLoop from '../assets/img/gravel-driveway-loop-island.webp';
@@ -605,6 +609,30 @@ export const images = {
     src: caseVisPrimer,
     alt: 'Crew member spreading white primer with a squeegee along a joint between asphalt and concrete',
     description: 'Priming the pavement transition joint before sealcoating at Vision Bioenergy Oilseeds in Nampa.',
+    location: 'Nampa, Idaho',
+  },
+  rapKunaHero: {
+    src: rapKunaHero,
+    alt: 'Finished recycled asphalt parking lot in Kuna with rows of white concrete parking blocks',
+    description: 'A recycled asphalt lot we built in Kuna, rolled flat with parking blocks pinned in place.',
+    location: 'Kuna, Idaho',
+  },
+  rapKunaRolling: {
+    src: rapKunaRolling,
+    alt: 'Double drum roller compacting dark recycled asphalt over a graded yard in Kuna',
+    description: 'Rolling the first strip of recycled asphalt on a store yard in Kuna.',
+    location: 'Kuna, Idaho',
+  },
+  rapCaldwellPad: {
+    src: rapCaldwellPad,
+    alt: 'Recycled asphalt pad around a metal shop with two roll-up doors in Caldwell',
+    description: 'A recycled asphalt pad around a shop in Caldwell, about 4 inches over a new base.',
+    location: 'Caldwell, Idaho',
+  },
+  gravelNampaWide: {
+    src: gravelNampaWide,
+    alt: 'Fresh crushed gravel driveway in Nampa running back to a red shed, with a white rail fence',
+    description: 'A Nampa driveway after the 3/4-inch chip was spread and rolled.',
     location: 'Nampa, Idaho',
   },
 } satisfies Record<string, SiteImage>;
