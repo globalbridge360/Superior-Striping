@@ -1,7 +1,7 @@
 // Test unitario del Worker (worker/index.ts) con node:test, sin dependencias: Node carga el .ts quitando los tipos.
 // fetch global se sustituye por un doble, así que nunca sale una petición a Resend ni a Turnstile.
 //
-// Uso: node --test tests/worker/
+// Uso: npm run test:worker
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../../worker/index.ts';

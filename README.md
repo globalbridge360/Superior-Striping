@@ -8,7 +8,7 @@ Astro 7 + Tailwind CSS 4 + GSAP 3.15 (ScrollTrigger, SplitText) + Lenis + Barba.
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # genera dist/
-npm run preview  # build + wrangler dev (sirve dist/ como en Cloudflare)
+npm run preview  # build + wrangler dev (sirve dist/ como en Cloudflare; el Worker solo responde si la petición llega como localhost)
 npm run deploy   # build + wrangler deploy (despliegue manual)
 ```
 
