@@ -11,10 +11,10 @@
     "check": "astro build && node scripts/checks/run-all.mjs",
     "check:static": "node scripts/checks/run-all.mjs",
     "check:sync-refs": "node scripts/checks/sync-refs.mjs",
-    "test:worker": "node --test tests/worker/",
+    "test:worker": "node --test \"tests/worker/*.test.mjs\"",
     "test:browser": "playwright test",
     "test": "npm run check && npm run test:browser",
-    "preview": "npm run build && wrangler dev",
+    "preview": "npm run build && wrangler dev --local-upstream localhost",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "zip:cloudflare": "node scripts/zip-cloudflare.mjs"
