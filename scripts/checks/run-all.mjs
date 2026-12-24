@@ -18,7 +18,7 @@ const CHECKS = [
   { name: 'schema', what: 'JSON-LD', cmd: ['scripts/checks/check-schema.mjs'] },
   { name: 'redirects', what: '_redirects frente al inventario de URLs antiguas', cmd: ['scripts/checks/check-redirects.mjs'] },
   { name: 'refs', what: 'copias de scripts/checks/ref/ al día con ../rediseno y ../contenido', cmd: ['scripts/checks/sync-refs.mjs', '--verify'] },
-  { name: 'worker', what: 'test unitario de worker/index.ts (POST /api/estimate, sin red)', cmd: ['--test', '--test-reporter=spec', 'tests/worker/estimate.test.mjs'] },
+  { name: 'worker', what: 'test unitario de worker/index.ts (POST /api/estimate, sin red)', cmd: ['--test', '--test-reporter=spec', 'tests/worker/estimate.test.mjs', 'tests/worker/release.test.mjs'] },
 ];
 
 const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
