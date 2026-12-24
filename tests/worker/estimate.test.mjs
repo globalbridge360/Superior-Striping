@@ -187,3 +187,134 @@ test('cuerpo que no es un formulario: 400 bad_request', async () => {
   assert.equal(res.status, 400);
   assert.equal((await res.json()).code, 'bad_request');
 });
+
+// ── Copia a la plataforma (worker/leads.ts) ──
+const LEADS = 'https://platform.example/api/leads/in/form';
+const live = (over = {}) => env({ GB360_STAGE: 'production', LEADS_URL: LEADS, LEADS_KEY: 'leads-key', ...over });
+const context = () => {
+  const pending = [];
+  return { waitUntil: (p) => pending.push(p), done: () => Promise.all(pending), pending };
+};
+const toPlatform = () => calls.filter((c) => c.url === LEADS);
+const seen = async (res) => ({ status: res.status, headers: [...res.headers], body: await res.text() });
+/** Los reintentos esperan 1 y 4 s: en el test, nada. */
+const noWaits = (t) => t.mock.method(globalThis, 'setTimeout', (fn) => (queueMicrotask(fn), 0));
+
+test('plataforma: recibe el lead con su clave y email "sent", y el correo no cambia', async () => {
+  replies[RESEND] = new Response('{}', { status: 200 });
+  const before = await seen(await worker.fetch(post(lead()), env()));
+  const mail = calls[0].init.body;
+  calls = [];
+  replies[LEADS] = new Response('{"ok":true}', { status: 202 });
+  const ctx = context();
+  const after = await seen(await worker.fetch(post(lead()), live(), ctx));
+  await ctx.done();
+  assert.deepEqual(after, before);
+  assert.equal(calls[0].init.body, mail);
+  assert.equal(toPlatform().length, 1);
+  const { init } = toPlatform()[0];
+  assert.equal(init.headers['X-Leads-Key'], 'leads-key');
+  const sent = JSON.parse(init.body);
+  assert.equal(sent.email, 'sent');
+  assert.match(sent.id, /^[0-9a-f-]{36}$/);
+  assert.deepEqual([sent.fields.name, sent.fields.phone, sent.fields.notes, sent.fields.page], ['Test Person', '(208) 555-0100', 'Gate <b>code</b> 1234', '/kuna-idaho/']);
+  assert.ok(!mail.includes('leads-key'));
+});
+
+test('plataforma: caída, colgada o que rechaza no cambia la respuesta ni la retrasa', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  replies[RESEND] = new Response('{}', { status: 200 });
+  for (const json of [true, false]) {
+    const before = await seen(await worker.fetch(post(lead(), { json }), env()));
+    replies[LEADS] = () => new Promise(() => {}); // no contesta nunca
+    assert.deepEqual(await seen(await worker.fetch(post(lead(), { json }), live(), context())), before);
+    const timers = noWaits(t);
+    for (const bad of [() => { throw new TypeError('offline'); }, new Response('', { status: 503 }), new Response('', { status: 404 })]) {
+      replies[LEADS] = bad;
+      const ctx = context();
+      assert.deepEqual(await seen(await worker.fetch(post(lead(), { json }), live(), ctx)), before);
+      await ctx.done();
+    }
+    timers.mock.restore();
+  }
+});
+
+test('plataforma: tres intentos como mucho con el mismo id; una negativa no se repite; el log no lleva datos', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  noWaits(t);
+  replies[RESEND] = new Response('{}', { status: 200 });
+  replies[LEADS] = new Response('', { status: 503 });
+  let ctx = context();
+  await worker.fetch(post(lead()), live(), ctx);
+  await ctx.done();
+  assert.equal(toPlatform().length, 3);
+  assert.equal(new Set(toPlatform().map((c) => JSON.parse(c.init.body).id)).size, 1);
+  assert.ok(!/Test Person|555-0100|person@example|leads-key/.test(JSON.stringify(log.mock.calls.map((c) => c.arguments))));
+  calls = [];
+  replies[LEADS] = new Response('', { status: 404 });
+  ctx = context();
+  await worker.fetch(post(lead()), live(), ctx);
+  await ctx.done();
+  assert.equal(toPlatform().length, 1);
+  // Se recupera al segundo intento y no insiste; 429 sí se repite
+  for (const first of [503, 429]) {
+    calls = [];
+    let n = 0;
+    replies[LEADS] = () => new Response('', { status: n++ ? 202 : first });
+    ctx = context();
+    await worker.fetch(post(lead()), live(), ctx);
+    await ctx.done();
+    assert.equal(toPlatform().length, 2);
+  }
+  // Sin seguir redirecciones y con límite de tiempo
+  assert.equal(toPlatform()[0].init.redirect, 'manual');
+  assert.ok(toPlatform()[0].init.signal instanceof AbortSignal);
+});
+
+test('plataforma: solo viajan los campos del formulario', async () => {
+  replies[RESEND] = new Response('{}', { status: 200 });
+  replies[SITEVERIFY] = Response.json({ success: true });
+  replies[LEADS] = new Response('', { status: 202 });
+  const ctx = context();
+  await worker.fetch(post(lead({ 'cf-turnstile-response': 'bueno' })), live({ TURNSTILE_SECRET_KEY: 's' }), ctx);
+  await ctx.done();
+  const sent = JSON.parse(toPlatform()[0].init.body);
+  assert.deepEqual(Object.keys(sent).sort(), ['email', 'fields', 'id']);
+  assert.ok(!/turnstile|company-website|bueno/.test(JSON.stringify(sent)));
+});
+
+test('plataforma: si el correo falla, el lead llega como "failed" y el visitante ve el error de siempre', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  replies[LEADS] = new Response('', { status: 202 });
+  for (const over of [{}, { RESEND_API_KEY: undefined }]) {
+    replies[RESEND] = new Response('no', { status: 500 });
+    const before = await seen(await worker.fetch(post(lead()), env(over)));
+    calls = [];
+    const ctx = context();
+    assert.deepEqual(await seen(await worker.fetch(post(lead()), live(over), ctx)), before);
+    await ctx.done();
+    assert.equal(JSON.parse(toPlatform()[0].init.body).email, 'failed');
+  }
+  // Resend inaccesible: el Worker lanza, igual que antes
+  replies[RESEND] = () => { throw new TypeError('sin red'); };
+  await assert.rejects(worker.fetch(post(lead()), env()), /sin red/);
+  calls = [];
+  const ctx = context();
+  await assert.rejects(worker.fetch(post(lead()), live(), ctx), /sin red/);
+  await ctx.done();
+  assert.equal(JSON.parse(toPlatform()[0].init.body).email, 'failed');
+});
+
+test('plataforma: apagada sin configurar, en previews y en local, y nunca con robots o formularios incompletos', async () => {
+  replies[RESEND] = new Response('{}', { status: 200 });
+  replies['https://challenges.cloudflare.com/turnstile/v0/siteverify'] = Response.json({ success: false });
+  const ctx = context();
+  for (const over of [{ LEADS_URL: undefined }, { LEADS_KEY: undefined }, { GB360_STAGE: 'preview' }, { GB360_STAGE: undefined }, { LEADS_URL: 'http://platform.example/api/leads/in/form' }, { LEADS_URL: 'no es una dirección' }]) await worker.fetch(post(lead()), live(over), ctx);
+  await worker.fetch(post(lead()), live()); // sin ctx
+  await worker.fetch(post(lead({ 'company-website': 'x' })), live(), ctx);
+  await worker.fetch(post(lead({ phone: '1' })), live(), ctx);
+  await worker.fetch(post(lead(), { origin: 'https://evil.example' }), live(), ctx);
+  await worker.fetch(post(lead({ 'cf-turnstile-response': 'malo' })), live({ TURNSTILE_SECRET_KEY: 's' }), ctx);
+  assert.equal(ctx.pending.length, 0);
+  assert.equal(toPlatform().length, 0);
+});

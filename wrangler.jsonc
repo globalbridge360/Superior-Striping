@@ -28,6 +28,7 @@
   "routes": [{ "pattern": "superior-striping.com", "custom_domain": true }],
   "observability": { "enabled": true },
   // Destino y remitente de los leads. Secretos aparte: RESEND_API_KEY y TURNSTILE_SECRET_KEY
+  // Copia a la plataforma de la agencia: variable LEADS_URL (la dirección del formulario) y secreto LEADS_KEY. Sin las dos, apagada
   "vars": {
     "GB360_STAGE": "production",
     "LEAD_TO": "estimates@superior-striping.com",
