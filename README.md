@@ -85,6 +85,7 @@ Al crear o editar cualquier página o sección:
 - Instagram: `src/data/instagram.ts` es una lista fija (capturas del perfil). Para que se actualice sola hace falta un token de la API de Instagram.
 - Formulario: lo recibe el Worker `worker/index.ts` en `POST /api/estimate` y lo envía por correo con Resend a `LEAD_TO` (`wrangler.jsonc` → `vars`). Anti-spam: campo trampa `company-website` y Cloudflare Turnstile (clave pública en `src/data/site.ts` → `turnstileSiteKey`; sin clave no se pinta el widget ni se exige).
   - Secretos en Cloudflare (Workers → superior-striping → Settings → Variables and Secrets, tipo Secret): `RESEND_API_KEY` y `TURNSTILE_SECRET_KEY`. Nunca en el código.
+  - Copia a la plataforma de la agencia (`worker/leads.ts`): además del correo, cada lead llega a Heatmap360. Necesita la variable `LEADS_URL` (`wrangler.jsonc` → `vars`) y el secreto `LEADS_KEY`; sin las dos está apagada, y fuera de producción no envía nunca. Va después de responder, con 5 s de límite y 3 intentos con el mismo id. Si el correo falla, el lead llega marcado como «Email failed».
   - En local: `.dev.vars` (ignorado por git) con `LEAD_DRY_RUN=1` escribe el lead en la consola de `npm run preview` en vez de enviarlo.
   - Si Resend falla, el lead queda completo en los logs del Worker (Observability) y el visitante ve el teléfono.
 - Ilustraciones: generadas con Codex; prompt y originales en `../sitio-assets/ilustraciones/`.

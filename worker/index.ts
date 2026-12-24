@@ -5,13 +5,16 @@
 //   1. Campo trampa (company-website) relleno → se responde "ok" sin enviar nada (bots).
 //   2. Turnstile: si existe TURNSTILE_SECRET_KEY se exige y se verifica el token del widget.
 //   3. Valida nombre y teléfono, y envía el lead por correo con Resend a LEAD_TO.
+//   4. Aparte del correo, copia el lead a la plataforma de la agencia (worker/leads.ts); si falla, no cambia nada aquí.
 //   Con JS el formulario pide JSON; sin JS se redirige a /thank-you/.
 //
-// Secretos (wrangler secret put …, o .dev.vars en local): RESEND_API_KEY, TURNSTILE_SECRET_KEY.
-// Variables (wrangler.jsonc → vars): LEAD_TO (uno o varios correos separados por coma), LEAD_FROM.
+// Secretos (wrangler secret put …, o .dev.vars en local): RESEND_API_KEY, TURNSTILE_SECRET_KEY, LEADS_KEY.
+// Variables (wrangler.jsonc → vars): LEAD_TO (uno o varios correos separados por coma), LEAD_FROM, LEADS_URL.
 // LEAD_DRY_RUN = "1" solo en local: registra el lead en la consola en vez de enviarlo.
 
-interface Env {
+import { sendToPlatform, type Ctx, type LeadsEnv } from './leads.ts';
+
+interface Env extends LeadsEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -38,17 +41,17 @@ const MAX_LEN: Record<string, number> = { notes: 3000 };
 const PHONE = '(208) 249-2183';
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: Ctx): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/estimate' || url.pathname === '/api/estimate/') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
-      return handleEstimate(request, env);
+      return handleEstimate(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   },
 };
 
-async function handleEstimate(request: Request, env: Env): Promise<Response> {
+async function handleEstimate(request: Request, env: Env, ctx?: Ctx): Promise<Response> {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const fail = (status: number, code: string, message: string) =>
     wantsJson ? Response.json({ ok: false, code, message }, { status }) : errorPage(status, message);
@@ -97,27 +100,36 @@ async function handleEstimate(request: Request, env: Env): Promise<Response> {
       console.log(`[lead dry run] ${subject}\n${text}`);
       return success();
     }
+    sendToPlatform(env, ctx, data, 'failed');
     console.error('RESEND_API_KEY no está configurada: el lead no se pudo enviar', subject);
     return fail(500, 'not_configured', `We couldn’t send your request. Please call or text us at ${PHONE}.`);
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: env.LEAD_FROM,
-      to: env.LEAD_TO.split(',').map((s) => s.trim()).filter(Boolean),
-      reply_to: replyTo,
-      subject,
-      text,
-      html,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.LEAD_FROM,
+        to: env.LEAD_TO.split(',').map((s) => s.trim()).filter(Boolean),
+        reply_to: replyTo,
+        subject,
+        text,
+        html,
+      }),
+    });
+  } catch (error) {
+    sendToPlatform(env, ctx, data, 'failed');
+    throw error;
+  }
   if (!res.ok) {
+    sendToPlatform(env, ctx, data, 'failed');
     // Queda en los logs del Worker (observability) para recuperar el lead a mano
     console.error(`Resend respondió ${res.status}: ${await res.text()}\nLead no enviado:\n${subject}\n${text}`);
     return fail(502, 'send_failed', `We couldn’t send your request. Please call or text us at ${PHONE}.`);
   }
+  sendToPlatform(env, ctx, data, 'sent');
   return success();
 }
 
