@@ -21,7 +21,7 @@ npm run deploy   # build + wrangler deploy (despliegue manual)
 | `src/components/Media.astro` | Toda imagen de contenido: `<figure>` + `<picture>` (AVIF, WebP, JPG) + alt + `<figcaption>` |
 | `src/data/images.ts` | Catálogo de imágenes con alt y descripción de cada una |
 | `src/data/site.ts` | NAP, horario, ciudades, servicios, navegación y la etiqueta única del CTA |
-| `src/data/pages.ts` | Registro de páginas publicadas: alimenta `sitemap.xml` y `/sitemap/` |
+| `src/data/pages.ts` | Registro de páginas publicadas: alimenta `sitemap.xml` y `/sitemap/`. Los posts del blog entran solos desde `src/content/posts/` |
 | `src/data/schema.ts` | JSON-LD compartido (LocalBusiness con `@id`, WebSite, FAQPage) |
 | `src/scripts/app.ts` | Lenis, GSAP y Barba. Las animaciones de cada página viven en un `gsap.context` que se revierte al cambiar de página |
 | `src/styles/global.css` | Tokens de marca y componentes base |

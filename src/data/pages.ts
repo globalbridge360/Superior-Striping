@@ -1,6 +1,8 @@
 // Registro de páginas publicadas. Alimenta sitemap.xml y el sitemap HTML (/sitemap/).
 // Añadir aquí cada página nueva cuando exista. Solo páginas 200, canónicas e indexables.
+// Los posts del blog no se añaden: salen de su propio archivo en src/content/posts/, con su H1 y su fecha.
 import { caseStudies, newCaseOrder } from './case-studies';
+import { getPosts, postHref } from './posts';
 
 export interface PageEntry {
   path: string;
@@ -10,6 +12,13 @@ export interface PageEntry {
   lastmod: string; // fecha real del último cambio de contenido (YYYY-MM-DD)
   images?: string[];
 }
+
+/** Posts indexables, en el orden del índice. `updated` es también el dateModified de la página: una sola fecha. */
+const posts: PageEntry[] = (await getPosts())
+  .filter((p) => !/noindex/i.test(p.data.robots))
+  .map((p) => ({ path: postHref(p), title: p.data.h1, section: 'posts', lastmod: p.data.updated }));
+/** El índice del blog cambia cuando cambia alguno de sus posts */
+const blogLastmod = posts.map((p) => p.lastmod).sort().at(-1)!;
 
 export const pages: PageEntry[] = [
   { path: '/', title: 'Asphalt Sealcoating & Parking Lot Striping in Nampa and the Treasure Valley, Idaho', section: 'core', lastmod: '2026-12-07' },
@@ -48,27 +57,8 @@ export const pages: PageEntry[] = [
   { path: '/case-studies/asphalt-driveway-paving-caldwell/', title: 'Asphalt Driveway Paving in Caldwell', section: 'case-studies', lastmod: '2026-11-29' },
   // Casos de 2026-12-14 (src/data/cases/), en el orden de newCaseOrder
   ...newCaseOrder.map((slug) => ({ path: `/case-studies/${slug}/`, title: caseStudies.find((c) => c.slug === slug)!.title, section: 'case-studies' as const, lastmod: '2026-12-14' })),
-  { path: '/blog/', title: 'Asphalt Maintenance Tips for Treasure Valley Property Owners', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/is-it-too-cold-to-sealcoat-my-driveway-in-october-in-boise/', title: 'Is It Too Cold to Sealcoat Your Driveway in October in Boise?', section: 'posts', lastmod: '2026-11-29' },
-  { path: '/does-sealcoating-really-prevent-cracks-in-the-treasure-valley/', title: 'The Honest Truth: Does Sealcoating Really Prevent Cracks in Idaho?', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/driveway-sealcoating-mistakes-to-avoid-in-the-treasure-valley/', title: '6 Costly Driveway Sealcoating Mistakes to Avoid in Treasure Valley', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/asphalt-patching-vs-crack-filling-boise-id/', title: 'Does my Boise parking lot need asphalt patching or crack filling?', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/asphalt-patching-cost-nampa-id/', title: 'How Much Does Asphalt Patching Cost in Nampa, ID?', section: 'posts', lastmod: '2026-11-29' },
-  { path: '/how-long-will-an-asphalt-patch-last-in-treasure-valley/', title: 'How Long Will an Asphalt Patch Last in the Treasure Valley?', section: 'posts', lastmod: '2026-11-29' },
-  { path: '/when-to-do-asphalt-patching-before-winter-treasure-valley/', title: 'When to Do Asphalt Patching Before Winter in Treasure Valley?', section: 'posts', lastmod: '2026-11-29' },
-  { path: '/why-asphalt-cracks-fast-idaho/', title: 'Why Does Asphalt Crack So Fast in Idaho?', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/asphalt-crack-repair-idaho-driveways/', title: 'How to Repair Cracks in Your Asphalt Driveway (The Right Way)', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/what-affects-parking-lot-line-striping-longevity-treasure-valley/', title: 'What Affects the Longevity of Parking Lot Line Striping in Treasure Valley, ID?', section: 'posts', lastmod: '2026-11-29' },
-  { path: '/how-to-choose-line-striping-company/', title: 'How to Choose a Line Striping Company', section: 'posts', lastmod: '2026-11-26' },
-  { path: '/rain-after-driveway-sealcoating-idaho/', title: 'What Happens If It Rains After Sealcoating Your Driveway in Idaho?', section: 'posts', lastmod: '2026-12-09' },
-  { path: '/driveway-gravel-delivery-idaho/', title: 'What Is the Best Gravel for a Driveway in Idaho?', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/how-to-fix-a-muddy-gravel-driveway/', title: 'How to Fix a Muddy Gravel Driveway in Idaho', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/gravel-driveway-repair-in-winter/', title: 'Can You Repair a Gravel Driveway in Winter?', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/gravel-driveway-repair-cost/', title: 'How Much Does Gravel Driveway Repair Cost in Idaho?', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/recycled-asphalt-vs-gravel-driveway/', title: 'Recycled Asphalt vs. Gravel: Which Is Better for an Idaho Driveway?', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/asphalt-millings-driveway-pros-and-cons/', title: 'Asphalt Millings Driveway: Pros, Cons and How Long It Lasts', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/recycled-asphalt-driveway-cost/', title: 'How Much Does a Recycled Asphalt Driveway Cost in Idaho?', section: 'posts', lastmod: '2026-12-21' },
-  { path: '/gravel-driveway-maintenance-tips/', title: 'How Do You Maintain a Gravel Driveway in Idaho? 5 Essential Tips', section: 'posts', lastmod: '2026-12-21' },
+  { path: '/blog/', title: 'Asphalt Maintenance Tips for Treasure Valley Property Owners', section: 'posts', lastmod: blogLastmod },
+  ...posts,
   { path: '/privacy-policy/', title: 'Privacy Policy', section: 'legal', lastmod: '2026-11-26' },
   { path: '/terms-of-service/', title: 'Terms of Service', section: 'legal', lastmod: '2026-11-26' },
   { path: '/sms-terms-and-conditions/', title: 'SMS Terms & Conditions', section: 'legal', lastmod: '2026-11-26' },
