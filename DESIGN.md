@@ -28,7 +28,7 @@ Astro 7 (estático) + Tailwind CSS 4 + GSAP 3 (ScrollTrigger, SplitText) + Lenis
 | `src/data/site.ts` | NAP, horario, ciudades, servicios, navegación, plataformas y la etiqueta única del CTA |
 | `src/data/images.ts` | Catálogo de fotos con `alt`, `description` y `location` |
 | `src/data/illustrations.ts` | Catálogo de ilustraciones 3D |
-| `src/data/pages.ts` | Registro de páginas publicadas: alimenta `src/pages/sitemap.xml.ts` y `src/pages/sitemap/index.astro` |
+| `src/data/pages.ts` | Registro de páginas publicadas: alimenta `src/pages/sitemap.xml.ts` y `src/pages/sitemap/index.astro`. Los posts del blog entran solos desde `src/content/posts/` |
 | `src/data/schema.ts` | Nodos JSON-LD compartidos (`businessNode`, `websiteNode`, `faqNode`, `BUSINESS_ID`) |
 | `src/scripts/app.ts` | Todo el movimiento y la interacción |
 | `src/assets/img/`, `src/assets/illustrations/` | Originales de imagen (pasan por `astro:assets`) |
@@ -420,7 +420,7 @@ Inglés de Estados Unidos. Primera persona del plural, directo, de oficio; frase
 4. Primer bloque: hero interior (§6) con el único H1 de la página.
 5. Compón con secciones de §5. Cada sección nueva: `<section class="section-y bg-…" aria-labelledby="…">` → `.site-container` → Badge + `h-section` con `data-split` → contenido con `data-reveal`.
 6. Imágenes nuevas: regístralas en `src/data/images.ts` y usa Media.
-7. Registra la página en `src/data/pages.ts` (`path`, `title`, `section`, `lastmod`). Sin esto no entra en el sitemap.
+7. Registra la página en `src/data/pages.ts` (`path`, `title`, `section`, `lastmod`). Sin esto no entra en el sitemap. Un post del blog no se registra: entra solo, con la fecha `updated` de su archivo.
 8. Enlaces: comprueba que su URL coincide con la que ya enlazan `nav`, `services`, `cities` o `company` en `src/data/site.ts` (header y footer ya apuntan a páginas que aún no existen) y enlaza desde las secciones relacionadas.
 9. Verifica: `npm run check` y `npm run test:browser` sin errores (§14, R3); en `npm run dev`, mira la página a 1920×1080, 2560×1440, 1440×900 y 390×844, en claro y oscuro, con scroll completo y al lado de la home (§14, R1 y D1); no envíes el formulario de presupuesto (§14, R2); corre `tools/contrast-audit.js` como indica `README.md` (dos listas vacías; si `__contrastAuditBoth()` marca texto con razón ~1 en una sección sin fondo propio, es la transición de color del `html`: repite con `__contrastAudit()` en ese tema ya asentado); vuelve a abrir la home si tocaste una sección compartida.
 10. Añade la página al registro de §13 y las secciones nuevas o parametrizadas a §5.

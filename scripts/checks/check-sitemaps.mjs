@@ -4,13 +4,14 @@
 //     <loc> absoluta con el dominio y barra final, <lastmod> AAAA-MM-DD);
 //   - toda URL de los sitemaps existe en dist/, no lleva noindex y su canonical es ella misma; ninguna repetida;
 //   - toda página indexable de dist/ está en algún sitemap;
+//   - el <lastmod> de cada post es el dateModified de su BlogPosting (una sola fecha por post);
 //   - llms.txt existe y cada URL del dominio que cita existe en dist/;
 //   - robots.txt existe, no bloquea el sitio y su línea Sitemap apunta al índice real.
 //
 // Uso: npm run build && node scripts/checks/check-sitemaps.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { DIST, ORIGIN, listPages, readPage, robotsOf, canonicalOf, existsInDist, report } from './lib.mjs';
+import { DIST, ORIGIN, listPages, readPage, robotsOf, canonicalOf, existsInDist, jsonLdBlocks, report } from './lib.mjs';
 
 const errors = [];
 const warnings = [];
@@ -40,6 +41,7 @@ const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) =
 // Índice
 const index = read('sitemap.xml');
 const inSitemaps = new Map(); // ruta -> archivo
+const lastmods = new Map(); // ruta -> <lastmod>
 if (!index) errors.push('falta dist/sitemap.xml');
 else {
   const bad = wellFormed(index);
@@ -56,6 +58,7 @@ else {
     if (badChild) errors.push(`${file} mal formado: ${badChild}`);
     if (!/<urlset[\s>]/.test(xml)) errors.push(`${file} no es un <urlset>`);
     for (const lm of xml.matchAll(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}(T[\d:.+-]+Z?)?$/.test(lm[1])) errors.push(`${file}: <lastmod> no válido "${lm[1]}"`);
+    for (const u of xml.matchAll(/<url>[\s\S]*?<\/url>/g)) lastmods.set(locs(u[0])[0]?.slice(ORIGIN.length), u[0].match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/)?.[1]);
     const urls = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((u) => locs(u[0])[0]).filter(Boolean);
     info.push(`${file}: ${urls.length} URLs`);
     for (const u of urls) {
@@ -79,6 +82,20 @@ for (const route of listPages()) {
   if (/noindex/i.test(robotsOf(html) ?? '')) continue;
   if (!inSitemaps.has(route)) errors.push(`${route} es indexable y no está en ningún sitemap`);
 }
+
+// La fecha de cada post en el sitemap es la que declara la propia página
+let dated = 0;
+for (const [route, lastmod] of lastmods) {
+  if (!route || !existsInDist(route)) continue;
+  const post = jsonLdBlocks(readPage(route))
+    .flatMap((b) => { try { const d = JSON.parse(b); return d['@graph'] ?? [d]; } catch { return []; } })
+    .find((n) => n['@type'] === 'BlogPosting');
+  if (!post) continue;
+  dated++;
+  if (post.dateModified?.slice(0, 10) !== lastmod?.slice(0, 10)) errors.push(`${route}: <lastmod> ${lastmod} y dateModified ${post.dateModified} no coinciden`);
+}
+if (inSitemaps.size && !dated) errors.push('ningún post con BlogPosting en los sitemaps: no se pudo comparar su fecha');
+info.push(`posts con la misma fecha en el sitemap y en la página: ${dated}`);
 
 // llms.txt
 const llms = read('llms.txt');
