@@ -1,6 +1,6 @@
 ---
-title: "How Much Does Asphalt Patching Cost in Nampa? | Superior Striping"
-description: "Asphalt patching in Nampa is quoted on site. See the four things that move the price and how it compares with repaving, then get a free estimate."
+title: "Asphalt Patching & Repair Cost in Nampa, ID | Superior Striping"
+description: "Asphalt patching in Nampa is quoted on site, with a $500 minimum on small jobs. See what moves the price and how it compares with repaving. Free estimates."
 h1: "How Much Does Asphalt Patching Cost in Nampa, ID?"
 ogTitle: "How Much Does Asphalt Patching Cost in Nampa, ID?"
 ogDescription: "No flat patch price: area, surface condition, prep and type of repair set the number. Overlay runs about $3 per square foot and repaving about $4."
