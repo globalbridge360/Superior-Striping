@@ -1,5 +1,5 @@
 ---
-title: "Asphalt Patching vs. Crack Filling in Boise | Superior Striping"
+title: "Asphalt Crack Filling & Repair in Boise, ID | Superior Striping"
 description: "Cracks up to about 1/2 inch get hot rubber. Potholes, broken edges and alligator cracking get a patch. See which your Boise lot needs. Free estimate."
 h1: "Does my Boise parking lot need asphalt patching or crack filling?"
 ogTitle: "Asphalt Patching vs. Crack Filling in Boise, ID"
