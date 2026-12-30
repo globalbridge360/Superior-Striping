@@ -53,7 +53,9 @@ const tileGrid = compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-3 sm
 ---
 
 <div class:list={['estimate relative', compact && 'estimate--compact']} data-estimate-root>
+  <!-- El id lo usa Google Tag Manager para medir la conversión: no cambiarlo sin actualizar el contenedor -->
   <form
+    id="superior-estimate-form"
     name="estimate"
     method="POST"
     action="/api/estimate"
