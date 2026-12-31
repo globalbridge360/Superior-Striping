@@ -2,6 +2,15 @@
 
 > Referencia: la home, `src/pages/index.astro`. Extraído el 2026-11-25 del código y de la página renderizada (1440 y 390 px, temas claro y oscuro). El código manda: si algo aquí no coincide con los archivos, corrige este documento.
 
+## Permiso de publicación vigente
+
+- **P3-E · ACTIVE · repo 1474637692 · 2027-01-02T00:00:00Z · 2027-02-01T00:00:00Z**
+  Única excepción a P3. El sistema de Heatmap360 puede publicar sin preguntar solo el título y la descripción de
+  entradas del blog que ya existen (`src/content/posts/`): hasta 4 cambios en 30 días y uno al día en todo el sitio,
+  con 24 horas para que William diga que no en el panel. Precios, cifras, fechas y promesas solo si la página ya los dice.
+  Cada cambio pasa por PR, controles completos y revisión independiente. Todo lo demás sigue necesitando su visto bueno.
+  Caduca sola en la segunda fecha. William la anula antes borrando la primera línea aquí o en el otro archivo de reglas.
+
 ## 1. Identidad en corto
 
 Lectura (interpretación, no medida): un contratista de asfalto serio y cercano, con oficio a la vista.
@@ -581,7 +590,7 @@ Pasa esta lista entera antes de entregar una página nueva o una sección cambia
 
 - **P1 · 2026-12-09 — Antes de cambiar la composición de una sección ya vista y aprobada por William, se pregunta.** Vale aunque el cambio parezca una mejora o venga de aplicar otra regla. Ejemplo: D9. Por qué: las tarjetas de ciudades ya aprobadas se iban a sustituir por una banda con ilustración al aplicar la regla I4, y William pidió dejarlas.
 - **P2 · 2026-12-09 — Cada indicación nueva del cliente o de William se anota aquí como regla en el mismo cambio que la corrige**, con fecha, la regla comprobable y el porqué, en el grupo que le toca y con código propio.
-- **P3 · 2026-12-08 — Publicar (commit a `main`, push, deploy, cambios de DNS, Search Console) solo con el visto bueno de William para ese cambio.** Un permiso dado para un lanzamiento no vale para el siguiente.
+- **P3 · 2026-12-08 — Publicar (commit a `main`, push, deploy, cambios de DNS, Search Console) solo con el visto bueno de William para ese cambio.** Un permiso dado para un lanzamiento no vale para el siguiente. Única excepción, con fecha de fin (William, 2026-12-30): el permiso que abre este documento.
 - **P4 · sin fecha — Zips de entrega:** solo cuando el cliente lo pide.
 - **P5 · 2026-12-22 — Proteger `main` en GitHub.** Toda integración requiere una PR actualizada, aprobación independiente del último cambio, conversaciones resueltas, validación estática, pruebas en navegador y compilación de Cloudflare. Se aplica también a administradores. Esta protección evita cambios directos y conserva el requisito P3.
 

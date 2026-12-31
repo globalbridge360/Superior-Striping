@@ -14,7 +14,13 @@ Antes de entregar una página nueva o una sección cambiada, pasa la lista "Ante
 - **Copy:** todo texto publicable, microcopy incluido, pasa por `marketing-skills:copywriting` y después por `humanizer:humanizer`; revisar a mano no cuenta (T5).
 - **Revisión en pantalla ancha:** capturas a 1920×1080, 2560×1440, 1440×900 y 390×844, miradas a ojo; medir no basta (R1).
 - **Lo aprobado no se cambia sin preguntar:** antes de rehacer una sección que William ya vio y aprobó, pregunta (P1).
-- **Publicar solo con permiso:** commit a `main`, push, deploy o Search Console, solo con el visto bueno de William para ese cambio (P3).
+- **Publicar solo con permiso:** commit a `main`, push, deploy o Search Console, solo con el visto bueno de William para ese cambio (P3). Única excepción, con fecha de fin: la línea siguiente.
+- **P3-E · ACTIVE · repo 1474637692 · 2027-01-02T00:00:00Z · 2027-02-01T00:00:00Z**
+  Única excepción a P3. El sistema de Heatmap360 puede publicar sin preguntar solo el título y la descripción de
+  entradas del blog que ya existen (`src/content/posts/`): hasta 4 cambios en 30 días y uno al día en todo el sitio,
+  con 24 horas para que William diga que no en el panel. Precios, cifras, fechas y promesas solo si la página ya los dice.
+  Cada cambio pasa por PR, controles completos y revisión independiente. Todo lo demás sigue necesitando su visto bueno.
+  Caduca sola en la segunda fecha. William la anula antes borrando la primera línea aquí o en el otro archivo de reglas.
 - **Analítica:** no añadas scripts de GA ni de GTM a ninguna página; todo va por el contenedor de GTM (A1).
 
 Cada indicación nueva del cliente o de William se anota como regla en `DESIGN.md` §14 en el mismo cambio que la corrige, en su grupo y con código propio (P2).
