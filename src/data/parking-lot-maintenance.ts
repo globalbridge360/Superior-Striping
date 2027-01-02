@@ -8,7 +8,7 @@ import { images } from './images';
 const a = (href: string, label: string) => `<a class="text-link" href="${href}">${label}</a>`;
 
 export const meta = {
-  title: 'Parking Lot Maintenance for Property Managers | Superior Striping',
+  title: 'Commercial Parking Lot Maintenance in the Treasure Valley',
   description:
     'Crack filling, sealcoating, restriping and patching on one schedule. Most lots sealed in 1 to 2 days, 2-year written warranty. Get a free estimate.',
   h1: 'Parking Lot Maintenance for Property Managers & Businesses',
